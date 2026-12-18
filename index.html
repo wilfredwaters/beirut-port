@@ -478,10 +478,14 @@ function fly(v, dur){
 // --- Buildings and outlines ----------------------------------------------------------
 
 // Overture footprints, extruded, built only when the camera comes close and dropped when it leaves.
-var feet = null;
+// Phones get only those within PHONE_FEET_M of the hangar: all 4,749 crashed iOS Safari, as Barič's 3,526 did (LL-054).
+var feet = null, PHONE_FEET_M = 600;
+var FEET = !PHONE ? D.buildings : D.buildings.filter(function(b){
+  return C.Cartesian3.distance(C.Cartesian3.fromDegrees(b.r[0][0], b.r[0][1]), C.Cartesian3.fromDegrees(P[HOME].lon, P[HOME].lat)) < PHONE_FEET_M;
+});
 function makeFeet(){
   return scene.primitives.add(new C.Primitive({
-    geometryInstances:D.buildings.map(function(b){
+    geometryInstances:FEET.map(function(b){
       return new C.GeometryInstance({geometry:new C.PolygonGeometry({polygonHierarchy:new C.PolygonHierarchy(C.Cartesian3.fromDegreesArray([].concat.apply([], b.r))),
         extrudedHeight:b.h || FOOT_H, height:0}), attributes:{color:C.ColorGeometryInstanceAttribute.fromColor(C.Color.fromCssColorString('#f0dfb8'))}});
     }),
@@ -1107,7 +1111,7 @@ scene.postRender.addEventListener(function(){
 scene.postRender.addEventListener(function(){
   var h = viewer.camera.positionCartographic.height;
   var near = h < FOOT_KM * 1000 && !off.buildings;
-  if(near && !feet && D.buildings.length){ feet = makeFeet(); }
+  if(near && !feet && FEET.length){ feet = makeFeet(); }
   if(feet){ feet.show = near; }
   if(feet && h > FOOT_DROP_KM * 1000){ scene.primitives.remove(feet); feet = null; }   // remove() frees it
   names.show = h > NAMES_KM * 1000 && h < NAMES_MAX_KM * 1000;

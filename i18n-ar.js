@@ -1,5 +1,6 @@
 // Arabic for the page's fixed text, keyed by the English. The data's Arabic is in the *_ar columns of data/.
 window.AR = {
+"Play video": "شغّل الفيديو",
 "18:07, the first explosion": "18:07، الانفجار الأول",
 "18:08, the ammonium nitrate detonates": "18:08، نترات الأمونيوم تنفجر",
 "2,750 t in hangar 12": "2750 طنًا في العنبر 12",

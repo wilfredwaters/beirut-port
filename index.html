@@ -121,6 +121,7 @@ a{color:#8fc1ff}
 /* Videos and pictures under a step's text. */
 #card .vid{position:relative;width:100%;aspect-ratio:16/9;margin:6px 0 4px;background:#000}
 #card .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#card .vidgo{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;background:#111;color:#fff;font:700 18px sans-serif}
 #card .pic{display:block;margin:6px 0 4px}#card .pic img{display:block;max-width:100%;height:auto;margin:0 auto;background:#111}
 #langBtn{float:right;width:max-content;justify-self:end;margin:0 0 6px 10px;padding:6px 14px 6px 11px;min-height:36px;font:700 15px/1.2 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif;color:#fff;background:#1a73e8;border:2px solid #fff;border-radius:999px;box-shadow:0 0 0 3px rgba(26,115,232,.45),0 2px 8px rgba(0,0,0,.4);cursor:pointer;opacity:1}
 #langBtn::before{content:'\1F310\00A0'}
@@ -1162,10 +1163,17 @@ var YT_EMBED = 'https://www.youtube-nocookie.com/embed/', VIMEO_EMBED = 'https:/
 function media(m){
   if(m.video || m.vimeo){
     var src = m.video ? YT_EMBED + m.video + '?rel=0' : VIMEO_EMBED + m.vimeo + '?dnt=1';
+    // Phones: a player costs memory iOS Safari may not have beside the globe, so it loads only on a tap.
+    if(PHONE){ return '<div class="vid"><button type="button" class="vidgo" data-src="' + esc(src + '&autoplay=1') + '" data-title="' + esc(m.label) + '">&#9654; ' + L('Play video') + '</button></div><div class="vlab">' + esc(m.label) + '</div>'; }
     return '<div class="vid"><iframe src="' + src + '" title="' + esc(m.label) + '" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><div class="vlab">' + esc(m.label) + '</div>';
   }
   return '<a class="pic" href="' + esc(m.link) + '" target="_blank" rel="noopener"><img src="' + esc(m.image) + '" alt="' + esc(m.label) + '" loading="lazy"></a><div class="vlab">' + esc(m.label) + '</div>';
 }
+$('card').addEventListener('click', function(ev){
+  var b = ev.target.closest('.vidgo');
+  if(!b){ return; }
+  b.parentNode.innerHTML = '<iframe src="' + esc(b.dataset.src) + '" title="' + esc(b.dataset.title) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+});
 function card(){
   var e = E[cur], k = KIND[e.kind];
   $('card').innerHTML = '<div class="d">' + esc(when(e)) + '</div><h2><span class="k" style="background:' + k[1] + '">' + esc(k[0]) + '</span>' + esc(e.title) + '</h2>'

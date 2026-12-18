@@ -400,6 +400,9 @@ function finishOf(e){
   return {keys:Object.keys(ks), to:ends[0].legs[ends[0].legs.length - 1]};
 }
 function ringsOf(e){ return D.rings.filter(function(r){ return r.event === e.id; }); }
+// The dead's home countries span the planet, Australia on its far side. Once their lines are drawn, the camera
+// rises over Beirut and the globe turns once, smoothly, east, bringing every tag round; then the story goes on.
+var SPIN = {dead:{lat:10, km:17000}}, SPIN_S = 6;
 E.forEach(function(e){
   var d = STEP_S + Math.min(READ_MAX_S, e.text.length / READ_CHARS_S);
   e.split = splits(e);
@@ -413,6 +416,7 @@ E.forEach(function(e){
   if(nr){ d += (e.kind === 'blast' ? BLAST_FLASH_S : 0) + RING_GROW_S + (nr - 1) * RING_STAGGER_S + RING_HOLD_S; }
   if(D.flows.some(function(f){ return f.event === e.id && f.tag; })){ d += TAG_HOLD_S; }
   d = Math.max(d, GLIDE_S + HOLD_MIN_S);
+  if(SPIN[e.id]){ e.spinAt = GLIDE_S + DRAW_S; d = Math.max(d, e.spinAt + GLIDE_S + SPIN_S); }   // lines drawn, then one turn
   spans.push({s:total, d:d}); total += d;
 });
 function stepAt(s){ for(var i = 0; i < spans.length; i++){ if(spans[i].s + spans[i].d > s){ return i; } } return E.length - 1; }
@@ -814,12 +818,14 @@ function segHitsBox(g, b){
 // May box b go here, with its leader lead (or null)? Clear of the other boxes, of the leaders drawn so far,
 // and its leader clear of the other leaders and of every other box.
 // The dots drawn on screen this frame, as boxes: no label covers one, no leader runs over one.
-var dotBoxes = [], DOT_PAD = 2, ANCHOR_PX = 9;
+var dotBoxes = [], DOT_PAD = 2, ANCHOR_PX = 9, FAINT = 0.5;
 function projectDots(){
   dotBoxes = [];
   viewer.entities.values.forEach(function(ent){
     var pt = ent.point;
     if(!pt || !ent.isShowing || !C.Property.getValueOrDefault(pt.show, viewer.clock.currentTime, true)){ return; }
+    var col = C.Property.getValueOrUndefined(pt.color, viewer.clock.currentTime);
+    if(col && col.alpha < FAINT){ return; }      // faded places from other steps are background
     var at = ent.position && ent.position.getValue(viewer.clock.currentTime), w = at && seen(at) && C.SceneTransforms.worldToWindowCoordinates(scene, at);
     if(!w){ return; }
     var r = C.Property.getValueOrDefault(pt.pixelSize, viewer.clock.currentTime, 8) / 2 + C.Property.getValueOrDefault(pt.outlineWidth, viewer.clock.currentTime, 0) + DOT_PAD;
@@ -941,6 +947,7 @@ function onScreen(p){
 }
 var tagged = {};                                   // places named by a tag on screen
 var TAG_ROWS = [1, 2, 3, 4, 0, -1, -2, -3, -4, 5, 6, -5, -6, 7, -7], TAG_OUT_PX = [14, 60, 120, 190];
+var TAG_RING_PX = [30, 60, 100, 150, 200, 250], TAG_RING_DEG = 15;   // the fallback: spots around the place
 function placeTags(boxes){
   tagged = {};
   var focus = hotEvent != null ? hotEvent : cur;
@@ -970,8 +977,19 @@ function placeTags(boxes){
       var b = [x, y, x + bw, y + bh], lead = [w.x, w.y, sd > 0 ? b[0] : b[2], (b[1] + b[3]) / 2];
       if(fits(b, w.x, w.y) && clearOf(b, lead, boxes)){ spot = b; side = sd; }
     }); }); });
+    var lead = spot ? [w.x, w.y, side > 0 ? spot[0] : spot[2], (spot[1] + spot[3]) / 2] : null;
+    // None of those: spots all around the place, nearest first, the leader to the tag's nearest edge.
+    for(var ri = 0; !spot && ri < TAG_RING_PX.length; ri++){
+      for(var a = 0; !spot && a < 360; a += TAG_RING_DEG){
+        var rad = a * Math.PI / 180, px = w.x + TAG_RING_PX[ri] * Math.cos(rad), py = w.y - TAG_RING_PX[ri] * Math.sin(rad);
+        var x = Math.cos(rad) >= 0 ? px : px - bw, y = py - bh / 2;
+        x = Math.max(mb[0] + EDGE_PX, Math.min(mb[1] - bw - EDGE_PX, x)); y = Math.max(EDGE_PX, Math.min(over.clientHeight - bh - EDGE_PX, y));
+        var b = [x, y, x + bw, y + bh], ld = [w.x, w.y, Math.max(b[0], Math.min(b[2], w.x)), Math.max(b[1], Math.min(b[3], w.y))];
+        if(fits(b, w.x, w.y) && clearOf(b, ld, boxes)){ spot = b; lead = ld; }
+      }
+    }
     if(!spot){ el.style.display = 'none'; return; }
-    leaders.push([w.x, w.y, side > 0 ? spot[0] : spot[2], (spot[1] + spot[3]) / 2]);
+    leaders.push(lead);
     tagged[fl.f.legs[fl.f.legs.length - 1]] = true;
     el.style.transform = 'translate(' + Math.round(spot[0]) + 'px,' + Math.round(spot[1]) + 'px)';
     boxes.push(spot);
@@ -1422,6 +1440,20 @@ function glideTo(v){
   var h1 = v.heading != null ? C.Math.toRadians(v.heading) : 0, dh = C.Math.negativePiToPi(h1 - a.heading);
   glide = {path:path, r0:a.range, r1:v.km * 1000, p0:a.pitch, p1:C.Math.toRadians(v.pitch), h0:a.heading, dh:dh, top:path.surfaceDistance * CLIMB, from:performance.now(), dur:GLIDE_S};
 }
+var spin = null;
+function spinView(e){ return {lon:SITE.lon, lat:SPIN[e.id].lat, km:SPIN[e.id].km, pitch:-90}; }
+function startSpin(e){ spin = {e:e, u:-GLIDE_S}; glideTo(spinView(e)); }
+// dt: seconds of story time since the last frame. After the glide up, one turn, eased at both ends; then back.
+function stepSpin(dt){
+  if(!spin){ return; }
+  if(!follow || E[cur] !== spin.e){ spin = null; viewer.camera.lookAtTransform(C.Matrix4.IDENTITY); return; }
+  spin.u += dt;
+  if(spin.u < 0){ return; }
+  glide = null;
+  var x = Math.min(1, spin.u / SPIN_S), f = x * x * (3 - 2 * x), v = spinView(spin.e);
+  viewer.camera.lookAt(C.Cartesian3.fromDegrees(v.lon + 360 * f, v.lat), new C.HeadingPitchRange(0, -Math.PI / 2, v.km * 1000));
+  if(x >= 1){ spin = null; viewer.camera.lookAtTransform(C.Matrix4.IDENTITY); }   // back over Beirut, where it began
+}
 function stepGlide(t){
   if(!glide){ return; }
   if(!follow){ glide = null; viewer.camera.lookAtTransform(C.Matrix4.IDENTITY); return; }
@@ -1453,7 +1485,7 @@ function setDone(i, drawing){ flows.forEach(function(fl){ fl.done = fl.ev.i < i 
 function enter(i, animate){
   var was = cur;
   ended = false;
-  if(E[i]){ E[i].pulled = false; E[i].fired = 0; E[i].stageAt = 0; }
+  if(E[i]){ E[i].pulled = false; E[i].fired = 0; E[i].stageAt = 0; E[i].spun = false; }
   cur = i;
   stepU = animate && playing ? 0 : Infinity;
   if(i !== was || animate){
@@ -1465,12 +1497,13 @@ function enter(i, animate){
 }
 // Paused, a step whose ends bunch together is shown close up on its ends.
 function restView(e){ return e.finish && e.finish.close ? backView(e.finish.keys, e.place) : viewOf(e); }
-function go(i){ s = spans[i].s; unpin(); enter(i, false); if(follow){ glideTo(restView(E[i])); } }
+function go(i){ s = spans[i].s; unpin(); enter(i, false); if(follow){ if(SPIN[E[i].id]){ startSpin(E[i]); } else { glideTo(restView(E[i])); } } }
 var last = performance.now(), testRate = 1, chartAt = 0;   // testRate: APP.rate() slows playback for checking
 scene.preRender.addEventListener(function(){
   var t = performance.now(), dt = (t - last) / 1000;
   last = t;
   stepGlide(t);
+  stepSpin(playing ? dt * speed() * testRate : dt);
   if(!playing){ return; }
   s = Math.min(total, s + dt * speed() * testRate);
   var i = stepAt(s);
@@ -1497,6 +1530,7 @@ scene.preRender.addEventListener(function(){
   }
   // Near lines drawn: pull back for the far ones.
   if(e.split && follow && u >= back && !e.pulled){ e.pulled = true; glideTo(viewOf(e)); }
+  if(e.spinAt != null && u >= e.spinAt && !spin && !e.spun && follow){ e.spun = true; startSpin(e); }
   // The blast: the first explosion, then the second, 33 to 35 seconds later in life; here, a beat apart.
   if(e === BLAST){
     if(u >= GLIDE_S && e.fired < 1){ e.fired = 1; strike(L('18:07, the first explosion'), false); }

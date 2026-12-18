@@ -44,20 +44,20 @@ hospitals,hangar12>stgeorge,record,hospital,"Saint George Hospital: wrecked, 4 n
 hospitals,hangar12>karantina_h,record,hospital,"Karantina Governmental Hospital: completely demolished (WHO)",Completely demolished,,"مستشفى الكرنتينا الحكومي: مدمّر كليًا (منظمة الصحة العالمية)",مدمّر كليًا
 hospitals,hangar12>geitawi,record,hospital,"Geitawi Hospital: partly demolished (WHO)",Partly demolished,,"مستشفى الجعيتاوي: مدمّر جزئيًا (منظمة الصحة العالمية)",مدمّر جزئيًا
 hospitals,hangar12>aubmc,record,hospital,"AUB Medical Center: partly demolished (WHO)",Partly demolished,,"المركز الطبي في الجامعة الأميركية: مدمّر جزئيًا (منظمة الصحة العالمية)",مدمّر جزئيًا
-dead,hangar12>damascus,reported,dead,"Syrians killed: at least 43 (Reuters, citing Al Mayadeen)",43 dead,,"سوريون قُتلوا: 43 على الأقل (رويترز نقلًا عن الميادين)",43 قتيلًا
-dead,hangar12>dhaka,reported,dead,Bangladeshis killed,5 dead,,بنغلاديشيون قُتلوا,5 قتلى
-dead,hangar12>manila,reported,dead,Filipinos killed,4 dead,,فلبينيون قُتلوا,4 قتلى
-dead,hangar12>cairo,reported,dead,Egyptians killed,3 dead,,مصريون قُتلوا,3 قتلى
-dead,hangar12>brussels,reported,dead,Belgians killed,2 dead,,بلجيكيون قُتلوا,2 قتيلان
-dead,hangar12>ottawa,reported,dead,Canadians killed,2 dead,,كنديون قُتلوا,2 قتيلان
-dead,hangar12>paris,reported,dead,A French citizen killed,1 dead,,مواطن فرنسي قُتل,قتيل واحد
-dead,hangar12>rome,reported,dead,An Italian citizen killed,1 dead,,مواطنة إيطالية قُتلت,قتيل واحد
-dead,hangar12>addis,reported,dead,An Ethiopian killed,1 dead,,إثيوبية قُتلت,قتيل واحد
-dead,hangar12>athens,reported,dead,A Greek citizen killed,1 dead,,مواطنة يونانية قُتلت,قتيل واحد
-dead,hangar12>thehague,reported,dead,"Hedwig Waltmans-Molier, wife of the Dutch ambassador",1 dead,,"هيدفيغ والتمانس-مولييه، زوجة السفير الهولندي",قتيل واحد
-dead,hangar12>islamabad,reported,dead,A Pakistani child killed,1 dead,,طفل باكستاني قُتل,قتيل واحد
-dead,hangar12>canberra,reported,dead,An Australian killed,1 dead,,أسترالي قُتل,قتيل واحد
-dead,hangar12>berlin,reported,dead,A German embassy employee killed,1 dead,,موظفة في السفارة الألمانية قُتلت,قتيل واحد
-dead,hangar12>washington,reported,dead,A US citizen killed,1 dead,,مواطن أميركي قُتل,قتيل واحد
+dead,hangar12>damascus,reported,dead,"Syrians killed: at least 43 (Reuters, citing Al Mayadeen)",Syria: 43 dead,,"سوريون قُتلوا: 43 على الأقل (رويترز نقلًا عن الميادين)",سوريا: 43 قتيلًا
+dead,hangar12>dhaka,reported,dead,Bangladeshis killed,Bangladesh: 5 dead,,بنغلاديشيون قُتلوا,بنغلاديش: 5 قتلى
+dead,hangar12>manila,reported,dead,Filipinos killed,Philippines: 4 dead,,فلبينيون قُتلوا,الفلبين: 4 قتلى
+dead,hangar12>cairo,reported,dead,Egyptians killed,Egypt: 3 dead,,مصريون قُتلوا,مصر: 3 قتلى
+dead,hangar12>brussels,reported,dead,Belgians killed,Belgium: 2 dead,,بلجيكيون قُتلوا,بلجيكا: 2 قتيلان
+dead,hangar12>ottawa,reported,dead,Canadians killed,Canada: 2 dead,,كنديون قُتلوا,كندا: 2 قتيلان
+dead,hangar12>paris,reported,dead,A French citizen killed,France: 1 dead,,مواطن فرنسي قُتل,فرنسا: قتيل واحد
+dead,hangar12>rome,reported,dead,An Italian citizen killed,Italy: 1 dead,,مواطنة إيطالية قُتلت,إيطاليا: قتيل واحد
+dead,hangar12>addis,reported,dead,An Ethiopian killed,Ethiopia: 1 dead,,إثيوبية قُتلت,إثيوبيا: قتيل واحد
+dead,hangar12>athens,reported,dead,A Greek citizen killed,Greece: 1 dead,,مواطنة يونانية قُتلت,اليونان: قتيل واحد
+dead,hangar12>thehague,reported,dead,"Hedwig Waltmans-Molier, wife of the Dutch ambassador",Netherlands: 1 dead,,"هيدفيغ والتمانس-مولييه، زوجة السفير الهولندي",هولندا: قتيل واحد
+dead,hangar12>islamabad,reported,dead,A Pakistani child killed,Pakistan: 1 dead,,طفل باكستاني قُتل,باكستان: قتيل واحد
+dead,hangar12>canberra,reported,dead,An Australian killed,Australia: 1 dead,,أسترالي قُتل,أستراليا: قتيل واحد
+dead,hangar12>berlin,reported,dead,A German embassy employee killed,Germany: 1 dead,,موظفة في السفارة الألمانية قُتلت,ألمانيا: قتيل واحد
+dead,hangar12>washington,reported,dead,A US citizen killed,United States: 1 dead,,مواطن أميركي قُتل,الولايات المتحدة: قتيل واحد
 london,hangar12>rolls,record,justice,"Beirut Bar Association and others v Savaro Ltd, London",Liable: over £800000,,"نقابة المحامين في بيروت وآخرون ضد سافارو المحدودة، لندن","مسؤولة: أكثر من 800 ألف جنيه"
 grechushkin,justice>sofia,record,justice,"Lebanon's Interpol notice and extradition request for Igor Grechushkin",Extradition refused,,"نشرة الإنتربول وطلب لبنان تسليم إيغور غريتشوشكين",رُفض التسليم

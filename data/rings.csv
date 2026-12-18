@@ -1,0 +1,5 @@
+event,radius_m,label,label_ar
+blast,62,"Crater, about 124 m across","حفرة بعرض نحو 124 م"
+blast,1000,"Saint George Hospital, under 1 km: wrecked","مستشفى الروم، أقل من 1 كم: تحطّم"
+blast,10000,"Homes damaged 10 km away","أضرار في المنازل على بعد 10 كم"
+fa,1750,"Safe distance from homes: 1,750 m (Forensic Architecture)","المسافة الآمنة عن المنازل: 1750 م (فورنسيك آركيتكتشر)"

@@ -1,0 +1,1595 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beirut: Six Years in Hangar 12</title>
+<meta name="description" content="How 2,750 tonnes of ammonium nitrate reached the port of Beirut, sat in hangar 12 for six years while officials passed warnings between them, and exploded on 4 August 2020. With sources, in English and Arabic.">
+<script>window.CESIUM_BASE_URL = 'https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/';</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Widgets/widgets.css" integrity="sha384-ghEeMdcWWzRv/BPeUcX835vcKDGrxvROXisl/Btpv3GeekBUXTSPVcFJpI1Tcrgp" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Cesium.js" integrity="sha384-NjnfFmgGsZtIySUfjWCAj8vyIDsmBcVTfQir26MMRe9pYb7nAJQbnclZdJ0QaMSp" crossorigin="anonymous"></script>
+<script src="i18n-ar.js"></script>
+<script src="i18n.js"></script>
+<script src="dock.js"></script>
+<script src="data.js"></script>
+<script src="tour.js" defer></script>
+<script src="tour-steps.js" defer></script>
+<style>
+:root{--bg:#0f1114;--fg:#eceae4;--muted:#a3a7ad;--line:#33373d;--gold:#ffb703;--red:#ff3b30;--panelH:210px;--mapH:52svh}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:14px/1.45 -apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+#map{position:absolute;top:0;left:0;right:0;bottom:var(--panelH)}
+#map .cesium-viewer-bottom{font-size:10px}
+#map .cesium-credit-logoContainer{display:none!important}
+#sheet{display:contents}
+#grab{display:none}
+button,select{font:13px sans-serif;padding:6px 11px;border:1px solid #666;border-radius:6px;background:#23272d;color:var(--fg);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+a{color:#8fc1ff}
+.l{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.lbl{color:var(--muted)}
+/* Under the map: caption, controls, then the timeline. */
+#panel{position:absolute;left:var(--dock-left-at,0px);right:var(--dock-right-at,0px);bottom:0;height:var(--panelH);box-sizing:border-box;background:var(--bg);border-top:1px solid var(--line);padding:6px 12px;z-index:6;display:flex;flex-direction:column}
+#caption{flex:none;margin:0 0 5px;font:600 13px/1.3 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif;color:#fff;min-height:1.3em;max-height:2.6em;overflow:hidden}
+#caption .d{color:var(--gold);margin-inline-end:6px}
+#row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+#row .lbl{font-size:12px;margin-inline-start:auto}
+#chart{flex:1;min-height:0;width:100%;display:block;cursor:pointer;touch-action:none}
+#tools{position:absolute;top:10px;right:10px;z-index:5;display:grid;gap:5px;width:122px}
+#tools button{width:100%;padding:6px 4px}
+#follow[aria-pressed="true"]{background:var(--gold);color:#111;border-color:var(--gold)}
+#nav{position:absolute;right:10px;bottom:34px;z-index:5;display:grid;grid-template-columns:repeat(3,34px);gap:3px}
+#nav button{width:34px;height:34px;padding:0;font-size:16px;line-height:1;background:rgba(35,39,45,.92)}
+#note{position:absolute;top:10px;right:142px;z-index:6;max-width:280px;background:#fff;color:#222;padding:8px 10px;border-radius:6px;font-size:13px}
+#note[hidden]{display:none}
+#tip{position:fixed;z-index:20;pointer-events:none;background:rgba(15,17,20,.95);border:1px solid var(--line);border-radius:5px;padding:4px 8px;font-size:12px;max-width:300px}
+#tip[hidden]{display:none}
+/* Left panel: title, then the legend and the places. */
+#side{position:absolute;top:0;left:0;bottom:var(--panelH);width:300px;z-index:5;background:var(--bg);border-right:1px solid var(--line);box-sizing:border-box;padding:10px 14px;display:flex;flex-direction:column;overflow:hidden}
+#side h1{font:700 21px/1.15 Georgia,'Times New Roman',serif;margin:2px 0 6px;flex:none}
+#side .sub{margin:0 0 10px;font-size:13px;color:var(--muted);flex:none}
+.esj{display:inline-block;font:600 12px/1.4 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif;color:inherit;opacity:.8;flex:none}
+.tabs{flex:none;display:flex;gap:4px;margin:0 0 6px;border-bottom:1px solid var(--line)}
+#right .tabs{margin:0;padding:8px 12px 0}
+.tabs button{flex:1;padding:6px 4px;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;color:var(--muted);font-size:13px}
+.tabs button[aria-selected=true]{color:var(--fg);border-bottom-color:var(--gold)}
+.tab{flex:1;min-height:0;overflow:auto}
+.tab[hidden]{display:none}
+.lay label{display:flex;gap:7px;align-items:center;min-height:26px;font-size:13px;cursor:pointer}
+.lay input{flex:none;width:16px;height:16px;margin:0}
+.lay .cats{margin-block:0 6px;margin-inline:23px 0;display:grid;gap:2px}
+.lay label:has(input:not(:checked))+.cats{display:none}
+.cats button{display:flex;gap:8px;align-items:center;padding:1px 0;border:0;background:none;font-size:12px;text-align:start}
+.cats button[aria-pressed="false"]{opacity:.45;text-decoration:line-through}
+.cats .n{margin-inline-start:auto;color:var(--muted);font-variant-numeric:tabular-nums;padding-inline-start:6px}
+.sw{flex:none;width:26px;height:4px;border-radius:1px}
+.mk{flex:none;width:12px;height:12px;display:inline-block}
+#placeList{list-style:none;margin:0;padding:0;font-size:12px}
+#placeList li.sec{padding:6px 8px 2px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+#placeList button{display:flex;width:100%;justify-content:space-between;gap:6px;background:none;border:0;border-radius:4px;padding:3px 8px;color:inherit;font:inherit;text-align:start}
+#placeList button:hover,#placeList button.on{background:rgba(255,255,255,.12)}
+#placeList li.new button>span:first-child{font-weight:700}
+#placeList li.new button>span:first-child:before{content:'';display:inline-block;width:6px;height:6px;margin-block:0 1px;margin-inline:0 5px;border-radius:50%;background:var(--red)}
+/* Right panel: the step, the running totals, and details. */
+#right{position:absolute;top:0;right:0;bottom:var(--panelH);width:360px;z-index:5;background:var(--bg);border-left:1px solid var(--line);box-sizing:border-box;display:flex;flex-direction:column}
+#stats{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:4px 10px;padding:10px 16px 8px;border-bottom:1px solid var(--line)}
+#stats div b{display:block;font:700 26px/1 Georgia,'Times New Roman',serif;font-variant-numeric:tabular-nums}
+#stats div span{font-size:11px;color:var(--muted);line-height:1.2;display:block;margin-top:2px}
+#stats div.ch b:after{content:'●';font-size:10px;vertical-align:top;margin-inline-start:3px;color:var(--gold)}
+#stats .red b{color:#ff6b60}
+#stats .amber b{color:var(--gold)}
+#card{padding:10px 16px;font-size:13px}
+#card .d{font:700 22px/1.1 Georgia,'Times New Roman',serif;color:var(--gold)}
+#card h2{font:700 19px/1.2 Georgia,'Times New Roman',serif;margin:4px 0 6px}
+#card p{margin:6px 0}
+#card .src{font-size:12px;margin:8px 0 0;padding-inline-start:16px}
+#card .k{display:inline-block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;padding:1px 6px;border-radius:3px;margin-inline-end:6px;color:#111}
+#warned{padding:0 16px 10px;font-size:12px}
+#warned div{display:flex;align-items:center;gap:6px;margin:1px 0}
+#warned span{flex:none;width:150px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#warned i{display:block;height:8px;background:var(--gold);border-radius:1px}
+#detIn{padding:8px 16px;font-size:13px}
+#detIn h3{margin:6px 0 4px;font-size:15px}
+#detIn .it{border-inline-start:4px solid;padding-block:2px 4px;padding-inline:8px 0;margin:6px 0}
+#detIn .it.on{background:rgba(255,255,255,.08)}
+#detIn .it p{margin:2px 0}
+#about,#intro{position:fixed;inset:0;z-index:3000;background:rgba(0,0,0,.66);display:none;align-items:center;justify-content:center;padding:16px}
+#about .box{background:var(--bg);border:1px solid var(--line);max-width:760px;max-height:85vh;overflow:auto;border-radius:10px;padding:18px 22px}
+#about h2{font:700 20px Georgia,'Times New Roman',serif;margin:0 0 8px}#about h3{font-size:15px;margin:16px 0 4px}
+#about table{border-collapse:collapse;font-size:12px;margin:4px 0 8px}
+#about td,#about th{border:1px solid var(--line);padding:3px 7px;text-align:start;vertical-align:top}
+#intro{z-index:2500}
+#intro .box{max-width:580px;max-height:88vh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:22px 26px;font-size:16px;line-height:1.45}
+#intro h2{font:700 30px Georgia,'Times New Roman',serif;margin:0 0 8px}
+#intro .big{font:700 44px/1 Georgia,'Times New Roman',serif;color:var(--gold)}
+#intro ul{padding-inline-start:20px}
+#intro .go{font-size:17px;padding:8px 18px;background:var(--gold);color:#111;border:0;border-radius:6px;font-weight:700}
+/* HTML over the globe: place labels, the hangar's counter, the crosshair, the rings' names. */
+#over{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden;direction:ltr}
+.lab{position:absolute;left:0;top:0;font:700 16px/1.15 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif;white-space:nowrap;color:#fff;unicode-bidi:plaintext;
+  text-shadow:0 0 3px #000,0 0 2px #000,1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}
+.lab.now{font-size:18px}
+.lab small{display:block;white-space:normal;max-width:220px;font:600 13px sans-serif;color:#d0d3d8}
+.toll{position:absolute;left:0;top:0;pointer-events:auto}
+.toll i{position:absolute;inset:0;border-radius:50%;background:rgba(255,59,48,.55);border:2px solid #ff3b30;box-shadow:0 0 0 1.5px #000;box-sizing:border-box}
+.toll.days i{background:rgba(255,183,3,.45);border-color:#ffb703}
+.toll b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:700 14px sans-serif;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000}
+.toll s{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:2px;white-space:nowrap;text-decoration:none;font:700 13px sans-serif;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000;unicode-bidi:plaintext}
+.ringlab{position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap;font:700 16px/1.15 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif;color:#000;padding:2px 7px;border-radius:3px;box-shadow:0 0 0 1.5px #000;unicode-bidi:plaintext}
+.hl{position:absolute;left:0;top:0;pointer-events:none;z-index:2;display:none}
+.hl i{position:absolute;left:-48px;top:-48px;width:96px;height:96px;background-size:cover;animation:hlp 1.1s ease-out infinite}
+.hl b{position:absolute;left:-40px;top:50px;white-space:nowrap;font:700 15px sans-serif;color:#ffd0cc;background:rgba(15,17,20,.85);padding:2px 6px;border-radius:3px;unicode-bidi:plaintext}
+/* Videos and pictures under a step's text. */
+#card .vid{position:relative;width:100%;aspect-ratio:16/9;margin:6px 0 4px;background:#000}
+#card .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#card .pic{display:block;margin:6px 0 4px}#card .pic img{display:block;max-width:100%;height:auto;margin:0 auto;background:#111}
+#langBtn{float:right;width:max-content;justify-self:end;margin:0 0 6px 10px;padding:6px 14px 6px 11px;min-height:36px;font:700 15px/1.2 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif;color:#fff;background:#1a73e8;border:2px solid #fff;border-radius:999px;box-shadow:0 0 0 3px rgba(26,115,232,.45),0 2px 8px rgba(0,0,0,.4);cursor:pointer;opacity:1}
+#langBtn::before{content:'\1F310\00A0'}
+#langBtn:hover{background:#1557b0}
+#card .vlab{font-size:12px;color:#9aa0a6;margin:0 0 8px}
+/* The blast: a flash at the hangar with its time; the map shakes. */
+.strike{position:absolute;left:0;top:0;pointer-events:none}
+.strike i{position:absolute;left:-90px;top:-90px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,#fff 0,#ffd166 22%,rgba(255,90,0,.75) 48%,rgba(255,59,48,0) 70%);animation:boom 1.6s ease-out forwards}
+.strike.big i{left:-160px;top:-160px;width:320px;height:320px;animation-duration:2.2s}
+.strike b{position:absolute;left:0;top:-110px;transform:translateX(-50%);font:700 17px sans-serif;color:#fff;text-shadow:0 0 4px #000,0 0 2px #000;white-space:nowrap;animation:strikeText 3.2s forwards;unicode-bidi:plaintext}
+.strike.big b{top:-140px;font-size:20px}
+@keyframes boom{0%{transform:scale(.1);opacity:1}60%{opacity:.9}100%{transform:scale(2.6);opacity:0}}
+@keyframes strikeText{0%,75%{opacity:1}100%{opacity:0}}
+.shake{animation:shake .55s}
+#map.quake canvas{animation:quake .8s}
+@keyframes quake{0%,100%{transform:none}10%{transform:translate(-12px,6px)}25%{transform:translate(10px,-8px)}40%{transform:translate(-8px,-5px)}55%{transform:translate(6px,5px)}75%{transform:translate(-3px,2px)}}
+/* Tags on lines: distance, count, or what happened at the end. */
+.dist{position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap;font:700 16px/1.1 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif;
+  color:#000;background:#ff7b00;padding:3px 7px;border-radius:3px;box-shadow:0 0 0 1.5px #000;unicode-bidi:plaintext}
+.dist small{display:block;font:600 13px sans-serif}
+/* A step with no lines says its point on the map: date and headline over its place. */
+.head{position:absolute;left:0;top:0;pointer-events:none;max-width:340px;white-space:normal;text-align:center;unicode-bidi:plaintext;
+  font:700 19px/1.2 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif;color:#fff;background:rgba(10,12,15,.82);border-left:4px solid var(--red);padding:7px 11px;border-radius:4px;animation:headIn .5s ease-out}
+.head small{display:block;font:700 12px sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#ffd400;margin-bottom:2px}
+/* Arabic: right to left, except the map, the timeline and the controls on the map. */
+html[dir=rtl] #langBtn{float:left;margin:0 10px 6px 0}
+html[dir=rtl] canvas,html[dir=rtl] #map,html[dir=rtl] #nav{direction:ltr}
+html[dir=rtl] #tools,html[dir=rtl] #note{direction:rtl}
+html[dir=rtl] .l,html[dir=rtl] .head small{letter-spacing:0}
+@media (hover:none) and (pointer:coarse){#nav{display:none}}
+@keyframes headIn{from{opacity:0;transform:translateY(8px)}}
+@keyframes shake{0%,100%{margin-left:0}20%{margin-left:-6px}40%{margin-left:6px}60%{margin-left:-4px}80%{margin-left:3px}}
+@keyframes hlp{0%{transform:scale(.85);opacity:1}100%{transform:scale(1.3);opacity:.35}}
+@media (max-width:700px){
+  html,body{overflow:hidden}
+  body{display:flex;flex-direction:column;height:100svh}
+  #map{position:relative;inset:auto;flex:none;height:var(--mapH)}
+  #grab{display:flex;flex:none;justify-content:center;align-items:center;min-height:30px;width:100%;padding:0;border:0;border-top:1px solid var(--line);border-radius:0;background:var(--bg);touch-action:none}
+  #grab span{width:40px;height:5px;border-radius:3px;background:#9a9aa2}
+  #sheet{display:block;flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain}
+  #panel{position:static;height:190px;border:0}
+  #right,#side{position:static;width:auto;border:0;display:block}
+  .tab{overflow:visible}
+  #tools{top:6px;right:6px;width:96px;gap:3px}
+  #tools button{font-size:11px;padding:4px 2px}
+  #nav{display:none}                            /* fingers pan, pinch and turn */
+  #note{right:108px;top:6px;max-width:calc(100% - 124px);box-sizing:border-box}
+  .head{max-width:calc(100% - 16px);box-sizing:border-box;font-size:15px}
+  .lay label,.cats button{min-height:32px}
+  .strike.big i{left:-110px;top:-110px;width:220px;height:220px}
+}
+</style>
+</head>
+<body>
+<div id="map">
+  <div id="tools">
+    <button id="follow" type="button" aria-pressed="true">Follow</button>
+    <button id="me" type="button" title="The blast's rings around you">&#8982; My location</button>
+    <button id="tourTop" type="button">Take the tour</button>
+  </div>
+  <div id="nav" role="group" aria-label="Move the map">
+    <button type="button" data-nav="left" title="Turn left" aria-label="Turn left">&#8634;</button><button type="button" data-nav="up" title="Pan north" aria-label="Pan up">&#9650;</button><button type="button" data-nav="right" title="Turn right" aria-label="Turn right">&#8635;</button>
+    <button type="button" data-nav="west" title="Pan left" aria-label="Pan left">&#9664;</button><button type="button" data-nav="north" title="North up, look down" aria-label="North up">N</button><button type="button" data-nav="east" title="Pan right" aria-label="Pan right">&#9654;</button>
+    <button type="button" data-nav="in" title="Zoom in" aria-label="Zoom in">+</button><button type="button" data-nav="down" title="Pan south" aria-label="Pan down">&#9660;</button><button type="button" data-nav="out" title="Zoom out" aria-label="Zoom out">&minus;</button>
+    <button type="button" data-nav="tiltup" title="Tilt toward the horizon" aria-label="Tilt up">&#8599;</button><span></span><button type="button" data-nav="tiltdown" title="Look straight down" aria-label="Tilt down">&#8601;</button>
+  </div>
+  <div id="note" role="status" hidden></div>
+</div>
+<div id="tip" hidden></div>
+<button id="grab" type="button" aria-label="Drag or tap to resize the map"><span></span></button>
+<div id="sheet">
+<div id="panel">
+  <div id="caption" aria-live="polite"></div>
+  <div id="row">
+    <button id="play" type="button">&#9654; Play</button>
+    <button id="restart" type="button" aria-label="Start again" title="Start again">&#8634;</button>
+    <button id="back" type="button" aria-label="Previous step" title="Previous step">&#9664;</button>
+    <button id="next" type="button" aria-label="Next step" title="Next step">&#9654;</button>
+    <span class="lbl" id="chartKey"></span>
+  </div>
+  <canvas id="chart" aria-label="The timeline, 2013 to 2026. Click to go to a date."></canvas>
+</div>
+<div id="right">
+  <div class="tabs" role="tablist"><button type="button" role="tab" data-tab="tabNow" aria-selected="true">Story and totals</button><button type="button" role="tab" data-tab="tabDet" aria-selected="false">Details</button></div>
+  <div id="tabNow" class="tab" role="tabpanel">
+    <div id="stats"></div>
+    <div id="card" aria-live="polite"></div>
+    <div id="warned"></div>
+  </div>
+  <div id="tabDet" class="tab" role="tabpanel" hidden>
+    <div id="detIn"><p class="lbl">Point at a line, a marker or a place in the list to see more. Click one to keep it here while you read.</p></div>
+  </div>
+</div>
+<div id="side">
+  <a class="esj" href="https://wilfredwaters.github.io/gis-for-equity/">&larr; Other ESJ Apps</a>
+  <button id="langBtn" type="button" lang="ar" title="العربية / English">العربية</button>
+  <h1>Beirut: Six Years in Hangar 12</h1>
+  <p class="sub">How 2,750 tonnes of ammonium nitrate came to the port of Beirut, how officials were warned for six years, and what happened when it exploded on 4 August 2020. From court, government and investigative records. Content warning: deaths.</p>
+  <div class="tabs" role="tablist"><button type="button" role="tab" data-tab="legendPane" aria-selected="true">Legend</button><button type="button" role="tab" data-tab="tabPlaces" aria-selected="false">Places <span id="placesN"></span></button></div>
+  <div id="legendPane" class="tab" role="tabpanel">
+    <div id="key" class="lay"></div>
+    <p><button id="aboutBtn" type="button">About and sources</button> <button id="tourBtn" type="button">Take the tour</button></p>
+  </div>
+  <div id="tabPlaces" class="tab" role="tabpanel" hidden><ol id="placeList"></ol></div>
+</div>
+</div>
+
+<div id="intro" role="dialog" aria-modal="true" aria-labelledby="introH"><div class="box">
+  <h2 id="introH">Beirut, 4 August 2020</h2>
+  <p data-l><span class="big" id="introN"></span><br>days that 2,750 tonnes of ammonium nitrate sat in hangar 12 of the port of Beirut, a few hundred meters from homes, before it exploded.</p>
+  <p data-l>Customs, State Security, judges, ministers, a prime minister and a president were told. 218 people were killed. No one has been convicted.</p>
+  <ul>
+    <li data-l><b>Gold lines</b> are warnings: letters and reports from one office to another. <b>Pink lines</b> are the answers. <b>Blue</b> is the ship's voyage.</li>
+    <li data-l>The <b>gold circle</b> on hangar 12 counts the days the cargo sat there. After the blast it turns <b>red</b> and counts the dead; <b>rings</b> show how far the blast reached.</li>
+    <li data-l><b>Thick</b> lines are on the record or from investigative reporting. <b>Thin and paler</b>: planned, alleged or unconfirmed. Only the current step's lines show.</li>
+  </ul>
+  <p class="lbl">Every step names its sources. Where they disagree, the map says so.</p>
+  <p><button id="introPlay" class="go" type="button">&#9654; Play the story</button> <button id="introClose" type="button">Explore the map</button> <button id="introTour" type="button">Take the tour</button></p>
+</div></div>
+<div id="about" role="dialog" aria-modal="true" aria-labelledby="aboutH"><div class="box">
+  <h2 id="aboutH">About this map</h2>
+  <h3>What it shows</h3>
+  <ul>
+    <li data-l><b>The voyage</b>: the ports are on the record (Rustavi, Batumi, Piraeus, Beirut, and Beira as the destination). The paths between them are drawn along the railway and the sea lanes; the ship's exact track is not published. The leg to Beira was never sailed: thin line.</li>
+    <li data-l><b>Warnings</b>: letters, reports and rulings from Human Rights Watch's review of official documents (August 2021) and Wikipedia's account, each dated as the source dates it. Customs wrote to the judge of urgent matters at least six times; only the letters the sources date are drawn.</li>
+    <li data-l><b>Places</b>: offices are placed at their buildings where OpenStreetMap or the sources give them. The Ministry of Public Works, the Interior Ministry, State Security's headquarters and the captain's law firm are placed in central Beirut, approximately: no reliable location was found.</li>
+    <li data-l><b>The blast</b>: 218 dead and over 7,000 injured, as Human Rights Watch counts them. Early counts differed; Human Rights Watch's is used. The yield is the CTBTO's estimate, 0.5 to 1.1 kilotons of TNT. The crater was reported as about 124 m across; OpenStreetMap's outline, drawn here, is about 120 m. Its depth is disputed.</li>
+    <li data-l><b>Rings</b>: the crater; Saint George Hospital, under 1 km away, wrecked; homes damaged 10 km away (CNN); and Forensic Architecture's 1,750 m safety distance. My location draws the same rings around you.</li>
+    <li data-l><b>Where it was felt</b> is from press reports; <b>where it was recorded</b>, from the stations' operators and peer-reviewed papers. Distances are measured on the map from hangar 12.</li>
+    <li data-l><b>The dead by home country</b>: Wikipedia's table of foreign nationals killed, each row sourced. Lebanese dead are not drawn: they lived around the port. Countries are marked by their capitals.</li>
+    <li data-l><b>Ammonium nitrate disasters elsewhere</b>: accidental explosions on Wikipedia's list with 10 or more dead; bombings left out. Barič, Serbia (December 2026) is shown in gray: explosives, not fertilizer, with the same pattern of warnings.</li>
+  </ul>
+  <h3>What is not here</h3>
+  <ul>
+    <li data-l>The cause of the fire is not established. Welding on hangar 12's door that day is widely reported as the likely trigger; it has not been proven in court.</li>
+    <li data-l>How much ammonium nitrate exploded is disputed. An FBI report, as <a href="https://today.lorientlejour.com/article/1270074/fbi-probe-shows-amount-of-chemicals-in-beirut-blast-was-a-fraction-of-original-shipment.html" target="_blank" rel="noopener">Reuters described it in 2021</a>, estimated about 552 tonnes, a fifth of the cargo; what happened to the rest is not established.</li>
+    <li data-l>Whether the shipment was ever meant for Mozambique, or for Beirut, is disputed. Reporting by OCCRP and others raised questions about the ownership and destination; none was proven. Those claims are attributed in the step on the owners.</li>
+    <li data-l>No court has ruled on responsibility. The investigation's indictment has not been issued as of 18 December 2026.</li>
+  </ul>
+  <h3>Every step and its sources</h3>
+  <table id="srcTable"></table>
+  <p>Imagery: Esri World Imagery (Esri, Maxar, Earthstar Geographics). Buildings: Overture Maps Foundation. Crater, silos and port outline: © OpenStreetMap contributors. Pictures: Wikimedia Commons, credited under each. Videos: as named under each. Built on CesiumJS.</p>
+  <p><button id="closeAbout" type="button">Close</button></p>
+</div></div>
+
+<script>
+// The ammonium nitrate of the port of Beirut, step by step.
+//
+//   s (seconds of playback) --> step i --> its place, lines, rings and text
+//                                      \-> totals and timeline, to step i
+//
+// Only the current step's lines show; earlier steps' lines hide, so the story reads one link at a time.
+(function(){
+var C = Cesium, D = window.DATA;
+// Arabic: the data's Arabic text (the *_ar columns) replaces the English; the page's fixed text is looked
+// up in i18n-ar.js. A video with its own Arabic version plays that version.
+if(LANG === 'ar'){
+  Object.keys(D.places).forEach(function(k){ var p = D.places[k]; p.name = p.ar.name || p.name; p.note = p.ar.note || p.note; });
+  D.events.forEach(function(e){
+    ['shown', 'title', 'text'].forEach(function(f){ if(e.ar[f]){ e[f] = e.ar[f]; } });
+    if(e.ar.media){ e.media.forEach(function(m, n){ var a = e.ar.media[n]; m.label = a.label; if(a.video){ m.video = a.video; } }); }
+    if(e.ar.sources){ e.sources.forEach(function(x, n){ x[0] = e.ar.sources[n]; }); }
+  });
+  D.flows.forEach(function(f){ f.label = f.ar.label || f.label; f.tag = f.ar.tag || f.tag; });
+  D.rings.forEach(function(r){ r.label = r.ar.label || r.label; });
+  D.incidents.forEach(function(x){ x.text = x.ar.text || x.text; if(x.ar.sources){ x.sources.forEach(function(y, n){ y[0] = x.ar.sources[n]; }); } });
+}
+translatePage(document.body);
+document.title = L(document.title);
+$('langBtn').textContent = LANG === 'ar' ? 'English' : 'العربية';
+$('langBtn').onclick = function(){ setLang(LANG === 'ar' ? 'en' : 'ar'); };
+var HOME = 'hangar12';                              // the story's center: the hangar, then the crater
+var STEP_S = 3, READ_CHARS_S = 110, READ_MAX_S = 5;   // a step's seconds at 1x: base plus reading time
+var HOLD_MIN_S = 3.5, TAG_HOLD_S = 4;               // every step holds this long after the camera's turn; tags add time
+// A route whose last leg is this small a share of it ends close up.
+var FINISH_SHARE = 0.08, CLUSTER_SHARE = 0.35;
+// Lines converging on one place from very different distances draw near to far, in stages.
+var STAGE_RATIO = 2.5;
+var GLIDE_S = 2.2, DRAW_S = 2.2;                   // the camera's turn, then the lines draw
+var ROUTE_DRAW_S = 4;                              // a voyage draws slower: it is a journey
+var ARC_RISE = 0.16, STEPS = 64, LANE = 0.08;      // arc height and side-by-side spacing, both shares of a leg's length
+var ROUTE_H = 120, ROUTE_PTS = 220;                // sea and rail routes: flat, just above the ground; points along each
+var ARC_PX = 6, THIN_PX = 4, ARROW_PX = 24, SHIP_PX = 34, THIN_ALPHA = 0.7;
+var TOLL_MIN = 10, TOLL_K = 2.2, DAYS_K = 0.45;    // the hangar's circle: radius TOLL_MIN + K * sqrt(count) px
+var FOOT_H = 8;                                    // a footprint's height where Overture has none
+var CLIMB = 0.6;                                   // a camera move climbs to this share of its distance mid-flight
+var HL_PULSES = 5, HL_MS = 1100;
+var NAMES_KM = 40;                                 // the place-name layer hides below this camera height
+var NAMES_MAX_KM = 1500;                           // above this our labels and the basemap's would compete
+var TOLL_SCALE_M = 1.2e5;
+var RING_TOLL_PX = 17;                              // the counter's radius while rings show                          // the hangar's circle shrinks when the camera is higher than this
+var PHONE_PX = 700, SNAPS = [0.3, 0.52, 0.8], MAP_MIN = 0.15, MAP_MAX = 0.9, TAP_PX = 6;
+var ZOOM_FACTOR = 30, MOVE_RATIO = 0.6;
+var NEAR_KM = 60, NEAR_FIT = 3.2, NEAR_MIN_KM = 5;   // near steps (within the city): from above, every end just in frame
+var PORT_KM = 3;                                    // a lone place this close to the hangar is seen close up and tilted
+// The blast: two flashes, as the sources time them, then the rings spread out, smallest first.
+var BLAST_FLASH_S = 0.9, RING_GROW_S = 1.6, RING_STAGGER_S = 0.7, RING_HOLD_S = 2;
+// Steps that show the blast's rings, besides the step each ring belongs to.
+var RING_ALSO = {felt:true, hospitals:true, space:true, fa:true};
+var RED = '#ff3b30', GRAY = '#9aa0a6', WARN = '#ffb703';
+// One color per meaning, as lines.
+var LINE = {
+  land:[L('By rail or road'), '#ffffff'], sea:[L('By sea'), '#4da6ff'], warning:[L('Warnings: letters and reports'), WARN],
+  reply:[L('Answers and referrals'), '#ff5ccd'], owner:[L('Owners and buyer'), '#a96bff'], response:[L('Firefighters sent'), '#ff9f9f'],
+  felt:[L('Felt, with distance'), '#ff7b00'], recorded:[L('Recorded by instruments, with distance'), '#c6ff00'],
+  hospital:[L('Hospitals hit'), '#00e5ff'], dead:[L('The dead, by home country'), RED], justice:[L('Courts abroad'), '#00ff6a']};
+var TIER = {record:[L('On the record (thick line)'), 'solid'], reported:[L('Investigative reporting (thick line)'), 'solid'], unverified:[L('Planned, alleged or unconfirmed (thin, paler line)'), 'thin']};
+var KIND = {warning:[L('Warning'), WARN], voyage:[L('Voyage'), '#4da6ff'], port:[L('In port'), '#4da6ff'], ruling:[L('Ruling'), '#ff5ccd'],
+  claim:[L('Claims'), '#cfd2d6'], fire:[L('Fire'), '#ff9f00'], blast:[L('Explosion'), RED], reach:[L('Reach'), '#ff7b00'],
+  response:[L('Aftermath'), '#ff8fa3'], probe:[L('Investigation'), '#00ff6a'], obstruction:[L('Obstruction'), '#ff5ccd'], world:[L('Elsewhere'), '#ffb000']};
+// The rings' colors: the blast's red to amber, outward; Forensic Architecture's safety distance white and dashed.
+var RING_COL = ['#ff3b30', '#ff7b00', '#ffd400'], FA_COL = '#ffffff';
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+// Labels and tags wrap after WRAP_WORDS words: short lines read at a glance.
+var WRAP_WORDS = 3;
+function wrap(t){ var w = String(t).split(/\s+/), out = []; for(var n = 0; n < w.length; n += WRAP_WORDS){ out.push(esc(w.slice(n, n + WRAP_WORDS).join(' '))); } return out.join('<br>'); }
+function num(n){ return Math.round(n).toLocaleString(LOCALE); }
+function day(d){ return Date.parse(d + 'T12:00:00Z'); }
+function year(e){ return +e.date.slice(0, 4); }
+var DAY_MS = 864e5;
+var DAYF = new Intl.DateTimeFormat(LANG === 'ar' ? 'ar-LB-u-nu-latn' : 'en-GB', {day:'numeric', month:'long', year:'numeric', timeZone:'UTC'});
+// Where a source gives a span or a time, the table says so in its own words.
+function when(e){ return e.shown || DAYF.format(day(e.date)); }
+
+// --- The story: one step per event -----------------------------------------------
+
+var P = D.places, E = D.events;
+E.forEach(function(e, i){ e.i = i; e.t = day(e.date); e.flows = []; });
+var byId = {};
+E.forEach(function(e){ byId[e.id] = e; });
+var ARRIVE = byId.arrives, STORED = byId.hangar, BLAST = byId.blast, WORLD = byId.world;
+var spans = [], total = 0;
+function kmBetween(a, b){ return new C.EllipsoidGeodesic(C.Cartographic.fromDegrees(P[a].lon, P[a].lat), C.Cartographic.fromDegrees(P[b].lon, P[b].lat)).surfaceDistance / 1000; }
+function farKm(e, k){ return kmBetween(e.place, k); }
+// A flow is "late" when it leaves the step's own region: near lines draw close up first,
+// then the camera pulls back and the far ones draw.
+function far(e, f){ return f.legs.some(function(k){ return farKm(e, k) > NEAR_KM; }); }
+function splits(e){ var f = D.flows.filter(function(x){ return x.event === e.id; }); return f.some(function(x){ return far(e, x); }) && f.some(function(x){ return !far(e, x); }); }
+function lastShare(f){
+  if(f.legs.length < 3){ return 1; }
+  var all = 0;
+  for(var n = 1; n < f.legs.length; n++){ all += kmBetween(f.legs[n - 1], f.legs[n]); }
+  return kmBetween(f.legs[f.legs.length - 2], f.legs[f.legs.length - 1]) / all;
+}
+// Stages: lines that all end at the step's place, grouped by how far they start.
+function stagesOf(e){
+  var f = D.flows.filter(function(x){ return x.event === e.id; });
+  if(f.length < 3 || f.some(function(x){ return x.legs[x.legs.length - 1] !== e.place; })){ return null; }
+  var by = f.map(function(x){ return {f:x, km:kmBetween(x.legs[0], e.place)}; }).sort(function(a, b){ return a.km - b.km; });
+  var out = [[by[0]]];
+  for(var n = 1; n < by.length; n++){
+    var last = out[out.length - 1];
+    if(by[n].km > STAGE_RATIO * last[last.length - 1].km){ out.push([by[n]]); } else { last.push(by[n]); }
+  }
+  return out.length > 1 ? out.map(function(g){ return g.map(function(x){ return x.f; }); }) : null;
+}
+function stageOf(fl){ for(var n = 0; n < fl.ev.stages.length; n++){ if(fl.ev.stages[n].indexOf(fl.f) >= 0){ return n; } } return 0; }
+function stageView(e, n){
+  var ks = {}; ks[e.place] = 1;
+  for(var m = 0; m <= n; m++){ e.stages[m].forEach(function(f){ f.legs.forEach(function(k){ ks[k] = 1; }); }); }
+  return viewOfKeys(Object.keys(ks));
+}
+// The close-up: the ends of the step's short last legs, or ends bunched far from the start.
+function finishOf(e){
+  var f = D.flows.filter(function(x){ return x.event === e.id && !x.route; });
+  if(!f.length || splits(e)){ return null; }
+  var ends = f.filter(function(x){ return lastShare(x) < FINISH_SHARE; });
+  var tips = f.map(function(x){ return x.legs[x.legs.length - 1]; }), spread = 0, run = Infinity;
+  tips.forEach(function(a){ tips.forEach(function(b){ spread = Math.max(spread, kmBetween(a, b)); }); });
+  f.forEach(function(x){ run = Math.min(run, kmBetween(x.legs[0], x.legs[x.legs.length - 1])); });
+  if(!ends.length && spread > 0 && spread < CLUSTER_SHARE * run){ return {keys:tips, to:null, close:true}; }
+  if(!ends.length){ return null; }
+  var ks = {};
+  ends.forEach(function(x){ ks[x.legs[x.legs.length - 2]] = 1; ks[x.legs[x.legs.length - 1]] = 1; });
+  return {keys:Object.keys(ks), to:ends[0].legs[ends[0].legs.length - 1]};
+}
+function ringsOf(e){ return D.rings.filter(function(r){ return r.event === e.id; }); }
+E.forEach(function(e){
+  var d = STEP_S + Math.min(READ_MAX_S, e.text.length / READ_CHARS_S);
+  e.split = splits(e);
+  e.stages = stagesOf(e);
+  e.finish = e.stages ? null : finishOf(e);
+  e.route = D.flows.some(function(f){ return f.event === e.id && f.route && D.routes[f.route].mode === 'sea'; });
+  if(e.route){ d += ROUTE_DRAW_S - DRAW_S; }
+  if(e.stages){ d += (e.stages.length - 1) * (GLIDE_S + DRAW_S); }
+  if(e.split || e.finish){ d += GLIDE_S + DRAW_S; }
+  var nr = ringsOf(e).length;
+  if(nr){ d += (e.kind === 'blast' ? BLAST_FLASH_S : 0) + RING_GROW_S + (nr - 1) * RING_STAGGER_S + RING_HOLD_S; }
+  if(D.flows.some(function(f){ return f.event === e.id && f.tag; })){ d += TAG_HOLD_S; }
+  d = Math.max(d, GLIDE_S + HOLD_MIN_S);
+  spans.push({s:total, d:d}); total += d;
+});
+function stepAt(s){ for(var i = 0; i < spans.length; i++){ if(spans[i].s + spans[i].d > s){ return i; } } return E.length - 1; }
+var s = 0, cur = E.length - 1, playing = false;
+var off = {};                                      // layers and categories switched off
+function lastStep(){ return cur === E.length - 1; }
+// Seconds into the current step while it plays; Infinity when paused, so everything it draws is whole.
+var stepU = Infinity;
+
+// --- Globe ---------------------------------------------------------------------
+
+C.Ion.defaultAccessToken = undefined;
+// Phones and tablets: iOS Safari closes a page that uses too much memory, so draw lighter there.
+var PHONE = matchMedia('(pointer:coarse)').matches || Math.min(screen.width, screen.height) <= 820;
+var FOOT_KM = PHONE ? 5 : 12, FOOT_DROP_KM = PHONE ? 15 : 40;   // footprints show below this camera range; dropped above that
+var viewer = new C.Viewer('map', {
+  baseLayer:new C.ImageryLayer(new C.UrlTemplateImageryProvider({url:'https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?blankTile=false', maximumLevel:19,
+    credit:new C.Credit(L('Imagery: Esri, Maxar, Earthstar Geographics'), true)})),
+  animation:false, timeline:false, baseLayerPicker:false, geocoder:false, homeButton:false, sceneModePicker:false,
+  navigationHelpButton:false, fullscreenButton:false, infoBox:false, selectionIndicator:false,
+  msaaSamples:PHONE ? 1 : 4});   // 4x multisampling costs phones memory they lack
+if(PHONE){ viewer.scene.globe.maximumScreenSpaceError = 3; viewer.scene.globe.tileCacheSize = 40; }
+// Cesium's own credit wording, in Arabic too.
+if(LANG === 'ar'){
+  var credWords = {'.cesium-credit-expand-link':'Data attribution', '.cesium-credit-lightbox-title':'Data provided by:'};
+  viewer.scene.postRender.addEventListener(function(){
+    Object.keys(credWords).forEach(function(sel){ document.querySelectorAll(sel).forEach(function(el){ var t = L(credWords[sel]); if(el.textContent !== t){ el.textContent = t; } }); });
+  });
+}
+var scene = viewer.scene;
+scene.globe.showGroundAtmosphere = false;
+scene.fog.enabled = false;
+scene.globe.baseColor = C.Color.fromCssColorString('#1a2430');
+var hand = scene.screenSpaceCameraController;
+hand.minimumZoomDistance = 120;
+hand.zoomFactor = ZOOM_FACTOR;
+hand.maximumMovementRatio = MOVE_RATIO;
+hand.minimumTrackBallHeight = Infinity;            // dragging pans the ground at every height
+hand.tiltEventTypes = [C.CameraEventType.RIGHT_DRAG].concat(hand.tiltEventTypes);
+// Place names; hidden when the camera is low, where their tiles would blow up into a blur.
+var names = viewer.imageryLayers.addImageryProvider(new C.UrlTemplateImageryProvider({url:'https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', maximumLevel:13}));
+names.alpha = 0.85;
+
+var SITE = P[HOME], siteAt = C.Cartesian3.fromDegrees(SITE.lon, SITE.lat);
+var VIEWS = {
+  port:{lon:SITE.lon, lat:SITE.lat, km:2.4, pitch:-42},     // close and tilted: the port's buildings stand up
+  blast:{lon:SITE.lon + 0.02, lat:SITE.lat - 0.03, km:34, pitch:-62},   // the 10 km ring whole, the city inside it
+  world:{lon:SITE.lon, lat:SITE.lat, km:15000, pitch:-90}};  // the end: the globe, Beirut at its center
+// Steps that need their own view: the hangar's move is 300 m, the blast's reach 10 km.
+var STEP_VIEW = {hangar:{lon:35.5190, lat:33.9035, km:1.3, pitch:-40}, blast:VIEWS.blast, fa:{lon:SITE.lon, lat:SITE.lat - 0.004, km:7.5, pitch:-58},
+  silos:{lon:35.5182, lat:33.9008, km:1.2, pitch:-30}, space:{lon:SITE.lon + 0.01, lat:SITE.lat - 0.02, km:18, pitch:-65}};
+var follow = true;
+function setFollow(on){ follow = on; $('follow').setAttribute('aria-pressed', on); }
+$('follow').onclick = function(){ setFollow(!follow); if(follow){ glideTo(restView(E[cur])); } };
+function fly(v, dur){
+  viewer.camera.flyToBoundingSphere(new C.BoundingSphere(C.Cartesian3.fromDegrees(v.lon, v.lat), 0), {offset:new C.HeadingPitchRange(C.Math.toRadians(v.heading || 0), C.Math.toRadians(v.pitch), v.km * 1000), duration:dur == null ? 2 : dur});
+}
+
+// --- Buildings and outlines ----------------------------------------------------------
+
+// Overture footprints, extruded, built only when the camera comes close and dropped when it leaves.
+var feet = null;
+function makeFeet(){
+  return scene.primitives.add(new C.Primitive({
+    geometryInstances:D.buildings.map(function(b){
+      return new C.GeometryInstance({geometry:new C.PolygonGeometry({polygonHierarchy:new C.PolygonHierarchy(C.Cartesian3.fromDegreesArray([].concat.apply([], b.r))),
+        extrudedHeight:b.h || FOOT_H, height:0}), attributes:{color:C.ColorGeometryInstanceAttribute.fromColor(C.Color.fromCssColorString('#f0dfb8'))}});
+    }),
+    appearance:new C.PerInstanceColorAppearance({translucent:false, closed:true})}));
+}
+// The port, the silos and (from the blast on) the crater, from OpenStreetMap, on the ground when close.
+var OUTLINE_KM = 40, OUT_COL = {port:'#8fc1ff', silos:'#ffd166', crater:RED};
+D.outline.forEach(function(b){
+  var ring = C.Cartesian3.fromDegreesArray([].concat.apply([], b.r));
+  b.pts = ring;
+  viewer.entities.add({polyline:{positions:ring, clampToGround:true, width:b.part === 'port' ? 2 : 3, material:C.Color.fromCssColorString(OUT_COL[b.part]),
+    distanceDisplayCondition:new C.DistanceDisplayCondition(0, OUTLINE_KM * 1000),
+    show:new C.CallbackProperty(function(){ return !off.outline && (b.part !== 'crater' || afterBlast()); }, false)}});
+});
+function afterBlast(){ return ended || cur > BLAST.i || cur === BLAST.i && stepU >= GLIDE_S + BLAST_FLASH_S; }
+
+// --- Lines: each flow, leg by leg; voyages along their routes ---------------------------
+//
+// A leg rises in proportion to its own length, so a hop across Beirut stays low. A voyage lies flat on the
+// sea or the land, along its route. Legs shared within one step sit side by side.
+
+var hotEvent = null, pinned = null;                // the step pointed at, the thing pinned
+function lit(ev){ return ev.i === cur || ended && lastStep() || hotEvent === ev.i; }
+function legPts(a, b, side){
+  var ca = C.Cartographic.fromDegrees(a.lon, a.lat), cb = C.Cartographic.fromDegrees(b.lon, b.lat);
+  var g = new C.EllipsoidGeodesic(ca, cb), len = g.surfaceDistance, pts = [];
+  for(var n = 0; n <= STEPS; n++){
+    var f = n / STEPS, c = g.interpolateUsingFraction(f), lift = Math.sin(Math.PI * f);
+    var p = C.Cartesian3.fromRadians(c.longitude, c.latitude, ARC_RISE * len * lift);
+    if(side){
+      var c1 = g.interpolateUsingFraction(Math.max(0, f - 0.01)), c2 = g.interpolateUsingFraction(Math.min(1, f + 0.01));
+      var dir = C.Cartesian3.subtract(C.Cartesian3.fromRadians(c2.longitude, c2.latitude), C.Cartesian3.fromRadians(c1.longitude, c1.latitude), new C.Cartesian3());
+      var out = C.Cartesian3.normalize(C.Cartesian3.cross(C.Cartesian3.normalize(p, new C.Cartesian3()), dir, new C.Cartesian3()), new C.Cartesian3());
+      C.Cartesian3.add(p, C.Cartesian3.multiplyByScalar(out, side * len * lift, out), p);
+    }
+    pts.push(p);
+  }
+  return {pts:pts, len:len, n:STEPS};
+}
+// A route ([lat, lon] points): great-circle pieces, points shared out by length, flat on the surface.
+function routePts(route){
+  var segs = [], len = 0;
+  for(var n = 1; n < route.length; n++){
+    var g = new C.EllipsoidGeodesic(C.Cartographic.fromDegrees(route[n - 1][1], route[n - 1][0]), C.Cartographic.fromDegrees(route[n][1], route[n][0]));
+    segs.push(g); len += g.surfaceDistance;
+  }
+  var pts = [];
+  segs.forEach(function(g, m){
+    var k = Math.max(2, Math.round(ROUTE_PTS * g.surfaceDistance / len));
+    for(var j = m ? 1 : 0; j <= k; j++){ var c = g.interpolateUsingFraction(j / k); pts.push(C.Cartesian3.fromRadians(c.longitude, c.latitude, ROUTE_H)); }
+  });
+  return {pts:pts, len:len, n:pts.length - 1};
+}
+function material(tier, col){
+  return new C.PolylineOutlineMaterialProperty({color:col, outlineColor:C.Color.BLACK.withAlpha(0.8), outlineWidth:1.5});
+}
+function arrowImage(hue){
+  var c = document.createElement('canvas'); c.width = c.height = 64;
+  var x = c.getContext('2d');
+  x.beginPath(); x.moveTo(60, 32); x.lineTo(10, 8); x.lineTo(22, 32); x.lineTo(10, 56); x.closePath();
+  x.lineJoin = 'round'; x.lineWidth = 8; x.strokeStyle = '#000'; x.stroke(); x.fillStyle = hue; x.fill();
+  return c.toDataURL();
+}
+// A cargo ship from above, bow to the right: hull, bridge at the stern, hatches.
+function shipImage(hue){
+  var c = document.createElement('canvas'); c.width = c.height = 64;
+  var x = c.getContext('2d');
+  x.beginPath(); x.moveTo(62, 32); x.quadraticCurveTo(52, 20, 40, 20); x.lineTo(6, 20); x.lineTo(4, 32); x.lineTo(6, 44); x.lineTo(40, 44); x.quadraticCurveTo(52, 44, 62, 32); x.closePath();
+  x.lineJoin = 'round'; x.lineWidth = 6; x.strokeStyle = '#000'; x.stroke(); x.fillStyle = hue; x.fill();
+  x.fillStyle = '#fff'; x.fillRect(8, 24, 9, 16); x.strokeStyle = '#000'; x.lineWidth = 2; x.strokeRect(8, 24, 9, 16);
+  x.fillStyle = 'rgba(0,0,0,.45)'; [22, 31, 40].forEach(function(h){ x.fillRect(h, 25, 7, 14); });
+  return c.toDataURL();
+}
+var occNow = null;
+scene.preRender.addEventListener(function(){ occNow = new C.EllipsoidalOccluder(C.Ellipsoid.WGS84, viewer.camera.positionWC); });
+function seen(p){ return !occNow || occNow.isPointVisible(p); }
+function legEnd(leg){ return leg.pts[leg.n]; }
+var flows = D.flows.map(function(f, k){
+  var ev = byId[f.event], hue = LINE[f.line][1], col = C.Color.fromCssColorString(hue);
+  var fl = {k:k, f:f, ev:ev, hue:hue, legs:[], done:0, late:ev.split && far(ev, f), route:f.route ? D.routes[f.route] : null};
+  ev.flows.push(fl);
+  if(fl.route){ fl.legs.push(routePts(fl.route.pts)); }
+  else {
+    f.legs.slice(1).forEach(function(to, n){
+      // Lanes count legs between the same two places either way, so a letter and its answer run side by side;
+      // a leg drawn the other way round flips its offset, so the lanes stay apart on the ground.
+      var from = f.legs[n], fwd = from + '>' + to, rev = to + '>' + from;
+      var same = D.flows.filter(function(o){ var j = o.legs.join('>'); return o.event === f.event && (j.indexOf(fwd) >= 0 || j.indexOf(rev) >= 0); });
+      var at = same.indexOf(f), side = same.length > 1 ? (at - (same.length - 1) / 2) * LANE * (from < to ? 1 : -1) : 0;
+      fl.legs.push(legPts(P[from], P[to], side));
+    });
+  }
+  var lens = fl.legs.map(function(l){ return l.len; }), sum = lens.reduce(function(a, b){ return a + b; }, 0);
+  fl.cut = ev.finish && lens.length > 1 && lens[lens.length - 1] / sum < FINISH_SHARE ? 1 - lens[lens.length - 1] / sum : 1;
+  fl.on = function(){ return !off.flows && !off['line-' + f.line] && !off['tier-' + f.tier] && ev.i <= cur; };
+  var thin = f.tier === 'unverified', bright = thin ? col.withAlpha(THIN_ALPHA) : col;
+  var tint = new C.CallbackProperty(function(){ return bright; }, false);
+  var width = new C.CallbackProperty(function(){ return thin ? THIN_PX : ARC_PX; }, false);
+  var shows = function(){ return fl.on() && lit(ev); };
+  // fl.done: share of the whole route drawn, 0 to 1; each leg takes its share by length.
+  var before = 0;
+  fl.legs.forEach(function(leg){
+    var a = before / sum, b = (before + leg.len) / sum;
+    before += leg.len;
+    leg.shown = function(){ return Math.max(0, Math.min(1, (fl.done - a) / (b - a || 1))); };
+    viewer.entities.add({polyline:{positions:new C.CallbackProperty(function(){
+        var n = Math.max(2, Math.round(leg.shown() * leg.n) + 1);
+        return leg.shown() <= 0 ? [] : leg.pts.slice(0, n);
+      }, false), width:width, arcType:C.ArcType.NONE, material:material(f.tier, tint),
+      show:new C.CallbackProperty(function(){ return shows() && leg.shown() > 0; }, false)}}).flow = k;
+  });
+  // The arrowhead, or the ship on a sea route, rides the tip of the last leg drawn.
+  function tipAt(){
+    for(var n = fl.legs.length - 1; n >= 0; n--){ var lg = fl.legs[n], sh = lg.shown(); if(sh > 0){ return {leg:lg, i:Math.max(1, Math.round(sh * lg.n))}; } }
+    return null;
+  }
+  var ship = fl.route && fl.route.mode === 'sea', px = ship ? SHIP_PX : ARROW_PX;
+  viewer.entities.add({position:new C.CallbackProperty(function(){ var t = tipAt(); return t ? t.leg.pts[t.i] : siteAt; }, false),
+    billboard:{image:ship ? shipImage(hue) : arrowImage(hue), width:thin ? px * 0.75 : px, height:thin ? px * 0.75 : px, disableDepthTestDistance:Infinity,
+      rotation:new C.CallbackProperty(function(){
+        var t = tipAt();
+        if(!t){ return 0; }
+        var back = ship ? 4 : 2;
+        var w1 = C.SceneTransforms.worldToWindowCoordinates(scene, t.leg.pts[t.i]), w0 = C.SceneTransforms.worldToWindowCoordinates(scene, t.leg.pts[Math.max(0, t.i - back)]);
+        return w0 && w1 ? Math.atan2(-(w1.y - w0.y), w1.x - w0.x) : 0;
+      }, false),
+      show:new C.CallbackProperty(function(){ var t = tipAt(); return shows() && !!t && seen(t.leg.pts[t.i]); }, false)}}).flow = k;
+  return fl;
+});
+
+// --- Markers -------------------------------------------------------------------------
+
+var NODE = {state:{px:11, fill:'#ffffff', ring:'#000000'}, court:{px:11, fill:'#00ff6a', ring:'#000000'}, hospital:{px:11, fill:'#00e5ff', ring:'#000000'},
+  seaport:{px:11, fill:'#4da6ff', ring:'#000000'}, origin:{px:11, fill:'#ffffff', ring:'#4da6ff'}, owner:{px:11, fill:'#a96bff', ring:'#000000'},
+  heard:{px:10, fill:'#ff7b00', ring:'#000000'}, recorded:{px:10, fill:'#c6ff00', ring:'#000000'}, home:{px:10, fill:RED, ring:'#000000'},
+  place:{px:11, fill:'#ffffff', ring:RED}, port:{px:11, fill:'#4da6ff', ring:'#ffffff'}, site:{px:11, fill:'#ffd166', ring:'#000000'}};
+var marked = {};                                   // places with a marker: reached by a line, or a step's own place
+D.flows.forEach(function(f){ f.legs.forEach(function(k){ marked[k] = 1; }); });
+E.forEach(function(e){ marked[e.place] = 1; });
+delete marked[HOME];                               // the hangar has its counter
+Object.keys(marked).forEach(function(k){
+  var p = P[k], st = NODE[p.kind];
+  if(!st){ return; }
+  var at = C.Cartesian3.fromDegrees(p.lon, p.lat, 30);
+  var fill = C.Color.fromCssColorString(st.fill), ring = C.Color.fromCssColorString(st.ring);
+  function bright(){ return E[cur].place === k || flows.some(function(fl){ return fl.on() && lit(fl.ev) && fl.done > 0 && fl.f.legs.indexOf(k) >= 0; }); }
+  viewer.entities.add({position:at, point:{pixelSize:st.px, outlineWidth:2.5, disableDepthTestDistance:Infinity,
+    color:new C.CallbackProperty(function(){ return bright() ? fill : fill.withAlpha(0.35); }, false),
+    outlineColor:new C.CallbackProperty(function(){ return bright() ? ring : ring.withAlpha(0.35); }, false),
+    show:new C.CallbackProperty(function(){ return (reached(k) || E[cur].place === k) && seen(at); }, false)}}).place = k;
+});
+// A place is on the map once a line the filters show has reached it, or a step has been there.
+function reached(k){ return k === HOME || flows.some(function(fl){ return fl.on() && fl.done > 0 && fl.f.legs.indexOf(k) >= 0; }) || E.some(function(e){ return e.i <= cur && e.place === k; }); }
+
+// --- Ammonium nitrate disasters elsewhere (incidents.csv) --------------------------------
+// An orange ring at each, its area by its dead; Barič gray. Shown in the closing step and after.
+var INC = D.incidents, INC_COL = '#ffb000', BARIC_COL = '#cfd2d6';
+var MONF = new Intl.DateTimeFormat(LANG === 'ar' ? 'ar-LB-u-nu-latn' : 'en-GB', {month:'long', year:'numeric', timeZone:'UTC'});
+INC.forEach(function(x){ x.t = Date.UTC(+x.date.slice(0, 4), x.date.length > 4 ? +x.date.slice(5, 7) - 1 : 6, x.date.length > 7 ? +x.date.slice(8, 10) : 1, 12); x.y = +x.date.slice(0, 4); });
+function worldOn(){ return !off.incidents && (cur === WORLD.i || ended && lastStep()); }
+function incAt(k){ return worldOn() ? INC.filter(function(x){ return x.place === k; }) : []; }
+INC.forEach(function(x){
+  var p = P[x.place], at = C.Cartesian3.fromDegrees(p.lon, p.lat, 60), col = x.what === 'warned' ? BARIC_COL : INC_COL;
+  viewer.entities.add({position:at, point:{pixelSize:12 + 2.2 * Math.sqrt(x.dead || 1),
+    color:C.Color.fromCssColorString(col).withAlpha(0.3), outlineColor:C.Color.fromCssColorString(col), outlineWidth:3, disableDepthTestDistance:Infinity,
+    show:new C.CallbackProperty(function(){ return worldOn() && seen(at); }, false)}}).place = x.place;
+});
+
+// --- Rings: the blast's reach, spreading out from the hangar; the same around you -------------
+
+// A ring: a circle on the ground and a pale fill, growing from nothing to its radius.
+// grow() gives the share of its radius drawn, 0 to 1; show() whether it is on.
+var rings = [];
+function addRing(center, m, label, col, dash, show, grow){
+  var frame = C.Transforms.eastNorthUpToFixedFrame(center), N = 120, unit = [];
+  for(var n = 0; n <= N; n++){ unit.push([Math.cos(2 * Math.PI * n / N), Math.sin(2 * Math.PI * n / N)]); }
+  var c = C.Color.fromCssColorString(col), r = {center:center, frame:frame, m:m, label:label, col:col, show:show, grow:grow, el:null};
+  function radius(){ var g = grow(); return m * (1 - Math.pow(1 - g, 3)); }      // eases out: fast, then settling
+  r.radius = radius;
+  viewer.entities.add({polyline:{positions:new C.CallbackProperty(function(){
+      var R = Math.max(1, radius());
+      return unit.map(function(u){ return C.Matrix4.multiplyByPoint(frame, new C.Cartesian3(u[0] * R, u[1] * R, 2), new C.Cartesian3()); });
+    }, false), width:dash ? 3 : 4, arcType:C.ArcType.NONE,
+    material:dash ? new C.PolylineDashMaterialProperty({color:c, gapColor:C.Color.BLACK.withAlpha(0.6), dashLength:18}) : new C.PolylineOutlineMaterialProperty({color:c, outlineColor:C.Color.BLACK.withAlpha(0.8), outlineWidth:1.5}),
+    show:new C.CallbackProperty(function(){ return !!show() && grow() > 0; }, false)}});
+  if(!dash){
+    viewer.entities.add({position:center, ellipse:{semiMajorAxis:new C.CallbackProperty(function(){ return Math.max(1, radius()); }, false),
+      semiMinorAxis:new C.CallbackProperty(function(){ return Math.max(1, radius()); }, false), height:1,
+      material:c.withAlpha(m < 100 ? 0.55 : 0.12), show:new C.CallbackProperty(function(){ return !!show() && grow() > 0; }, false)}});
+  }
+  rings.push(r);
+  return r;
+}
+// The story's rings: each grows in its own step, after the camera's turn (and, at the blast, the flashes),
+// smallest first; whole in the steps that look back at the blast.
+var blastRings = D.rings.filter(function(r){ return r.event === 'blast'; }).sort(function(a, b){ return a.m - b.m; });
+D.rings.forEach(function(d){
+  var e = byId[d.event], j = ringsOf(e).sort(function(a, b){ return a.m - b.m; }).indexOf(d);
+  var t0 = GLIDE_S + (e.kind === 'blast' ? BLAST_FLASH_S : 0) + j * RING_STAGGER_S;
+  var col = d.event === 'blast' ? RING_COL[blastRings.indexOf(d)] : FA_COL;
+  addRing(siteAt, d.m, d.label, col, d.event !== 'blast', function(){
+    if(off.rings){ return false; }
+    if(ended && lastStep()){ return true; }
+    return cur === e.i || d.event === 'blast' && !!RING_ALSO[E[cur].id] && cur > e.i;
+  }, function(){ return cur === e.i ? Math.max(0, Math.min(1, (stepU - t0) / RING_GROW_S)) : 1; });
+});
+// My location: the same rings, centered where you are, so the distances read against places you know.
+var meRings = null, meAt = null;
+function ringsAroundMe(pos){
+  meAt = pos;
+  if(meRings){ return; }
+  meRings = D.rings.slice().sort(function(a, b){ return a.m - b.m; }).map(function(d){
+    var col = d.event === 'blast' ? RING_COL[blastRings.indexOf(d)] : FA_COL;
+    return addRing(pos, d.m, d.label, col, d.event !== 'blast', function(){ return !!meAt; }, function(){ return 1; });
+  });
+}
+
+// --- HTML over the globe: the hangar's counter, labels, the crosshair ----------------
+
+var over = document.createElement('div');
+over.id = 'over';
+$('map').appendChild(over);
+// The hangar's circle: before the blast it counts the days the cargo has sat there (gold); after, the dead (red).
+var toll = document.createElement('div');
+toll.className = 'toll';
+toll.innerHTML = '<i></i><b></b><s></s>';
+over.appendChild(toll);
+function tollTip(){ return afterBlast() ? L('{n} killed, {h} injured', {n:num(BLAST.dead), h:num(BLAST.injured)}) : L('{n} days in hangar 12', {n:num(daysIn(STORED))}); }
+toll.onmouseenter = toll.onmousemove = function(ev){ tip('<b>' + esc(P[HOME].name) + '</b><br>' + tollTip(), ev.clientX, ev.clientY); if(!pinned){ det('p:' + HOME + cur, function(){ return placeHtml(HOME); }); } };
+toll.onmouseleave = function(){ $('tip').hidden = true; };
+toll.onclick = function(){ pinPlace(HOME); };
+// The date the story has reached: while a step plays, it runs on toward the next step's date, so the counters tick.
+function nowT(){
+  if(ended){ return BLAST.t; }
+  var e = E[cur], nx = E[cur + 1];
+  if(!playing || !nx || stepU === Infinity){ return e.t; }
+  return e.t + (nx.t - e.t) * Math.min(1, stepU / spans[cur].d);
+}
+// Days from a step's date to the story's date, never past the blast.
+function daysIn(from){ return from && cur >= from.i ? Math.max(0, Math.floor((Math.min(nowT(), BLAST.t) - from.t) / DAY_MS)) : 0; }
+var labels = {};
+function label(k){
+  if(!labels[k]){
+    var el = document.createElement('div');
+    el.className = 'lab';
+    over.appendChild(el);
+    labels[k] = el;
+  }
+  return labels[k];
+}
+// Which places are labelled: the step's own, its lines' ends, the places it names.
+function labelled(){
+  var on = {};
+  var focus = hotEvent != null ? hotEvent : cur;
+  if(ended && lastStep() && hotEvent == null){ return on; }
+  var ev = E[focus];
+  on[ev.place] = true;
+  (ev.also || []).forEach(function(k){ on[k] = true; });
+  ev.flows.forEach(function(fl){ if(fl.on() && fl.done > 0){ fl.f.legs.forEach(function(k){ on[k] = true; }); } });
+  return on;
+}
+var ROWS = [0, -1, 1, -2, 2, -3, 3, -4, 4], LAB_GAP = 3, LAB_PAD = 2, OFF_PX = 90, EDGE_PX = 8;
+// Phones: names sit nearer their places, and a label whose leader would be long is hidden instead.
+var NARROW = matchMedia('(max-width:' + PHONE_PX + 'px)');
+// The crater and the silos on screen, refreshed each frame: no label goes inside them.
+var outlineScreen = [];
+function projectOutline(){
+  outlineScreen = [];
+  if(off.outline || viewer.camera.positionCartographic.height > OUTLINE_KM * 1000){ return; }
+  D.outline.forEach(function(b){
+    if(b.part === 'port' || b.part === 'crater' && !afterBlast()){ return; }
+    var pts = b.pts.map(function(c){ return seen(c) && C.SceneTransforms.worldToWindowCoordinates(scene, c); });
+    if(pts.every(Boolean)){ outlineScreen.push(pts.map(function(q){ return [q.x, q.y]; })); }
+  });
+}
+function inRing(x, y, r){
+  var hit = false;
+  for(var i = 0, j = r.length - 1; i < r.length; j = i++){
+    if((r[i][1] > y) !== (r[j][1] > y) && x < r[i][0] + (y - r[i][1]) * (r[j][0] - r[i][0]) / (r[j][1] - r[i][1])){ hit = !hit; }
+  }
+  return hit;
+}
+function crosses(a, b, c, d){
+  function s(p, q, r){ return (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]); }
+  return s(a, b, c) * s(a, b, d) < 0 && s(c, d, a) * s(c, d, b) < 0;
+}
+function boxInRing(b, r){
+  var cs = [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]];
+  if(cs.some(function(c){ return inRing(c[0], c[1], r); })){ return true; }
+  if(r.some(function(q){ return q[0] > b[0] && q[0] < b[2] && q[1] > b[1] && q[1] < b[3]; })){ return true; }
+  for(var i = 0; i < r.length - 1; i++){ for(var k = 0; k < 4; k++){ if(crosses(r[i], r[i + 1], cs[k], cs[(k + 1) % 4])){ return true; } } }
+  return false;
+}
+// The lines drawn on screen, refreshed each frame: no label, tag or ring name sits across one.
+var arcSegs = [], ARC_PAD = 3;
+function projectArcs(){
+  arcSegs = [];
+  flows.forEach(function(fl){
+    if(!(fl.on() && lit(fl.ev) && fl.done > 0)){ return; }
+    fl.legs.forEach(function(leg){
+      var sh = leg.shown();
+      if(sh <= 0){ return; }
+      var n = Math.round(sh * leg.n), step = Math.max(1, Math.floor(leg.n / 48)), prev = null;
+      for(var j = 0; j <= n; j = j < n && j + step > n ? n : j + step){
+        var p = leg.pts[j], w = seen(p) && C.SceneTransforms.worldToWindowCoordinates(scene, p);
+        if(w && prev){ arcSegs.push([prev.x, prev.y, w.x, w.y, Math.min(prev.x, w.x), Math.min(prev.y, w.y), Math.max(prev.x, w.x), Math.max(prev.y, w.y)]); }
+        prev = w || null;
+        if(j === n){ break; }
+      }
+    });
+  });
+}
+// Does box b = [x0, y0, x1, y1] touch a drawn line?
+function hitsArc(b){
+  var x0 = b[0] - ARC_PAD, y0 = b[1] - ARC_PAD, x1 = b[2] + ARC_PAD, y1 = b[3] + ARC_PAD;
+  var cs = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+  return arcSegs.some(function(g){
+    if(g[6] < x0 || g[4] > x1 || g[7] < y0 || g[5] > y1){ return false; }
+    if(g[0] >= x0 && g[0] <= x1 && g[1] >= y0 && g[1] <= y1 || g[2] >= x0 && g[2] <= x1 && g[3] >= y0 && g[3] <= y1){ return true; }
+    for(var k = 0; k < 4; k++){ if(crosses([g[0], g[1]], [g[2], g[3]], cs[k], cs[(k + 1) % 4])){ return true; } }
+    return false;
+  });
+}
+// Leaders: none crosses another, none runs through a label, and no label sits on a leader, as the viewer sees them.
+function segHitsBox(g, b){
+  var x0 = b[0], y0 = b[1], x1 = b[2], y1 = b[3];
+  if(Math.max(g[0], g[2]) < x0 || Math.min(g[0], g[2]) > x1 || Math.max(g[1], g[3]) < y0 || Math.min(g[1], g[3]) > y1){ return false; }
+  var inA = g[0] > x0 && g[0] < x1 && g[1] > y0 && g[1] < y1, inB = g[2] > x0 && g[2] < x1 && g[3] > y0 && g[3] < y1;
+  if(inA || inB){ return true; }
+  var cs = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+  for(var k = 0; k < 4; k++){ if(crosses([g[0], g[1]], [g[2], g[3]], cs[k], cs[(k + 1) % 4])){ return true; } }
+  return false;
+}
+// May box b go here, with its leader lead (or null)? Clear of the other boxes, of the leaders drawn so far,
+// and its leader clear of the other leaders and of every other box.
+function clearOf(b, lead, boxes){
+  if(overlaps(b, boxes)){ return false; }
+  if(leaders.some(function(l){ return segHitsBox(l, b); })){ return false; }
+  if(!lead){ return true; }
+  if(leaders.some(function(l){ return crosses([l[0], l[1]], [l[2], l[3]], [lead[0], lead[1]], [lead[2], lead[3]]); })){ return false; }
+  return !boxes.some(function(o){ return segHitsBox(lead, [o[0] + 1, o[1] + 1, o[2] - 1, o[3] - 1]); });
+}
+function maxLead(){ return NARROW.matches ? 70 : 260; }
+function fits(b, x, y){
+  if(b[1] < EDGE_PX - LAB_PAD || b[3] > over.clientHeight - EDGE_PX + LAB_PAD){ return false; }
+  if(outlineScreen.some(function(r){ return boxInRing(b, r); })){ return false; }
+  if(hitsArc(b)){ return false; }
+  var nx = Math.max(b[0], Math.min(b[2], x)), ny = Math.max(b[1], Math.min(b[3], y));
+  return Math.hypot(nx - x, ny - y) <= maxLead();
+}
+function overlaps(b, boxes){ return boxes.some(function(o){ return b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]; }); }
+var PANEL_IDS = ['tools', 'nav', 'note'];          // on-map panels: labels never go under them
+var leadCv = document.createElement('canvas');
+leadCv.style.cssText = 'position:absolute;left:0;top:0;pointer-events:none';
+over.insertBefore(leadCv, over.firstChild);
+// The part of the map not under a docked panel: labels stay inside it.
+function mapBounds(){
+  var o = over.getBoundingClientRect(), lft = 0, rgt = over.clientWidth;
+  var sd = $('side'), rt = $('right');
+  function beside(r){ return r.top < o.bottom - 1 && r.bottom > o.top + 1; }
+  if(sd && sd.offsetParent){ var b = sd.getBoundingClientRect(); if(beside(b) && b.right > o.left && b.left <= o.left + 1){ lft = Math.max(lft, b.right - o.left); } }
+  if(rt && rt.offsetParent){ var c = rt.getBoundingClientRect(); if(beside(c) && c.left < o.right && c.right >= o.right - 1){ rgt = Math.min(rgt, c.left - o.left); } }
+  return [lft, rgt];
+}
+function panelBoxes(){
+  var o = over.getBoundingClientRect();
+  return PANEL_IDS.map(function(id){ return $(id); }).filter(function(el){ return el && el.offsetParent && !el.hidden; }).map(function(el){
+    var b = el.getBoundingClientRect();
+    return [b.left - o.left, b.top - o.top, b.right - o.left, b.bottom - o.top];
+  });
+}
+function drawLeaders(lines){
+  var W = over.clientWidth, H = over.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
+  if(leadCv.width !== W * dpr || leadCv.height !== H * dpr){ leadCv.width = W * dpr; leadCv.height = H * dpr; leadCv.style.width = W + 'px'; leadCv.style.height = H + 'px'; }
+  var cx = leadCv.getContext('2d');
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  cx.clearRect(0, 0, W, H);
+  lines.forEach(function(l){
+    cx.beginPath(); cx.moveTo(l[0], l[1]); cx.lineTo(l[2], l[3]);
+    cx.strokeStyle = '#000'; cx.lineWidth = 5; cx.stroke();
+    cx.strokeStyle = '#fff'; cx.lineWidth = 2.5; cx.stroke();
+  });
+}
+var leaders = [];
+var head = document.createElement('div');
+head.className = 'head';
+over.appendChild(head);
+// The headline sits above its place, kept on screen; the labels then avoid it.
+// At the end the box holds the story's summary, in bold, over Beirut.
+var ended = true;
+function warningsTo(to){ return E.filter(function(e){ return e.i <= to; }).reduce(function(n, e){ var w = e.flows.filter(function(fl){ return fl.f.line === 'warning'; }).length; return n + (w || (e.kind === 'warning' ? 1 : 0)); }, 0); }
+function summary(){
+  return '<small>' + L('Beirut, 2013–2026') + '</small>' + L('2,750 tonnes, {d} days in hangar 12, {w} warnings on record. 218 killed. No one convicted.',
+    {d:num((BLAST.t - STORED.t) / DAY_MS), w:warningsTo(E.length - 1)});
+}
+function placeHead(boxes, r){
+  var fin = ended && lastStep() && hotEvent == null;
+  var e = fin ? {place:HOME, flows:[]} : E[cur], show = fin || (e && !e.flows.length && hotEvent == null && !(ended && lastStep()));
+  var p = show && P[e.place], at = p && C.Cartesian3.fromDegrees(p.lon, p.lat), w = at && seen(at) && C.SceneTransforms.worldToWindowCoordinates(scene, at);
+  // Phones: only the end summary; each step's headline is already under the map.
+  if(!w || (NARROW.matches && !fin)){ head.style.display = 'none'; head.dataset.i = ''; return; }
+  var key = fin ? 'end' : String(cur);
+  if(head.dataset.i !== key){
+    head.dataset.i = key;
+    head.innerHTML = fin ? summary() : '<small>' + esc(when(e)) + '</small>' + esc(e.title);
+    head.style.display = 'block';
+    head.size = [head.offsetWidth, head.offsetHeight];
+  }
+  head.style.display = 'block';
+  var bw = head.size[0], bh = head.size[1], W = over.clientWidth, mb = mapBounds();
+  var x = Math.max(mb[0] + 8, Math.min(mb[1] - bw - 8, w.x - bw / 2)), y = Math.max(8, w.y - (e.place === HOME ? r : 8) - 14 - bh);
+  // Close up the box keeps off the place: top of the map.
+  if(viewer.camera.positionCartographic.height < 6000){ y = 12; }
+  if(NARROW.matches){ var tb = $('tools').getBoundingClientRect(), ob = over.getBoundingClientRect(); x = Math.max(8, (W - bw) / 2); y = tb.bottom - ob.top + 6; }
+  head.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)';
+  boxes.push([x, y, x + bw, y + bh]);
+}
+// Tags near each line's end: the distance where it was felt or recorded, the toll at a hospital, the dead by country.
+var tags = {}, TAG_AT = 0.94;
+function lineKm(fl){ return fl.legs.reduce(function(a, l){ return a + l.len; }, 0) / 1000; }
+function tagText(fl){ return fl.f.tag.replace('{km}', num(lineKm(fl))); }
+function onScreen(p){
+  var w = seen(p) && C.SceneTransforms.worldToWindowCoordinates(scene, p);
+  return w && w.x > 0 && w.y > 0 && w.x < over.clientWidth && w.y < over.clientHeight ? w : null;
+}
+var tagged = {};                                   // places named by a tag on screen
+var TAG_ROWS = [1, 2, 3, 4, 0, -1, -2, -3, -4, 5, 6], TAG_OUT_PX = [14, 60, 120];
+function placeTags(boxes){
+  tagged = {};
+  var focus = hotEvent != null ? hotEvent : cur;
+  var ends = flows.filter(function(fl){ return fl.f.tag && fl.on() && fl.ev.i === focus && fl.done >= TAG_AT; }).map(function(fl){
+    var w = onScreen(legEnd(fl.legs[fl.legs.length - 1]));
+    return w ? w.x : null; }).filter(function(x){ return x != null; }).sort(function(a, b){ return a - b; });
+  var mb = mapBounds();
+  // By rank: the left half of the ends tag to the left, the right half to the right.
+  var mid = ends.length ? (ends[Math.floor((ends.length - 1) / 2)] + ends[Math.ceil((ends.length - 1) / 2)]) / 2 : 0;
+  flows.forEach(function(fl, n){
+    var el = tags[n];
+    var show = fl.f.tag && fl.on() && fl.ev.i === focus && !(ended && lastStep() && hotEvent == null) && fl.done >= TAG_AT;
+    var w = show && onScreen(legEnd(fl.legs[fl.legs.length - 1]));
+    if(!w){ if(el){ el.style.display = 'none'; } return; }
+    if(!el){ el = tags[n] = document.createElement('div'); el.className = 'dist'; el.style.background = fl.hue; var tt = tagText(fl).split(': ');
+      el.innerHTML = tt.length > 1 ? '<small>' + wrap(tt[0]) + '</small>' + wrap(tt.slice(1).join(': ')) : wrap(tt[0]);
+      over.appendChild(el); }
+    el.style.display = 'block';
+    if(!el.size){ el.size = [el.offsetWidth, el.offsetHeight]; }
+    // Its own side first, then the other; near the line's end first, then farther out.
+    var bw = el.size[0], bh = el.size[1], spot = null, pref = w.x < mid ? -1 : 1, side = pref;
+    [pref, -pref].forEach(function(sd){ TAG_OUT_PX.forEach(function(out){ TAG_ROWS.forEach(function(row){
+      if(spot){ return; }
+      var x = sd > 0 ? w.x + out : w.x - out - bw;
+      var y = w.y - bh / 2 + row * (bh + LAB_GAP);
+      x = Math.max(mb[0] + EDGE_PX, Math.min(mb[1] - bw - EDGE_PX, x)); y = Math.max(EDGE_PX, Math.min(over.clientHeight - bh - EDGE_PX, y));
+      var b = [x, y, x + bw, y + bh], lead = [w.x, w.y, sd > 0 ? b[0] : b[2], (b[1] + b[3]) / 2];
+      if(fits(b, w.x, w.y) && clearOf(b, lead, boxes)){ spot = b; side = sd; }
+    }); }); });
+    if(!spot){ el.style.display = 'none'; return; }
+    leaders.push([w.x, w.y, side > 0 ? spot[0] : spot[2], (spot[1] + spot[3]) / 2]);
+    tagged[fl.f.legs[fl.f.legs.length - 1]] = true;
+    el.style.transform = 'translate(' + Math.round(spot[0]) + 'px,' + Math.round(spot[1]) + 'px)';
+    boxes.push(spot);
+  });
+}
+// Each ring's name sits just outside it, at the top, once the ring is big enough on screen to read as one.
+var RING_MIN_PX = 22;
+function placeRings(boxes){
+  var mb = mapBounds();
+  rings.forEach(function(r){
+    var on = r.show() && r.grow() >= 1;
+    var top = on && onScreen(C.Matrix4.multiplyByPoint(r.frame, new C.Cartesian3(0, r.m, 2), new C.Cartesian3()));
+    var mid = on && onScreen(r.center);
+    if(!top || !mid || Math.hypot(top.x - mid.x, top.y - mid.y) < RING_MIN_PX){ if(r.el){ r.el.style.display = 'none'; } return; }
+    if(!r.el){ r.el = document.createElement('div'); r.el.className = 'ringlab'; r.el.style.background = r.col; r.el.innerHTML = wrap(r.label); over.appendChild(r.el); }
+    r.el.style.display = 'block';
+    if(!r.el.size){ r.el.size = [r.el.offsetWidth, r.el.offsetHeight]; }
+    var bw = r.el.size[0], bh = r.el.size[1], spot = null;
+    [0, -1, -2, 1].forEach(function(row){
+      if(spot){ return; }
+      var x = Math.max(mb[0] + EDGE_PX, Math.min(mb[1] - bw - EDGE_PX, top.x - bw / 2)), y = top.y - bh - 6 + row * (bh + LAB_GAP);
+      var b = [x, y, x + bw, y + bh], lead = b[3] < top.y - 7 ? [top.x, top.y, top.x, b[3]] : null;
+      if(y > EDGE_PX && y + bh < over.clientHeight - EDGE_PX && !hitsArc(b) && clearOf(b, lead, boxes)){ spot = b; }
+    });
+    if(!spot){ r.el.style.display = 'none'; return; }
+    if(spot[3] < top.y - 7){ leaders.push([top.x, top.y, top.x, spot[3]]); }
+    r.el.style.transform = 'translate(' + Math.round(spot[0]) + 'px,' + Math.round(spot[1]) + 'px)';
+    boxes.push(spot);
+  });
+}
+function placeOver(){
+  leaders = [];
+  projectOutline();
+  projectArcs();
+  var boxes = panelBoxes(), on = labelled(), w = C.SceneTransforms.worldToWindowCoordinates(scene, siteAt);
+  // The crosshair's name, while it pulses, is taken space too.
+  if(pulsing()){
+    var hw = C.SceneTransforms.worldToWindowCoordinates(scene, C.Cartesian3.fromDegrees(hlAt.lon, hlAt.lat)), hb = hl.querySelector('b');
+    if(hw){ boxes.push([hw.x - 48, hw.y - 48, Math.max(hw.x + 48, hw.x - 40 + hb.offsetWidth), hw.y + 50 + hb.offsetHeight]); }
+  }
+  var shrink = Math.max(0.4, Math.min(1, TOLL_SCALE_M / viewer.camera.positionCartographic.height));
+  // The hangar's counter: from the day the cargo went in.
+  var boom = afterBlast(), count = boom ? BLAST.dead : daysIn(STORED);
+  var r = (TOLL_MIN + (boom ? TOLL_K : DAYS_K) * Math.sqrt(count)) * shrink;
+  // While the rings show, the counter keeps small: the crater and the 1 km ring sit under it.
+  if(rings.some(function(x){ return x.show() && x.grow() > 0; })){ r = Math.min(r, RING_TOLL_PX); }
+  if(w && seen(siteAt) && !off.toll && cur >= STORED.i && !(cur === BLAST.i && stepU < GLIDE_S + BLAST_FLASH_S + RING_GROW_S)){
+    toll.style.display = 'block';
+    toll.classList.toggle('days', !boom);
+    toll.style.width = toll.style.height = 2 * r + 'px';
+    toll.style.transform = 'translate(' + Math.round(w.x - r) + 'px,' + Math.round(w.y - r) + 'px)';
+    toll.querySelector('b').textContent = num(count);
+    var cap = boom ? L('Killed:') : L('Days in hangar 12:');
+    if(toll.querySelector('s').textContent !== cap){ toll.querySelector('s').textContent = cap; }
+    boxes.push([w.x - r, w.y - r - 18, w.x + r, w.y + r]);
+  } else {
+    toll.style.display = 'none';
+    r = 0;
+  }
+  placeHead(boxes, r);
+  placeTags(boxes);
+  placeRings(boxes);
+  var mb = mapBounds();
+  Object.keys(P).forEach(function(k){
+    var el = labels[k];
+    var hide = pulsing() && hlKey === k;          // while the crosshair pulses, its own name stands in
+    if(tagged[k]){ hide = true; }                  // its line's tag already names it
+    if(k === HOME && toll.style.display !== 'none'){ hide = true; }   // the counter names it
+    if(hide || !on[k] || (!reached(k) && E[cur].place !== k && (E[cur].also || []).indexOf(k) < 0)){ if(el){ el.style.display = 'none'; } return; }
+    el = label(k);
+    var p = P[k], at = C.Cartesian3.fromDegrees(p.lon, p.lat), ws = seen(at) ? C.SceneTransforms.worldToWindowCoordinates(scene, at) : null;
+    if(!ws){ el.style.display = 'none'; return; }
+    var txt = wrap(p.name.replace(/ \(.*/, ''));
+    var now = k === E[cur].place;
+    if(el.dataset.t !== txt || el.now !== now){ el.innerHTML = txt; el.dataset.t = txt; el.classList.toggle('now', now); el.now = now; el.size = null; }
+    el.style.display = 'block';
+    if(!el.size){ el.size = [el.offsetWidth, el.offsetHeight]; }
+    // Labels never overlap: right of the place, else a row above or below, joined by a leader line. No free row: hidden.
+    var gap = 10, bw = el.size[0], bh = el.size[1];
+    var x0 = Math.max(mb[0] + EDGE_PX, Math.min(mb[1] - bw - EDGE_PX, ws.x + gap)), side = 1;
+    if(x0 < ws.x && x0 + bw > ws.x){ x0 = Math.max(mb[0] + EDGE_PX, ws.x - gap - bw); side = -1; }
+    var spot = null, row = 0;
+    for(var n = 0; n < ROWS.length && !spot; n++){
+      var y = ws.y - bh / 2 + ROWS[n] * (bh + LAB_GAP);
+      var b = [x0 - LAB_PAD, y - LAB_PAD, x0 + bw + LAB_PAD, y + bh + LAB_PAD];
+      var lead = ROWS[n] ? [ws.x, ws.y, side > 0 ? b[0] + LAB_PAD : b[2] - LAB_PAD, (b[1] + b[3]) / 2] : null;
+      if(fits(b, ws.x, ws.y) && clearOf(b, lead, boxes)){ spot = b; row = ROWS[n]; }
+    }
+    if(!spot){ el.style.display = 'none'; return; }
+    boxes.push(spot);
+    if(row){ leaders.push([ws.x, ws.y, side > 0 ? spot[0] + LAB_PAD : spot[2] - LAB_PAD, (spot[1] + spot[3]) / 2]); }
+    el.style.transform = 'translate(' + Math.round(spot[0] + LAB_PAD) + 'px,' + Math.round(spot[1] + LAB_PAD) + 'px)';
+  });
+  drawLeaders(leaders);
+  crosshair();
+}
+scene.postRender.addEventListener(placeOver);
+// The blast: a flash at the hangar with its time, and the map shakes.
+var flashes = [];
+function strike(text, big){
+  var el = document.createElement('div');
+  el.className = 'strike' + (big ? ' big' : '');
+  el.innerHTML = '<i></i><b>' + esc(text) + '</b>';
+  var mp = $('map'); mp.classList.remove('quake'); void mp.offsetWidth; mp.classList.add('quake');
+  over.appendChild(el);
+  flashes.push(el);
+  setTimeout(function(){ el.remove(); flashes.splice(flashes.indexOf(el), 1); }, 3400);
+}
+scene.postRender.addEventListener(function(){
+  if(!flashes.length){ return; }
+  var w = seen(siteAt) && C.SceneTransforms.worldToWindowCoordinates(scene, siteAt);
+  flashes.forEach(function(el){ el.style.display = w ? '' : 'none'; if(w){ el.style.transform = 'translate(' + Math.round(w.x) + 'px,' + Math.round(w.y) + 'px)'; } });
+});
+scene.postRender.addEventListener(function(){
+  var h = viewer.camera.positionCartographic.height;
+  var near = h < FOOT_KM * 1000 && !off.buildings;
+  if(near && !feet && D.buildings.length){ feet = makeFeet(); }
+  if(feet){ feet.show = near; }
+  if(feet && h > FOOT_DROP_KM * 1000){ scene.primitives.remove(feet); feet = null; }   // remove() frees it
+  names.show = h > NAMES_KM * 1000 && h < NAMES_MAX_KM * 1000;
+});
+// The step's key place: a red crosshair, from the moment the camera sets off, five pulses.
+var hl = document.createElement('div'), hlFrom = -1e9, hlAt = null;
+hl.className = 'hl';
+hl.innerHTML = '<i style="background-image:url(\'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none" stroke="#ff3b30" stroke-width="5"><circle cx="48" cy="48" r="30"/><path d="M48 4v24M48 68v24M4 48h24M68 48h24"/></svg>') + '\')"></i><b></b>';
+over.appendChild(hl);
+var hlKey = null;
+function pulse(k){ hlKey = k; hlAt = P[k]; hlFrom = performance.now(); hl.querySelector('b').textContent = P[k].name; }
+function pulsing(){ return hlAt && performance.now() - hlFrom < HL_PULSES * HL_MS; }
+function crosshair(){
+  var on = pulsing();
+  var w = on ? C.SceneTransforms.worldToWindowCoordinates(scene, C.Cartesian3.fromDegrees(hlAt.lon, hlAt.lat)) : null;
+  hl.style.display = w ? 'block' : 'none';
+  if(w){ hl.style.transform = 'translate(' + w.x + 'px,' + w.y + 'px)'; }
+}
+
+// --- Totals --------------------------------------------------------------------
+
+var shown = {};                                    // the stats last shown, to mark what changed
+function stats(){
+  var boom = cur >= BLAST.i || ended;
+  var vals = [
+    ['amber', ARRIVE && cur >= ARRIVE.i ? daysIn(ARRIVE) : 0, L('days the cargo was in Beirut')],
+    ['amber', warningsTo(cur), L('warnings on record')],
+    ['amber', cur >= STORED.i ? daysIn(STORED) : 0, L('days in hangar 12')],
+    ['red', boom ? BLAST.dead : 0, L('killed')],
+    ['red', boom ? BLAST.injured : 0, L('injured, at least')],
+    ['', 0, L('convicted')]];
+  $('stats').innerHTML = vals.map(function(v, n){
+    var ch = shown[n] != null && shown[n] !== v[1];
+    return '<div class="' + v[0] + (ch ? ' ch' : '') + '"><b>' + num(v[1]) + '</b><span>' + v[2] + '</span></div>';
+  }).join('');
+  vals.forEach(function(v, n){ shown[n] = v[1]; });
+  // Who received a warning, to this step: each office, by the warnings that reached it.
+  var got = {};
+  flows.forEach(function(fl){ if(fl.ev.i <= cur && fl.f.line === 'warning'){ var k = fl.f.legs[fl.f.legs.length - 1]; got[k] = (got[k] || 0) + 1; } });
+  var ks = Object.keys(got).sort(function(a, b){ return got[b] - got[a]; });
+  if(!ks.length){ $('warned').innerHTML = ''; return; }
+  var mx = got[ks[0]];
+  $('warned').innerHTML = '<div class="l" style="margin:6px 0 2px">' + L('Warnings received, by office') + '</div>'
+    + ks.map(function(k){ return '<div><span title="' + esc(P[k].name) + '">' + esc(P[k].name) + '</span><i style="width:' + Math.round(got[k] / mx * 120) + 'px"></i>' + got[k] + '</div>'; }).join('');
+}
+// A step's videos (YouTube without cookies, or Vimeo without tracking; they play only when asked) and pictures, each credited.
+var YT_EMBED = 'https://www.youtube-nocookie.com/embed/', VIMEO_EMBED = 'https://player.vimeo.com/video/';
+function media(m){
+  if(m.video || m.vimeo){
+    var src = m.video ? YT_EMBED + m.video + '?rel=0' : VIMEO_EMBED + m.vimeo + '?dnt=1';
+    return '<div class="vid"><iframe src="' + src + '" title="' + esc(m.label) + '" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><div class="vlab">' + esc(m.label) + '</div>';
+  }
+  return '<a class="pic" href="' + esc(m.link) + '" target="_blank" rel="noopener"><img src="' + esc(m.image) + '" alt="' + esc(m.label) + '" loading="lazy"></a><div class="vlab">' + esc(m.label) + '</div>';
+}
+function card(){
+  var e = E[cur], k = KIND[e.kind];
+  $('card').innerHTML = '<div class="d">' + esc(when(e)) + '</div><h2><span class="k" style="background:' + k[1] + '">' + esc(k[0]) + '</span>' + esc(e.title) + '</h2>'
+    + '<p>' + esc(e.text) + '</p>'
+    + e.media.map(media).join('')
+    + (e.flows.length ? '<p class="lbl">' + e.flows.map(function(fl){ return '<span style="color:' + fl.hue + '">' + (fl.f.tier === 'unverified' ? '─' : '━') + '</span> ' + esc(fl.f.label); }).join('<br>') + '</p>' : '')
+    + '<ol class="src">' + e.sources.map(function(x){ return '<li><a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a></li>'; }).join('') + '</ol>'
+    + '<p class="lbl">' + L('Step {n} of {all}', {n:cur + 1, all:E.length}) + '</p>';
+  $('caption').innerHTML = '<span class="d">' + esc(when(e)) + '</span>' + esc(e.title);
+}
+
+// --- Timeline: a mark per step at its date; the cargo's years in hangar 12; the blast -----
+
+var cv = $('chart'), cx = cv.getContext('2d');
+var T0 = Date.UTC(2013, 6, 1), T1 = Date.UTC(2027, 0, 1);
+var PAD_L = 14, PAD_R = 14, PAD_T = 6, PAD_B = 16;
+function xOfT(t){ return PAD_L + (t - T0) / (T1 - T0) * (cv.clientWidth - PAD_L - PAD_R); }
+function tAt(ev){ var r = cv.getBoundingClientRect(); return T0 + (ev.clientX - r.left - PAD_L) / (r.width - PAD_L - PAD_R) * (T1 - T0); }
+function drawChart(){
+  var W = cv.clientWidth, H = cv.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
+  if(cv.width !== W * dpr || cv.height !== H * dpr){ cv.width = W * dpr; cv.height = H * dpr; }
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  cx.clearRect(0, 0, W, H);
+  var base = H - PAD_B, band = Math.max(10, Math.round((base - PAD_T) * 0.22)), mid = base - band - 4;
+  cx.font = '10px sans-serif'; cx.lineWidth = 1;
+  // Years.
+  cx.strokeStyle = '#33373d'; cx.fillStyle = '#a3a7ad';
+  for(var y = 2014; y <= 2026; y++){ var x = xOfT(Date.UTC(y, 0, 1)); cx.beginPath(); cx.moveTo(x, PAD_T); cx.lineTo(x, base); cx.stroke(); if(W > 500 || y % 2 === 0){ cx.fillText(y, x - 11, H - 3); } }
+  // The cargo in hangar 12: a gold band from the day it went in to the blast, filled up to the story's date.
+  var a = xOfT(STORED.t), b = xOfT(BLAST.t), now = xOfT(Math.min(nowT(), BLAST.t));
+  cx.fillStyle = 'rgba(255,183,3,.18)'; cx.fillRect(a, mid + 2, b - a, band);
+  if(cur >= STORED.i){ cx.fillStyle = WARN; cx.fillRect(a, mid + 2, Math.max(0, now - a), band); }
+  cx.fillStyle = cur >= STORED.i ? '#111' : WARN; cx.font = '600 10px sans-serif';
+  var hl = L('2,750 t in hangar 12'); if(cx.measureText(hl).width < b - a - 8){ cx.fillText(hl, a + 4, mid + 2 + band / 2 + 3); }
+  // The blast: a red bar the chart's height, with its toll.
+  cx.fillStyle = cur >= BLAST.i ? RED : 'rgba(255,59,48,.3)'; cx.fillRect(b - 1.5, PAD_T, 3, base - PAD_T);
+  if(cur >= BLAST.i){ cx.font = '700 11px sans-serif'; cx.fillStyle = '#ff6b60'; var bt = L('{n} killed', {n:BLAST.dead}); cx.fillText(bt, b + 4, PAD_T + 10); }
+  // A mark per step above the band, stacked where they crowd; warnings are triangles.
+  var stack = {};
+  E.forEach(function(e){
+    if(e === WORLD){ return; }
+    var x = xOfT(e.t), bin = Math.round(x / 9), n = stack[bin] = (stack[bin] || 0) + 1, yy = mid - 6 - (n - 1) * 9;
+    if(yy < PAD_T + 4){ return; }
+    cx.globalAlpha = e.i <= cur ? 1 : 0.25;
+    cx.fillStyle = KIND[e.kind][1]; cx.strokeStyle = '#000';
+    cx.beginPath();
+    if(e.kind === 'warning'){ cx.moveTo(x, yy - 4); cx.lineTo(x + 4, yy + 3); cx.lineTo(x - 4, yy + 3); }
+    else { cx.arc(x, yy, 3, 0, 2 * Math.PI); }
+    cx.closePath(); cx.fill(); cx.stroke();
+  });
+  cx.globalAlpha = 1;
+  // The playhead.
+  var px = xOfT(ended ? T1 : nowT());
+  cx.strokeStyle = '#fff'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(px, PAD_T); cx.lineTo(px, base); cx.stroke();
+}
+$('chartKey').innerHTML = '<span style="color:' + WARN + '">&#9650;</span> ' + L('warning') + ' &nbsp;<span style="color:' + WARN + '">&#9632;</span> ' + L('in hangar 12') + ' &nbsp;<span style="color:' + RED + '">&#10073;</span> ' + L('the blast') + ' &nbsp;<span style="color:#00ff6a">&#9679;</span> ' + L('investigation');
+// The step nearest a date: the last step on or before it.
+function stepOfT(t){ var i = 0; E.forEach(function(e){ if(e.t <= t && e !== WORLD){ i = e.i; } }); return i; }
+var dragging = false;
+cv.addEventListener('pointerdown', function(ev){ dragging = true; cv.setPointerCapture(ev.pointerId); setPlaying(false); go(stepOfT(tAt(ev))); });
+cv.addEventListener('pointermove', function(ev){
+  if(dragging){ go(stepOfT(tAt(ev))); return; }
+  var t = tAt(ev);
+  if(t < T0 || t > T1){ $('tip').hidden = true; return; }
+  var e = E[stepOfT(t)];
+  tip('<b>' + esc(when(e)) + '</b><br>' + esc(e.title), ev.clientX, ev.clientY);
+});
+cv.addEventListener('pointerup', function(){ dragging = false; });
+cv.addEventListener('pointerleave', function(){ $('tip').hidden = true; });
+
+// --- Layer list -----------------------------------------------------------------
+
+function swatch(tier, hue){
+  if(TIER[tier][1] === 'solid'){ return 'background:' + hue + ';box-shadow:0 0 0 1px #000'; }
+  return 'background:' + hue + ';opacity:.7;height:2px;box-shadow:0 0 0 1px #000';
+}
+function mark(st){ return '<span class="mk" style="background:' + st.fill + ';border:2px solid ' + st.ring + ';border-radius:50%;box-sizing:border-box"></span>'; }
+function legend(){
+  var nLine = {}, nTier = {};
+  D.flows.forEach(function(f){ nLine[f.line] = (nLine[f.line] || 0) + 1; nTier[f.tier] = (nTier[f.tier] || 0) + 1; });
+  var h = '<label><input type="checkbox" data-layer="toll"' + (off.toll ? '' : ' checked') + '> <span class="mk" style="background:' + WARN + ';border-radius:50%"></span><span class="mk" style="background:' + RED + ';border-radius:50%"></span> ' + L('Hangar 12: days stored, then killed') + '</label>'
+    + '<label><input type="checkbox" data-layer="rings"' + (off.rings ? '' : ' checked') + '> <span class="mk" style="border:3px solid ' + RING_COL[1] + ';border-radius:50%;box-sizing:border-box"></span> ' + L("The blast's reach, in rings") + '</label>'
+    + '<label><input type="checkbox" data-layer="flows"' + (off.flows ? '' : ' checked') + '> ' + L('Lines') + '</label><div class="cats">'
+    + '<div class="l">' + L('By evidence') + '</div>'
+    + Object.keys(TIER).map(function(t){ return '<button type="button" data-cat="tier-' + t + '" aria-pressed="' + !off['tier-' + t] + '"><span class="sw" style="' + swatch(t, '#fff') + '"></span>' + TIER[t][0] + '<span class="n">' + (nTier[t] || 0) + '</span></button>'; }).join('')
+    + '<div class="l">' + L('By meaning') + '</div>'
+    + Object.keys(LINE).map(function(w){ return '<button type="button" data-cat="line-' + w + '" aria-pressed="' + !off['line-' + w] + '"><span class="sw" style="background:' + LINE[w][1] + '"></span>' + LINE[w][0] + '<span class="n">' + (nLine[w] || 0) + '</span></button>'; }).join('')
+    + '</div><div class="l" style="margin-top:6px">' + L('Markers') + '</div><div class="cats" style="margin-inline-start:0">'
+    + [['state', 'Officials and agencies'], ['court', 'Courts and prosecutors'], ['hospital', 'Hospitals'], ['seaport', 'Ports of the voyage'], ['owner', 'Owners and buyer'], ['heard', 'Where it was felt'], ['recorded', 'Instruments that recorded it'], ['home', "The dead's home countries"]]
+      .map(function(m){ return '<div style="font-size:12px">' + mark(NODE[m[0]]) + ' ' + L(m[1]) + '</div>'; }).join('')
+    + '</div>'
+    + '<label><input type="checkbox" data-layer="incidents"' + (off.incidents ? '' : ' checked') + '> <span class="mk" style="border:3px solid ' + INC_COL + ';border-radius:50%;box-sizing:border-box"></span> ' + L('Ammonium nitrate disasters elsewhere, 1916–2015 (last step)') + '</label>'
+    + '<label><input type="checkbox" data-layer="outline"' + (off.outline ? '' : ' checked') + '> <span class="mk" style="border:2px solid #8fc1ff;box-sizing:border-box"></span> ' + L('Port, silos and crater (OpenStreetMap)') + '</label>'
+    + '<label><input type="checkbox" data-layer="buildings"' + (off.buildings ? '' : ' checked') + '> ' + L('Buildings (Overture), close up') + '</label>';
+  $('key').innerHTML = h;
+}
+$('key').addEventListener('change', function(ev){ var l = ev.target.dataset.layer; if(l){ off[l] = !ev.target.checked; refresh(); } });
+$('key').addEventListener('click', function(ev){
+  var b = ev.target.closest('[data-cat]');
+  if(!b){ return; }
+  var c = b.dataset.cat;
+  off[c] = !off[c];
+  b.setAttribute('aria-pressed', !off[c]);
+  refresh();
+});
+
+// --- Places, and details ----------------------------------------------------------
+
+function stepsAt(k){ return E.filter(function(e){ return e.i <= cur && (e.place === k || e.flows.some(function(fl){ return fl.on() && fl.f.legs.indexOf(k) >= 0; })); }).reverse(); }
+function stepHtml(e, on){
+  var k = KIND[e.kind];
+  return '<div class="it' + (on ? ' on' : '') + '" style="border-color:' + k[1] + '"><b>' + esc(e.title) + '</b> <span class="lbl">' + esc(when(e)) + ' · ' + esc(k[0]) + '</span>'
+    + '<p>' + esc(e.text) + '</p><p class="lbl">' + e.sources.map(function(x){ return '<a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a>'; }).join(' · ') + '</p></div>';
+}
+function incHtml(x){
+  return '<div class="it" style="border-color:' + (x.what === 'warned' ? BARIC_COL : INC_COL) + '"><b>' + esc(x.date.length > 7 ? DAYF.format(x.t) : x.date.length > 4 ? MONF.format(x.t) : x.date) + '</b> <span class="lbl">' + (x.dead ? L('{n} killed', {n:x.dead}) : '') + '</span>'
+    + '<p>' + esc(x.text) + '</p><p class="lbl">' + x.sources.map(function(s){ return '<a href="' + esc(s[1]) + '" target="_blank" rel="noopener">' + esc(s[0]) + '</a>'; }).join(' · ') + '</p></div>';
+}
+function placeHtml(k){
+  var list = stepsAt(k), p = P[k], inc = incAt(k);
+  var extra = k === HOME && cur >= STORED.i ? '<p>' + tollTip() + '</p>' : '';
+  return '<h3>' + esc(p.name) + '</h3>' + (p.note ? '<p class="lbl">' + esc(p.note) + '</p>' : '') + extra
+    + (list.length ? list.map(function(e){ return stepHtml(e); }).join('') : inc.length ? '' : '<p>' + L('Nothing here yet.') + '</p>')
+    + inc.map(incHtml).join('');
+}
+// A line: its own label and evidence, then every step with lines of the same meaning, newest first.
+function flowHtml(fl){
+  var same = E.filter(function(e){ return e.i <= cur && e.flows.some(function(o){ return o.f.line === fl.f.line && o.on(); }); }).reverse();
+  return '<h3 style="color:' + fl.hue + '">' + esc(fl.f.label) + '</h3><p class="lbl">' + esc(TIER[fl.f.tier][0]) + ' · ' + esc(LINE[fl.f.line][0]) + '</p><p>' + L('Route:') + ' ' + fl.f.legs.map(function(k){ return esc(P[k].name); }).join(' → ') + (fl.route ? ' (' + L('{n} km', {n:num(lineKm(fl))}) + ')' : '') + '</p>'
+    + same.map(function(e){ return stepHtml(e, e === fl.ev); }).join('');
+}
+var detKey = '';
+function det(key, html){ if(key !== detKey){ detKey = key; $('detIn').innerHTML = html(); } }
+var listKey = '';
+function placeList(){
+  function nAt(k){ return stepsAt(k).length + incAt(k).length; }
+  var ks = Object.keys(P).filter(function(k){ return nAt(k); });
+  var key = ks.join() + cur + pinned;
+  if(key === listKey){ return; }
+  listKey = key;
+  var KINDS = [['site', L('The port')], ['port', ''], ['state', L('Officials and agencies')], ['court', L('Courts and prosecutors')], ['hospital', L('Hospitals')], ['place', L('Beirut')],
+    ['seaport', L('Ports of the voyage')], ['origin', L('Where the cargo came from')], ['owner', L('Owners and buyer')], ['heard', L('Where it was felt')], ['recorded', L('Instruments that recorded it')],
+    ['home', L("The dead's home countries")], ['foreign', L('Ammonium nitrate disasters elsewhere')], ['warned', '']];
+  var h = '';
+  KINDS.forEach(function(kd){
+    var mine = ks.filter(function(k){ return P[k].kind === kd[0] || kd[0] === 'site' && P[k].kind === 'port' || kd[0] === 'foreign' && P[k].kind === 'warned'; });
+    if(!mine.length || !kd[1]){ return; }
+    h += '<li class="sec">' + kd[1] + '</li>' + mine.map(function(k){
+      var fresh = stepsAt(k).some(function(e){ return e.i === cur; });
+      return '<li' + (fresh ? ' class="new"' : '') + '><button type="button" data-place="' + k + '"' + (pinned === 'p:' + k ? ' class="on"' : '') + '><span>' + esc(P[k].name) + '</span><b>' + nAt(k) + '</b></button></li>';
+    }).join('');
+  });
+  $('placeList').innerHTML = h;
+  $('placesN').textContent = '(' + ks.length + ')';
+}
+$('placeList').addEventListener('mouseover', function(ev){
+  var b = ev.target.closest('[data-place]');
+  if(b && !pinned){ detKey = ''; $('detIn').innerHTML = placeHtml(b.dataset.place); }
+});
+$('placeList').addEventListener('click', function(ev){ var b = ev.target.closest('[data-place]'); if(b){ pinPlace(b.dataset.place); } });
+function backBtn(){ return '<p><button type="button" id="unpin">&#9654; ' + L('Back to story') + '</button></p>'; }
+function wireBack(){ $('unpin').onclick = function(){ unpin(); showTab('tabNow'); setFollow(true); setPlaying(true); }; }
+function inBeirut(p){ return new C.EllipsoidGeodesic(C.Cartographic.fromDegrees(SITE.lon, SITE.lat), C.Cartographic.fromDegrees(p.lon, p.lat)).surfaceDistance < 20000; }
+// A click pins a place: the story pauses, the camera goes there, its list stays until Play.
+function pinPlace(k){
+  pinned = 'p:' + k; listKey = ''; detKey = '';
+  setPlaying(false); setFollow(false);
+  var p = P[k], city = inBeirut(p);
+  fly({lon:p.lon, lat:p.lat, km:city ? 2.5 : 600, pitch:city ? -48 : -80});
+  showTab('tabDet');
+  $('detIn').innerHTML = placeHtml(k) + backBtn(); wireBack();
+  placeList();
+}
+function pinFlow(fl){
+  pinned = 'f:' + fl.k; detKey = ''; hotEvent = fl.ev.i;
+  setPlaying(false); setFollow(false);
+  showTab('tabDet');
+  $('detIn').innerHTML = flowHtml(fl) + backBtn(); wireBack();
+}
+function unpin(){ detKey = ''; pinned = null; hotEvent = null; listKey = ''; placeList(); }
+
+// --- Pointing at the map ----------------------------------------------------------
+
+var TIP_DX = 14, TIP_DY = 12, TIP_EDGE = 6;
+function tip(html, x, y){
+  var t = $('tip'); t.innerHTML = html; t.hidden = false;
+  var w = t.offsetWidth, h = t.offsetHeight, left = x + TIP_DX, top = y + TIP_DY;
+  if(top + h > window.innerHeight - TIP_EDGE){ top = y - TIP_DY - h; }
+  if(left + w > window.innerWidth - TIP_EDGE){ left = x - TIP_DX - w; }
+  t.style.left = Math.max(TIP_EDGE, left) + 'px'; t.style.top = Math.max(TIP_EDGE, top) + 'px';
+}
+function showTab(id){
+  var bar = document.querySelector('[data-tab="' + id + '"]').parentNode;
+  bar.querySelectorAll('[data-tab]').forEach(function(b){ var on = b.dataset.tab === id; b.setAttribute('aria-selected', on); $(b.dataset.tab).hidden = !on; });
+}
+document.querySelectorAll('[data-tab]').forEach(function(b){ b.addEventListener('click', function(){ showTab(b.dataset.tab); }); });
+scene.canvas.addEventListener('mouseleave', function(){ if(!pinned){ hotEvent = null; } });
+new C.ScreenSpaceEventHandler(scene.canvas).setInputAction(function(m){
+  var hit = scene.pick(m.endPosition), r = scene.canvas.getBoundingClientRect(), x = r.left + m.endPosition.x, y = r.top + m.endPosition.y;
+  if(!pinned){ hotEvent = null; }
+  if(!hit || !hit.id){ $('tip').hidden = true; return; }
+  if(hit.id.flow != null){
+    var fl = flows[hit.id.flow];
+    if(!pinned){ hotEvent = fl.ev.i; det('f:' + fl.k + cur, function(){ return flowHtml(fl); }); }
+    tip('<b style="color:' + fl.hue + '">' + esc(fl.f.label) + '</b><br>' + esc(when(fl.ev)) + ' · ' + esc(TIER[fl.f.tier][0]) + '<br><span class="lbl">' + L('Click to keep the details') + '</span>', x, y);
+    return;
+  }
+  if(hit.id.place){
+    var k = hit.id.place;
+    tip(esc(P[k].name), x, y);
+    if(!pinned){ det('p:' + k + cur, function(){ return placeHtml(k); }); }
+    return;
+  }
+  $('tip').hidden = true;
+}, C.ScreenSpaceEventType.MOUSE_MOVE);
+new C.ScreenSpaceEventHandler(scene.canvas).setInputAction(function(m){
+  var hit = scene.pick(m.position);
+  if(!hit || !hit.id){ return; }
+  if(hit.id.flow != null){ pinFlow(flows[hit.id.flow]); return; }
+  if(hit.id.place){ pinPlace(hit.id.place); }
+}, C.ScreenSpaceEventType.LEFT_CLICK);
+
+// --- Camera: where each step looks ---------------------------------------------------
+
+function farKmP(e, p){ return new C.EllipsoidGeodesic(C.Cartographic.fromDegrees(P[e.place].lon, P[e.place].lat), C.Cartographic.fromDegrees(p.lon, p.lat)).surfaceDistance / 1000; }
+// The places a step frames: its own, the ones it names, its lines' ends, and the turns of its routes.
+function pointsOf(e){
+  var ks = {}, out = [];
+  ks[e.place] = 1;
+  (e.also || []).forEach(function(k){ ks[k] = 1; });
+  e.flows.forEach(function(fl){
+    if(!fl.on()){ return; }
+    fl.f.legs.forEach(function(k){ ks[k] = 1; });
+    if(fl.route){ fl.route.pts.forEach(function(q){ out.push({lat:q[0], lon:q[1]}); }); }
+  });
+  return Object.keys(ks).map(function(k){ return P[k]; }).concat(out);
+}
+// Ends bunched far from the start: seen from beyond them, looking back at the start.
+var BACK_PITCH = -24, BACK_RANGE = 0.55, BACK_AHEAD = 0.05;
+function backView(keys, from){
+  var sum = new C.Cartesian3();
+  keys.forEach(function(k){ C.Cartesian3.add(sum, C.Cartesian3.fromDegrees(P[k].lon, P[k].lat), sum); });
+  var mid = C.Cartographic.fromCartesian(C.Cartesian3.multiplyByScalar(C.Cartesian3.normalize(sum, sum), 6371000, sum));
+  mid.height = 0;
+  var path = new C.EllipsoidGeodesic(mid, C.Cartographic.fromDegrees(P[from].lon, P[from].lat)), at = path.interpolateUsingFraction(BACK_AHEAD);
+  return {lon:C.Math.toDegrees(at.longitude), lat:C.Math.toDegrees(at.latitude), km:path.surfaceDistance / 1000 * BACK_RANGE, pitch:BACK_PITCH, heading:C.Math.toDegrees(path.startHeading)};
+}
+function viewOfKeys(keys, minKm){ return viewOfPts(keys.map(function(k){ return P[k]; }), minKm); }
+function viewOf(e, near){
+  if(STEP_VIEW[e.id] && !near){ return STEP_VIEW[e.id]; }
+  var pts = near ? pointsOf(e).filter(function(p){ return farKmP(e, p) <= NEAR_KM; }) : pointsOf(e);
+  // A lone place in the port: close and tilted, the buildings around it standing.
+  if(pts.length === 1 && farKmP({place:HOME}, pts[0]) < PORT_KM){ return {lon:pts[0].lon, lat:pts[0].lat - 0.006, km:VIEWS.port.km, pitch:VIEWS.port.pitch}; }
+  if(pts.length === 1 && !inBeirut(pts[0])){ return {lon:pts[0].lon, lat:pts[0].lat, km:60, pitch:-75}; }
+  return viewOfPts(pts);
+}
+// A view taking in these places: near ones from above, close; far ones from higher up.
+function viewOfPts(pts, minKm){
+  var sum = new C.Cartesian3();
+  pts.forEach(function(p){ C.Cartesian3.add(sum, C.Cartesian3.fromDegrees(p.lon, p.lat), sum); });
+  var c = C.Cartographic.fromCartesian(C.Cartesian3.multiplyByScalar(C.Cartesian3.normalize(sum, sum), 6371000, sum)), reach = 0;
+  pts.forEach(function(p){ reach = Math.max(reach, new C.EllipsoidGeodesic(c, C.Cartographic.fromDegrees(p.lon, p.lat)).surfaceDistance); });
+  var km = reach / 1000;
+  if(km < NEAR_KM){ return {lon:C.Math.toDegrees(c.longitude), lat:C.Math.toDegrees(c.latitude), km:Math.max(minKm || NEAR_MIN_KM, km * NEAR_FIT), pitch:-75}; }
+  return {lon:C.Math.toDegrees(c.longitude), lat:C.Math.toDegrees(c.latitude), km:Math.min(22000, km * 2.6 + 400), pitch:km > 3000 ? -90 : -78};
+}
+var glide = null;
+function lookNow(){
+  var c = viewer.camera, mid = new C.Cartesian2(scene.canvas.clientWidth / 2, scene.canvas.clientHeight / 2);
+  var g = c.pickEllipsoid(mid), at = g ? C.Cartographic.fromCartesian(g) : C.Cartographic.fromCartesian(c.positionWC);
+  return {lon:at.longitude, lat:at.latitude, range:g ? C.Cartesian3.distance(c.positionWC, g) : at.height, pitch:c.pitch, heading:c.heading};
+}
+// The point below the camera moves along the great circle while the camera climbs over the middle.
+function glideTo(v){
+  var a = lookNow(), path = new C.EllipsoidGeodesic(new C.Cartographic(a.lon, a.lat), C.Cartographic.fromDegrees(v.lon, v.lat));
+  var h1 = v.heading != null ? C.Math.toRadians(v.heading) : 0, dh = C.Math.negativePiToPi(h1 - a.heading);
+  glide = {path:path, r0:a.range, r1:v.km * 1000, p0:a.pitch, p1:C.Math.toRadians(v.pitch), h0:a.heading, dh:dh, top:path.surfaceDistance * CLIMB, from:performance.now(), dur:GLIDE_S};
+}
+function stepGlide(t){
+  if(!glide){ return; }
+  if(!follow){ glide = null; viewer.camera.lookAtTransform(C.Matrix4.IDENTITY); return; }
+  var g = glide, x = Math.min(1, (t - g.from) / 1000 / g.dur), f = x * x * (3 - 2 * x);
+  var c = g.path.surfaceDistance > 1 ? g.path.interpolateUsingFraction(f) : g.path.start;
+  var r = g.r0 + (g.r1 - g.r0) * f;
+  r += Math.max(0, g.top - r) * Math.sin(Math.PI * f);
+  viewer.camera.lookAt(C.Cartesian3.fromRadians(c.longitude, c.latitude), new C.HeadingPitchRange(g.h0 + g.dh * f, g.p0 + (g.p1 - g.p0) * f, r));
+  if(x >= 1){ glide = null; viewer.camera.lookAtTransform(C.Matrix4.IDENTITY); }
+}
+['pointerdown', 'wheel'].forEach(function(n){ scene.canvas.addEventListener(n, function(){ setFollow(false); }, {passive:true}); });
+
+// --- Playback ----------------------------------------------------------------------------
+
+var speed = dock.speed($('play'));
+function setPlaying(on){ playing = on; if(!on){ stepU = Infinity; } $('play').innerHTML = on ? '&#10074;&#10074; ' + L('Pause') : '&#9654; ' + L(pinned ? 'Back to story' : 'Play'); }
+$('play').onclick = function(){
+  if(!playing && s >= total - 0.01){ s = 0; cur = -1; }
+  if(!playing && pinned){ unpin(); setFollow(true); }
+  setPlaying(!playing);
+  if(playing){ enter(stepAt(s), true); }
+};
+$('restart').onclick = function(){ unpin(); setFollow(true); s = 0; cur = -1; setPlaying(true); enter(0, true); };
+$('back').onclick = function(){ setPlaying(false); go(Math.max(0, cur - 1)); };
+$('next').onclick = function(){ setPlaying(false); go(Math.min(E.length - 1, cur + 1)); };
+function refresh(){ stats(); card(); drawChart(); placeList(); }
+// Lines of steps before i are drawn whole; this step's draw as it plays, or whole when paused.
+function setDone(i, drawing){ flows.forEach(function(fl){ fl.done = fl.ev.i < i ? 1 : fl.ev.i > i ? 0 : drawing ? 0 : 1; }); }
+function enter(i, animate){
+  var was = cur;
+  ended = false;
+  if(E[i]){ E[i].pulled = false; E[i].fired = 0; E[i].stageAt = 0; }
+  cur = i;
+  stepU = animate && playing ? 0 : Infinity;
+  if(i !== was || animate){
+    setDone(i, animate && playing);
+    if(follow){ glideTo(E[i].stages && playing ? stageView(E[i], 0) : viewOf(E[i], E[i].split && playing)); }
+    pulse(E[i].place);
+  }
+  refresh();
+}
+// Paused, a step whose ends bunch together is shown close up on its ends.
+function restView(e){ return e.finish && e.finish.close ? backView(e.finish.keys, e.place) : viewOf(e); }
+function go(i){ s = spans[i].s; unpin(); enter(i, false); if(follow){ glideTo(restView(E[i])); } }
+var last = performance.now(), testRate = 1, chartAt = 0;   // testRate: APP.rate() slows playback for checking
+scene.preRender.addEventListener(function(){
+  var t = performance.now(), dt = (t - last) / 1000;
+  last = t;
+  stepGlide(t);
+  if(!playing){ return; }
+  s = Math.min(total, s + dt * speed() * testRate);
+  var i = stepAt(s);
+  if(i !== cur){ enter(i, true); }
+  var u = stepU = s - spans[i].s, e = E[i];
+  // The counters tick: the timeline redraws a few times a second.
+  if(t - chartAt > 200){ chartAt = t; drawChart(); }
+  // This step's lines draw after the camera's turn; a voyage draws slower.
+  var dur = e.route ? ROUTE_DRAW_S : DRAW_S;
+  var k = Math.max(0, Math.min(1, (u - GLIDE_S) / dur)), back = (e.stages ? e.stages.length : 1) * (GLIDE_S + dur);
+  var k2 = Math.max(0, Math.min(1, (u - back - GLIDE_S) / DRAW_S));
+  if(e.stages){
+    var st = Math.min(e.stages.length - 1, Math.floor(u / (GLIDE_S + DRAW_S)));
+    if(st > e.stageAt){ e.stageAt = st; if(follow){ glideTo(stageView(e, st)); } }
+    e.flows.forEach(function(fl){ var n = stageOf(fl), t0 = n * (GLIDE_S + DRAW_S) + GLIDE_S; fl.done = Math.max(0, Math.min(1, (u - t0) / DRAW_S)); });
+  } else {
+    e.flows.forEach(function(fl){ fl.done = fl.late ? k2 : fl.cut < 1 ? (u < GLIDE_S + DRAW_S ? k * fl.cut : fl.cut + (1 - fl.cut) * k2) : k; });
+  }
+  // Long part drawn: close in on the short last legs, or on ends bunched together.
+  if(e.finish && u >= back && !e.pulled){
+    e.pulled = true;
+    if(follow){ glideTo(e.finish.close ? backView(e.finish.keys, e.place) : viewOfKeys(e.finish.keys)); }
+    if(e.finish.to){ pulse(e.finish.to); }
+  }
+  // Near lines drawn: pull back for the far ones.
+  if(e.split && follow && u >= back && !e.pulled){ e.pulled = true; glideTo(viewOf(e)); }
+  // The blast: the first explosion, then the second, 33 to 35 seconds later in life; here, a beat apart.
+  if(e === BLAST){
+    if(u >= GLIDE_S && e.fired < 1){ e.fired = 1; strike(L('18:07, the first explosion'), false); }
+    if(u >= GLIDE_S + BLAST_FLASH_S && e.fired < 2){ e.fired = 2; strike(L('18:08, the ammonium nitrate detonates'), true); }
+  }
+  // The end: every line, the globe around Beirut, the summary.
+  if(s >= total){ setPlaying(false); setDone(E.length, false); ended = true; if(follow){ glideTo(VIEWS.world); } refresh(); }
+});
+
+// --- Held buttons and keys: one steady loop per frame ------------------------------------
+
+var NAV_TURN = C.Math.toRadians(20), NAV_TILT = C.Math.toRadians(10), NAV_ZOOM = 0.6, NAV_PAN = 0.25, NAV_S = 0.35;
+function middle(){
+  var c = scene.canvas, ray = viewer.camera.getPickRay(new C.Cartesian2(c.clientWidth / 2, c.clientHeight / 2));
+  return scene.globe.pick(ray, scene) || C.Cartesian3.fromRadians(viewer.camera.positionCartographic.longitude, viewer.camera.positionCartographic.latitude);
+}
+function nudge(what, k, instant){
+  k = k || 1;
+  var cam = viewer.camera, mid = middle(), range = C.Cartesian3.distance(cam.positionWC, mid), h = cam.heading, pitch = cam.pitch;
+  if(what === 'in'){ range *= Math.pow(NAV_ZOOM, k); }
+  if(what === 'out'){ range /= Math.pow(NAV_ZOOM, k); }
+  if(what === 'left'){ h -= NAV_TURN * k; }
+  if(what === 'right'){ h += NAV_TURN * k; }
+  if(what === 'tiltup'){ pitch = Math.min(C.Math.toRadians(-10), pitch + NAV_TILT * k); }
+  if(what === 'tiltdown'){ pitch = Math.max(C.Math.toRadians(-90), pitch - NAV_TILT * k); }
+  if(what === 'north'){ h = 0; pitch = C.Math.toRadians(-90); }
+  var dir = {up:0, east:90, down:180, west:270}[what];
+  if(dir !== undefined){
+    var cg = C.Cartographic.fromCartesian(mid), step = range * NAV_PAN * k / 6371000, a = h + C.Math.toRadians(dir);
+    mid = C.Cartesian3.fromRadians(cg.longitude + step * Math.sin(a) / Math.cos(cg.latitude), cg.latitude + step * Math.cos(a));
+  }
+  setFollow(false);
+  cam.flyToBoundingSphere(new C.BoundingSphere(mid, 0), {offset:new C.HeadingPitchRange(h, pitch, range), duration:instant || k < 1 ? 0 : NAV_S});
+}
+document.addEventListener('keydown', function(ev){
+  var tour = document.getElementById('tour-say');
+  if(tour && tour.style.display !== 'none'){ return; }
+  if(ev.target.closest && ev.target.closest('input,select,textarea') || ev.metaKey || ev.ctrlKey || ev.altKey){ return; }
+  var map = ev.shiftKey ? {ArrowLeft:'left', ArrowRight:'right', ArrowUp:'tiltup', ArrowDown:'tiltdown'} : {ArrowLeft:'west', ArrowRight:'east', ArrowUp:'up', ArrowDown:'down', '+':'in', '=':'in', '-':'out'};
+  var what = map[ev.key];
+  if(!what){ return; }
+  ev.preventDefault();
+  if(ev.repeat){ return; }
+  drive(what);
+});
+document.addEventListener('keyup', letGo);
+window.addEventListener('blur', letGo);
+var DRIVE_STEPS_S = 3, driving = null;
+function drive(what){
+  if(what === 'north'){ driving = null; nudge(what); return; }
+  var t0 = performance.now(), d = driving = {what:what, held:true, got:0};
+  function frame(t){
+    if(driving !== d){ return; }
+    var want = (t - t0) / 1000 * DRIVE_STEPS_S;
+    if(!d.held){ want = Math.min(want, Math.max(1, d.got)); }
+    if(want > d.got){ nudge(what, want - d.got, true); d.got = want; }
+    if(!d.held && d.got >= 1){ driving = null; return; }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+function letGo(){ if(driving){ driving.held = false; } }
+$('nav').addEventListener('pointerdown', function(ev){ var b = ev.target.closest('[data-nav]'); if(!b){ return; } ev.preventDefault(); drive(b.dataset.nav); });
+['pointerup', 'pointerleave', 'pointercancel'].forEach(function(n){ $('nav').addEventListener(n, letGo); });
+$('nav').addEventListener('click', function(ev){ var b = ev.target.closest('[data-nav]'); if(b && ev.detail === 0){ nudge(b.dataset.nav); } });
+
+// --- My location: the blast's rings around you -------------------------------------------
+
+function say(t, ms){ $('note').textContent = t; $('note').hidden = false; clearTimeout(say.t); say.t = setTimeout(function(){ $('note').hidden = true; }, ms || 4000); }
+var meEnt = null;
+$('me').onclick = function(){
+  if(!navigator.geolocation){ say(L('Could not get your location.')); return; }
+  navigator.geolocation.getCurrentPosition(function(p){
+    var pos = C.Cartesian3.fromDegrees(p.coords.longitude, p.coords.latitude);
+    if(meEnt){ viewer.entities.remove(meEnt); }
+    meEnt = viewer.entities.add({position:pos, point:{pixelSize:12, color:C.Color.fromCssColorString('#2f80ed'), outlineColor:C.Color.WHITE, outlineWidth:3, disableDepthTestDistance:Infinity}});
+    ringsAroundMe(pos);
+    setPlaying(false); setFollow(false);
+    viewer.camera.flyToBoundingSphere(new C.BoundingSphere(pos, 0), {offset:new C.HeadingPitchRange(0, C.Math.toRadians(-70), 34000), duration:2});
+    say(L("The Beirut blast's rings, centered on you: homes were damaged out to the outer ring, 10 km. Press Follow to go back."), 8000);
+  }, function(){ say(L('Could not get your location.')); });
+};
+
+// --- About, layout, start -------------------------------------------------------------
+
+$('srcTable').innerHTML = '<tr><th>' + L('When') + '</th><th>' + L('Step') + '</th><th>' + L('Sources') + '</th></tr>' + E.map(function(e){
+  return '<tr><td>' + esc(when(e)) + '</td><td>' + esc(e.title) + '</td><td>' + e.sources.map(function(x){ return '<a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a>'; }).join('<br>') + '</td></tr>';
+}).join('');
+$('aboutBtn').onclick = function(){ $('about').style.display = 'flex'; $('closeAbout').focus(); };
+$('closeAbout').onclick = function(){ $('about').style.display = 'none'; };
+$('about').onclick = function(ev){ if(ev.target === this){ this.style.display = 'none'; } };
+
+dock.panel({id:'side', side:'left', width:290, bottom:'0px'});
+dock.panel({id:'right', side:'right', width:350, bottom:'0px'});
+(function(){
+  var g = $('grab'), from = null, moved = false;
+  function set(f){ document.documentElement.style.setProperty('--mapH', Math.round(Math.max(MAP_MIN, Math.min(MAP_MAX, f)) * window.innerHeight) + 'px'); window.dispatchEvent(new Event('resize')); }
+  g.addEventListener('pointerdown', function(ev){ g.setPointerCapture(ev.pointerId); from = {y:ev.clientY, h:$('map').offsetHeight}; moved = false; });
+  g.addEventListener('pointermove', function(ev){ if(!from){ return; } if(Math.abs(ev.clientY - from.y) > TAP_PX){ moved = true; } if(moved){ set((from.h + ev.clientY - from.y) / window.innerHeight); } });
+  g.addEventListener('pointerup', function(){
+    if(from && !moved){ var f = $('map').offsetHeight / window.innerHeight, n = SNAPS.filter(function(x){ return x > f + 0.02; })[0]; set(n === undefined ? SNAPS[0] : n); }
+    from = null;
+  });
+})();
+window.addEventListener('resize', function(){ viewer.resize(); drawChart(); });
+
+// Open on the whole story: the globe, Beirut at its center, the summary over it.
+legend();
+viewer.resize();
+s = total; setDone(E.length, false); cur = E.length - 1; ended = true; refresh();
+fly(VIEWS.world, 0);
+setTimeout(function(){
+  var h = location.hash.slice(1);
+  if(byId[h]){ go(byId[h].i); return; }
+  $('introN').textContent = num((BLAST.t - STORED.t) / DAY_MS);
+  $('intro').style.display = 'flex';
+  $('introPlay').focus();
+}, 1200);
+function begin(){ $('intro').style.display = 'none'; s = 0; cur = -1; setFollow(true); setPlaying(true); enter(0, true); }
+$('introPlay').onclick = begin;
+$('introClose').onclick = function(){ $('intro').style.display = 'none'; };
+// For the tour (tour-steps.js) and checks: set the scene each step explains.
+window.APP = {viewer:viewer, tab:showTab, pinPlace:pinPlace, outline:function(){ return outlineScreen; }, boxInRing:boxInRing,
+  step:function(id){ setPlaying(false); unpin(); go(byId[id].i); },
+  play:function(id){ unpin(); setFollow(true); s = spans[byId[id].i].s; cur = -1; setPlaying(true); enter(byId[id].i, true); },
+  rate:function(r){ testRate = r; },
+  state:function(){ return {cur:E[cur].id, s:s, playing:playing, ended:ended}; },
+  flow:function(id){ var e = byId[id]; setPlaying(false); go(e.i); if(e.flows[0]){ pinFlow(e.flows[0]); } },
+  reset:function(){ setPlaying(false); unpin(); showTab('legendPane'); showTab('tabNow'); go(E.length - 1); ended = true; fly(VIEWS.world, 1); }};
+})();
+</script>
+</body>
+</html>

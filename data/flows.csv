@@ -1,0 +1,63 @@
+event,legs,tier,line,label,tag,route,label_ar,tag_ar
+loaded,rustavi>batumi,reported,land,"Rustavi Azot to Batumi: transport not documented, the railway drawn",,rail_ge,"من روستافي آزوت إلى باتومي: وسيلة النقل غير موثّقة، رُسمت سكة الحديد",
+sails,batumi>piraeus,record,sea,"The Rhosus, Batumi to Piraeus: the ports on record, the path drawn",,batumi_piraeus,"روسوس، من باتومي إلى بيرايوس: الموانئ موثّقة والمسار مرسوم",
+arrives,piraeus>wreck,record,sea,"The Rhosus, Piraeus to Beirut, arriving 21 November 2013",,piraeus_beirut,"روسوس، من بيرايوس إلى بيروت، الوصول في 21 تشرين الثاني/نوفمبر 2013",
+arrives,wreck>beira,unverified,sea,"The planned rest of the voyage, to Beira: never sailed",,beirut_beira,"بقية الرحلة المقرّرة إلى بيرا: لم تحدث",
+lawyers,lawfirm>port,record,warning,"The captain's lawyers to the head of the port: 'extremely hazardous'",,,"محامو القبطان إلى رئيس المرفأ: «شديدة الخطورة»",
+ibrahim,gensec>baabda,record,warning,General Security to President Michel Sleiman,,,الأمن العام إلى الرئيس ميشال سليمان,
+ibrahim,gensec>serail,record,warning,General Security to Prime Minister Tammam Salam,,,الأمن العام إلى رئيس الحكومة تمام سلام,
+ibrahim,gensec>publicworks,record,warning,General Security to Public Works Minister Ghazi Zeaiter,,,الأمن العام إلى وزير الأشغال غازي زعيتر,
+ibrahim,gensec>interior,record,warning,General Security to Interior Minister Nohad Machnouk,,,الأمن العام إلى وزير الداخلية نهاد المشنوق,
+ruling,justice>publicworks,record,reply,"The judge to the ministry: store it 'in an appropriate place'",,,"القاضي إلى الوزارة: خزّنوها «في مكان مناسب»",
+hangar,wreck>hangar12,record,land,"From the ship to hangar 12, 23–24 October 2014",,wreck_hangar,"من السفينة إلى العنبر 12، 23–24 تشرين الأول/أكتوبر 2014",
+letter1,customs>justice,record,warning,Customs to the judge of urgent matters: re-export it (letter 1),,,قاضي الأمور المستعجلة يتلقى طلب الجمارك: أعيدوا تصديرها (الرسالة 1),
+letter1,justice>customs,record,reply,The judge returns the letter on procedural grounds,,,القاضي يعيد الرسالة لأسباب إجرائية,
+owners,hangar12>london,reported,owner,"Savaro Ltd, London: owned the cargo, never collected it",,,"سافارو المحدودة، لندن: مالكة الحمولة، لم تستلمها قط",
+owners,hangar12>cyprus_o,reported,owner,"Igor Grechushkin, Cyprus: the man the captain called the owner; abandoned the ship",,,"إيغور غريتشوشكين، قبرص: من وصفه القبطان بالمالك؛ تخلّى عن السفينة",
+owners,hangar12>panama,unverified,owner,"Briarwood Corp, Panama: the ship's registered owner; OCCRP ties it to Charalambos Manoli, who denies owning the ship",,,"برايروود، بنما: المالك المسجّل للسفينة؛ يربطها OCCRP بخارالامبوس مانولي الذي ينفي امتلاكها",
+owners,hangar12>matola,reported,owner,"FEM, Mozambique: the buyer; placed a new order instead",,,"FEM، موزمبيق: المشتري؛ قدّم طلبًا جديدًا بدلًا منها",
+army,customs>army,record,warning,"Customs to the army: nitrogen grade 34.7 percent",,,"الجمارك إلى الجيش: نسبة النيتروجين 34.7 في المئة",
+army,army>customs,record,reply,"The army: 'no need' for it; sell it or re-export it",,,"الجيش: «لا حاجة» إليها؛ بيعوها أو أعيدوا تصديرها",
+letter2016,customs>justice,record,warning,"Customs to the judge: 'the serious danger' (letter 5)",,,"الجمارك إلى القاضي: «الخطر الشديد» (الرسالة 5)",
+letter2016,justice>customs,record,reply,The judge repeats his earlier answer,,,القاضي يكرّر جوابه السابق,
+letter6,customs>justice,record,warning,"Customs to the judge, citing five earlier letters (letter 6)",,,"الجمارك إلى القاضي، مستشهدة بخمس رسائل سابقة (الرسالة 6)",
+letter6,justice>customs,record,reply,A new judge gives the same answer,,,قاضية جديدة تعطي الجواب نفسه,
+naddaf,port>statesec,record,warning,"State Security's port office to its superiors: hangar 12 'not secure'",,,"مكتب أمن الدولة في المرفأ إلى رؤسائه: العنبر 12 «غير آمن»",
+report,statesec>justice,record,warning,"State Security to the Cassation Public Prosecutor: 'a huge explosion'",,,"أمن الدولة إلى النائب العام التمييزي: «انفجار ضخم»",
+report,justice>port,record,reply,"The prosecutor: guard it, fix the doors and the wall",,,"النائب العام: احرسوها وأصلحوا الأبواب والجدار",
+diab,statesec>serail,record,warning,"Word reaches Prime Minister Hassan Diab, by phone",,,"الخبر يصل إلى رئيس الحكومة حسان دياب هاتفيًا",
+aoun,statesec>baabda,record,warning,State Security's report to President Michel Aoun,,,تقرير أمن الدولة إلى الرئيس ميشال عون,
+aoun,statesec>serail,record,warning,State Security's report to Prime Minister Hassan Diab,,,تقرير أمن الدولة إلى رئيس الحكومة حسان دياب,
+aoun,serail>publicworks,record,reply,"Passed to Public Works: it arrives on 3 August",,,"أُحيل إلى الأشغال: يصل في 3 آب/أغسطس",
+aoun,serail>justice,record,reply,Passed to the Ministry of Justice,,,أُحيل إلى وزارة العدل,
+fire,firestation>hangar12,record,response,"Platoon 5 sent from Karantina, 17:55",,,"الفصيلة الخامسة تنطلق من الكرنتينا، 17:55",
+felt,hangar12>nicosia,reported,felt,"Felt in Nicosia, Cyprus",Felt {km} km away,,"شُعر به في نيقوسيا، قبرص",شُعر به على بعد {km} كم
+felt,hangar12>haifa,reported,felt,Felt in northern Israel,Felt {km} km away,,شُعر به في شمال إسرائيل,شُعر به على بعد {km} كم
+felt,hangar12>amman,record,recorded,"Recorded as magnitude 4.5 by the Jordan Seismological Observatory",Magnitude 4.5: {km} km away,,"سجّله المرصد الزلزالي الأردني بقوة 4.5",قوة 4.5: على بعد {km} كم
+felt,hangar12>gnss,record,recorded,"A ripple in the ionosphere, seen by GNSS receivers",Ionosphere disturbed: {km} km away,,"تموّج في الأيونوسفير رصدته مستقبِلات GNSS",اضطراب الأيونوسفير: على بعد {km} كم
+infrasound,hangar12>i48,record,recorded,"Infrasound station I48TN, Tunisia",Recorded {km} km away,,"محطة الموجات تحت الصوتية I48TN، تونس",سُجّل على بعد {km} كم
+infrasound,hangar12>i26,record,recorded,"Infrasound station I26DE, Germany",Recorded {km} km away,,"محطة الموجات تحت الصوتية I26DE، ألمانيا",سُجّل على بعد {km} كم
+infrasound,hangar12>i42,record,recorded,"Infrasound station I42PT, Azores",Recorded {km} km away,,"محطة الموجات تحت الصوتية I42PT، الأزور",سُجّل على بعد {km} كم
+infrasound,hangar12>i17,record,recorded,"Infrasound station I17CI, Côte d'Ivoire",Recorded {km} km away,,"محطة الموجات تحت الصوتية I17CI، ساحل العاج",سُجّل على بعد {km} كم
+infrasound,hangar12>i11,record,recorded,"Infrasound station I11CV, Cape Verde",Recorded {km} km away,,"محطة الموجات تحت الصوتية I11CV، الرأس الأخضر",سُجّل على بعد {km} كم
+hospitals,hangar12>stgeorge,record,hospital,"Saint George Hospital: wrecked, 4 nurses and 15 patients dead",Destroyed: 19 dead,,"مستشفى الروم: تحطّم، 4 ممرضات و15 مريضًا قتلى",دُمّر: 19 قتيلًا
+hospitals,hangar12>karantina_h,record,hospital,"Karantina Governmental Hospital: completely demolished (WHO)",Completely demolished,,"مستشفى الكرنتينا الحكومي: مدمّر كليًا (منظمة الصحة العالمية)",مدمّر كليًا
+hospitals,hangar12>geitawi,record,hospital,"Geitawi Hospital: partly demolished (WHO)",Partly demolished,,"مستشفى الجعيتاوي: مدمّر جزئيًا (منظمة الصحة العالمية)",مدمّر جزئيًا
+hospitals,hangar12>aubmc,record,hospital,"AUB Medical Center: partly demolished (WHO)",Partly demolished,,"المركز الطبي في الجامعة الأميركية: مدمّر جزئيًا (منظمة الصحة العالمية)",مدمّر جزئيًا
+dead,hangar12>damascus,reported,dead,"Syrians killed: at least 43 (Reuters, citing Al Mayadeen)",43 dead,,"سوريون قُتلوا: 43 على الأقل (رويترز نقلًا عن الميادين)",43 قتيلًا
+dead,hangar12>dhaka,reported,dead,Bangladeshis killed,5 dead,,بنغلاديشيون قُتلوا,5 قتلى
+dead,hangar12>manila,reported,dead,Filipinos killed,4 dead,,فلبينيون قُتلوا,4 قتلى
+dead,hangar12>cairo,reported,dead,Egyptians killed,3 dead,,مصريون قُتلوا,3 قتلى
+dead,hangar12>brussels,reported,dead,Belgians killed,2 dead,,بلجيكيون قُتلوا,2 قتيلان
+dead,hangar12>ottawa,reported,dead,Canadians killed,2 dead,,كنديون قُتلوا,2 قتيلان
+dead,hangar12>paris,reported,dead,A French citizen killed,1 dead,,مواطن فرنسي قُتل,قتيل واحد
+dead,hangar12>rome,reported,dead,An Italian citizen killed,1 dead,,مواطنة إيطالية قُتلت,قتيل واحد
+dead,hangar12>addis,reported,dead,An Ethiopian killed,1 dead,,إثيوبية قُتلت,قتيل واحد
+dead,hangar12>athens,reported,dead,A Greek citizen killed,1 dead,,مواطنة يونانية قُتلت,قتيل واحد
+dead,hangar12>thehague,reported,dead,"Hedwig Waltmans-Molier, wife of the Dutch ambassador",1 dead,,"هيدفيغ والتمانس-مولييه، زوجة السفير الهولندي",قتيل واحد
+dead,hangar12>islamabad,reported,dead,A Pakistani child killed,1 dead,,طفل باكستاني قُتل,قتيل واحد
+dead,hangar12>canberra,reported,dead,An Australian killed,1 dead,,أسترالي قُتل,قتيل واحد
+dead,hangar12>berlin,reported,dead,A German embassy employee killed,1 dead,,موظفة في السفارة الألمانية قُتلت,قتيل واحد
+dead,hangar12>washington,reported,dead,A US citizen killed,1 dead,,مواطن أميركي قُتل,قتيل واحد
+london,hangar12>rolls,record,justice,"Beirut Bar Association and others v Savaro Ltd, London",Liable: over £800000,,"نقابة المحامين في بيروت وآخرون ضد سافارو المحدودة، لندن","مسؤولة: أكثر من 800 ألف جنيه"
+grechushkin,justice>sofia,record,justice,"Lebanon's Interpol notice and extradition request for Igor Grechushkin",Extradition refused,,"نشرة الإنتربول وطلب لبنان تسليم إيغور غريتشوشكين",رُفض التسليم

@@ -848,7 +848,7 @@ function leadsClash(a, b){
 function clearOf(b, lead, boxes, anchor){
   if(overlaps(b, boxes)){ return false; }
   var own = anchor || lead;
-  if(dotBoxes.some(function(d){ return !(own && Math.hypot(d[4] - own[0], d[5] - own[1]) < 2) && b[0] < d[2] && b[2] > d[0] && b[1] < d[3] && b[3] > d[1]; })){ return false; }
+  if(dotBoxes.some(function(d){ return !(own && Math.hypot(d[4] - own[0], d[5] - own[1]) < 6) && b[0] < d[2] && b[2] > d[0] && b[1] < d[3] && b[3] > d[1]; })){ return false; }
   if(leaders.some(function(l){ return segHitsBox(l, b); })){ return false; }
   if(!lead){ return true; }
   if(leadHitsArcOrDot(lead)){ return false; }

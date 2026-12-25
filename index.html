@@ -123,9 +123,9 @@ a{color:#8fc1ff}
 #card .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 #card .vidgo{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;background:#111;color:#fff;font:700 18px sans-serif}
 #card .pic{display:block;margin:6px 0 4px}#card .pic img{display:block;max-width:100%;height:auto;margin:0 auto;background:#111}
-#langBtn{float:right;width:max-content;justify-self:end;margin:0 0 6px 10px;padding:6px 14px 6px 11px;min-height:36px;font:700 15px/1.2 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif;color:#fff;background:#1a73e8;border:2px solid #fff;border-radius:999px;box-shadow:0 0 0 3px rgba(26,115,232,.45),0 2px 8px rgba(0,0,0,.4);cursor:pointer;opacity:1}
-#langBtn::before{content:'\1F310\00A0'}
-#langBtn:hover{background:#1557b0}
+#langBtn,#introLang{float:right;width:max-content;justify-self:end;margin:0 0 6px 10px;padding:6px 14px 6px 11px;min-height:36px;font:700 15px/1.2 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif;color:#fff;background:#1a73e8;border:2px solid #fff;border-radius:999px;box-shadow:0 0 0 3px rgba(26,115,232,.45),0 2px 8px rgba(0,0,0,.4);cursor:pointer;opacity:1}
+#langBtn::before,#introLang::before{content:'\1F310\00A0'}
+#langBtn:hover,#introLang:hover{background:#1557b0}
 #card .vlab{font-size:12px;color:#9aa0a6;margin:0 0 8px}
 /* The blast: a flash at the hangar with its time; the map shakes. */
 .strike{position:absolute;left:0;top:0;pointer-events:none}
@@ -167,7 +167,7 @@ html[dir=rtl] .record small{letter-spacing:0}
   font:700 19px/1.2 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif;color:#fff;background:rgba(10,12,15,.82);border-left:4px solid var(--red);padding:7px 11px;border-radius:4px;animation:headIn .5s ease-out}
 .head small{display:block;font:700 12px sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#ffd400;margin-bottom:2px}
 /* Arabic: right to left, except the map, the timeline and the controls on the map. */
-html[dir=rtl] #langBtn{float:left;margin:0 10px 6px 0}
+html[dir=rtl] #langBtn,html[dir=rtl] #introLang{float:left;margin:0 10px 6px 0}
 html[dir=rtl] canvas,html[dir=rtl] #map,html[dir=rtl] #nav{direction:ltr}
 html[dir=rtl] #tools,html[dir=rtl] #note{direction:rtl}
 html[dir=rtl] .l,html[dir=rtl] .head small{letter-spacing:0}
@@ -278,6 +278,7 @@ html[dir=rtl] .zbox{direction:rtl}   /* stays left: the map and its framing are 
 </div>
 
 <div id="intro" role="dialog" aria-modal="true" aria-labelledby="introH"><div class="box">
+  <button id="introLang" type="button"></button>
   <h2 id="introH">Beirut, 4 August 2020</h2>
   <p data-l><span class="big" id="introN"></span><br>years that 2,750 tonnes of ammonium nitrate sat in hangar 12 of the port of Beirut, a few hundred meters from homes, before it exploded.</p>
   <p data-l>Customs, State Security, judges, ministers, a prime minister and a president were told. UN-backed guidance would have kept homes 2,292 m away; about 155,000 people lived closer. 218 people were killed. No one has been convicted.</p>
@@ -345,6 +346,8 @@ translatePage(document.body);
 document.title = L(document.title);
 $('langBtn').textContent = LANG === 'ar' ? 'English' : 'العربية';
 $('langBtn').onclick = function(){ setLang(LANG === 'ar' ? 'en' : 'ar'); };
+$('introLang').textContent = $('langBtn').textContent; $('introLang').lang = $('langBtn').lang; $('introLang').title = $('langBtn').title;   // the splash screen's own switch (Wil, 2026-12-25)
+$('introLang').onclick = $('langBtn').onclick;
 var HOME = 'hangar12';                              // the story's center: the hangar, then the crater
 var STEP_S = 3, READ_CHARS_S = 110, READ_MAX_S = 5;   // a step's seconds at 1x: base plus reading time
 var HOLD_MIN_S = 3.5, TAG_HOLD_S = 4;               // every step holds this long after the camera's turn; tags add time

@@ -66,7 +66,8 @@ Run on macOS with Python 3.13. The page loads CesiumJS 1.148.1 from jsDelivr wit
 - Eleven warnings from Lebanese officials, one per story step (Nehme Brax's of 24 October 2014 rides the hangar step). Each clock runs from its date to the blast, 4 August 2020; added together, 35.9 years.
 - Customs' letters to the judge of urgent matters follow Human Rights Watch's Annex 1 chronology (read from the PDF, 2026-12-25): 5 Dec 2014, 5 Jun 2015 (reported; not in the judge's ledger), 30 Jun 2015, 20 May 2016, 13 Oct 2016, 19 Jul 2017, 28 Dec 2017. Step titles now say "of 7". Wikipedia's six dates differ; both are given in the letter 5 step.
 - Offices under each warning: the sender's and recipients' places within 2,292 m of hangar 12, by straight-line distance from places.csv.
-- The blast step plays Al Arabiya English's video (YouTube NFjDq-Rsyjo) muted, mid-map.
+- The blast step plays a 9-second vertical street video of the blast with its sound (YouTube Short NvFIheTzak0, uploaded by Youssef Kawtharani, who says he filmed it; embedding allowed) at the top of the right panel, so the map stays clear. Its fireball starts about 4.1 s in (YouTube's frame sheet, 100 frames over 9 s); the map's detonation is timed to it, allowing 1.3 s for the player to start. The narration waits for the video to end.
+- The end box: five large points and Barič, Serbia (December 2026) as another long-warned plant, with a link to that app. Barič's facts are from its own app: storage space reported inadequate by the plant since 2014; explosive over the permitted quantity per inspectors in 2025; at least 20 dead.
 
 ## The damage map (media/nasa-dpm.png)
 

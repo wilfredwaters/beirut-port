@@ -8,10 +8,10 @@
 <script>window.CESIUM_BASE_URL = 'https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/';</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Widgets/widgets.css" integrity="sha384-ghEeMdcWWzRv/BPeUcX835vcKDGrxvROXisl/Btpv3GeekBUXTSPVcFJpI1Tcrgp" crossorigin="anonymous">
 <script src="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Cesium.js" integrity="sha384-NjnfFmgGsZtIySUfjWCAj8vyIDsmBcVTfQir26MMRe9pYb7nAJQbnclZdJ0QaMSp" crossorigin="anonymous"></script>
-<script src="i18n-ar.js?v=7209596d"></script>
+<script src="i18n-ar.js?v=c36bcb22"></script>
 <script src="i18n.js?v=3488fee5"></script>
 <script src="dock.js?v=f0934e4b"></script>
-<script src="data.js?v=dfae96d0"></script>
+<script src="data.js?v=2e16e641"></script>
 <script src="tour.js?v=dee46069" defer></script>
 <script src="tour-steps.js?v=2a603105" defer></script>
 <style>
@@ -152,16 +152,24 @@ html[dir=rtl] .record small{letter-spacing:0}
 .record.recPulse{animation:recPulse 1.6s ease-in-out infinite}
 @keyframes recPulse{0%,100%{box-shadow:inset 0 0 0 3px #ffd400}50%{box-shadow:inset 0 0 0 3px rgba(255,212,0,.15)}}
 .record.recmap{position:absolute;left:0;top:0;z-index:4;margin:0;box-sizing:border-box;max-height:none;overflow:visible;transform-origin:top left;background:rgba(10,12,15,.9);border-left:4px solid var(--red);font-size:13px;pointer-events:none;animation:none}
-.record .recsum{font:700 16px/1.3 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif;color:#fff;margin:0 0 8px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.18);text-align:center}
-.record .recsum a{color:#8fc1ff;pointer-events:auto;font-size:14px}
+.record .recsum{font:600 21px/1.3 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif;color:#fff;margin:0}
+.record .recsum small{font-size:15px;text-align:center;margin-bottom:8px}
+.record .recsum ul{list-style:none;margin:0;padding:0}.record .recsum li{margin:0 0 10px}
+.record .recsum li b{display:block;font:800 34px/1.05 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif;color:#ffd400}
+.record .finbaric{margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.25);font-size:18px;color:#dfe1e4}
+.record .finbaric b{color:#fff}
+.record .finbaric a{display:block;margin-top:10px;text-align:center;font:800 20px/1.2 sans-serif;color:#111;background:#8fc1ff;padding:9px 14px;border-radius:8px;text-decoration:none;pointer-events:auto}
+.record .finx{position:absolute;top:6px;right:8px;width:34px;height:34px;border-radius:50%;border:1px solid #666;background:#111;color:#fff;font:22px/1 sans-serif;cursor:pointer;pointer-events:auto}
+html[dir=rtl] .record .finx{right:auto;left:8px}
+.record.recfull{position:fixed;z-index:1300;box-shadow:0 0 0 100vmax rgba(5,6,8,.55)}
 .recArrow{position:fixed;z-index:1200;display:none;background:#ffd400;color:#111;font:800 16px/1.2 sans-serif;padding:7px 12px;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.6);pointer-events:none;white-space:nowrap;animation:recNudge .8s ease-in-out infinite}
 .recArrow.up{font-size:14px;animation:recNudgeUp .8s ease-in-out infinite}
 @keyframes recNudge{0%,100%{margin-left:0}50%{margin-left:-10px}}@keyframes recNudgeUp{0%,100%{margin-top:0}50%{margin-top:-6px}}
 .recFly{position:fixed;z-index:1250;margin:0;display:block;max-height:none;background:rgba(14,15,17,.95);font-size:13px;pointer-events:none;transform-origin:top left;box-shadow:0 0 0 4px rgba(255,212,0,.5),0 8px 30px rgba(0,0,0,.7);transition:left .9s ease-in-out,top .9s ease-in-out,transform .9s ease-in-out}
-.blastvid{position:absolute;z-index:6;display:none;box-sizing:border-box;background:rgba(10,12,15,.94);border:1px solid #3a3f45;border-left:4px solid var(--red);border-radius:6px;padding:8px 10px 6px;pointer-events:auto}
-.blastvid .endframe{position:relative;padding-top:56.25%}.blastvid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.blastvid{position:relative;display:none;box-sizing:border-box;margin:0 0 10px;background:#0a0c0f;border-left:4px solid var(--red);border-radius:6px;padding:6px 6px 4px}
+.blastvid .endframe{position:relative;aspect-ratio:9/16;width:min(100%, calc(72svh * 9 / 16));margin:0 auto}.blastvid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .blastvid p{margin:6px 0 0;font:12px/1.35 sans-serif;color:#c9ccd1}
-.blastvid .endx{position:absolute;top:-12px;right:-12px;z-index:2;width:28px;height:28px;border-radius:50%;border:1px solid #555;background:#111;color:#fff;font:18px/1 sans-serif;cursor:pointer}
+.blastvid .endx{position:absolute;top:4px;right:4px;z-index:2;width:28px;height:28px;border-radius:50%;border:1px solid #555;background:#111;color:#fff;font:18px/1 sans-serif;cursor:pointer}
 /* A step with no lines says its point on the map: date and headline over its place. */
 .head{position:absolute;left:0;top:0;pointer-events:none;max-width:340px;white-space:normal;text-align:center;unicode-bidi:plaintext;
   font:700 19px/1.2 -apple-system,'Segoe UI',Tahoma,Arial,sans-serif;color:#fff;background:rgba(10,12,15,.82);border-left:4px solid var(--red);padding:7px 11px;border-radius:4px;animation:headIn .5s ease-out}
@@ -372,7 +380,7 @@ var ZOOM_FACTOR = 30, MOVE_RATIO = 0.6;
 var NEAR_KM = 60, NEAR_FIT = 3.2, NEAR_MIN_KM = 5;   // near steps (within the city): from above, every end just in frame
 var PORT_KM = 3;                                    // a lone place this close to the hangar is seen close up and tilted
 // The blast: two flashes, as the sources time them, then the rings spread out, smallest first.
-var BLAST_FLASH_S = 0.9, RING_GROW_S = 1.6, RING_STAGGER_S = 0.7, RING_HOLD_S = 2;
+var BLAST_FLASH_S = 3.2, RING_GROW_S = 1.6, RING_STAGGER_S = 0.7, RING_HOLD_S = 2;
 // Steps that show the blast's rings, besides the step each ring belongs to.
 var RING_ALSO = {felt:true, hospitals:true, space:true, fa:true};
 var RED = '#ff3b30', GRAY = '#9aa0a6', WARN = '#ffb703';
@@ -1077,10 +1085,18 @@ over.appendChild(head);
 // At the end the box holds the story's summary, in bold, over Beirut.
 var ended = true;
 function warningsTo(to){ return E.filter(function(e){ return e.i <= to; }).reduce(function(n, e){ var w = e.flows.filter(function(fl){ return fl.f.line === 'warning'; }).length; return n + (w || (e.kind === 'warning' ? 1 : 0)); }, 0); }
+// The end: a few big points, one box, no lists and no scrolling (Wil); then Barič, the same pattern, with a link.
+var BARIC_URL = 'https://wilfredwaters.github.io/baric-explosions/';
 function summary(){
-  return '<small>' + L('Beirut, 2013–2026') + '</small>' + L('2,750 tonnes, {d} years in hangar 12. {w} warnings from officials, unheeded for {y} years added together; {l} letters to a judge. About {p} people lived within the UN-backed safety distance. 218 killed. No one convicted.',
-    {d:yrs((BLAST.t - STORED.t) / DAY_MS), w:WARNS.length, y:Math.round(warnYears()), l:LETTERS.length, p:num(Math.round(ZS[ZS.length - 1].people / 1000) * 1000)})
-    + '<br><a href="https://wilfredwaters.github.io/baric-explosions/" target="_blank" rel="noopener">' + esc(L('Barič, Serbia, 2026: the same pattern of warnings')) + ' &rarr;</a>';
+  var pt = function(big, rest){ return '<li><b>' + esc(big) + '</b> ' + esc(rest) + '</li>'; };
+  return '<button type="button" class="finx" aria-label="' + esc(L('Close')) + '">&times;</button><small>' + esc(L('Beirut, 2013–2020')) + '</small><ul>'
+    + pt(L('{d} years', {d:yrs((BLAST.t - STORED.t) / DAY_MS)}), L('2,750 tonnes of ammonium nitrate sat in hangar 12, in the middle of the city.'))
+    + pt(L('{w} warnings', {w:WARNS.length}), L('from officials, unheeded for {y} years added together. Several came from offices inside the safety circles.', {y:Math.round(warnYears())}))
+    + pt(L('{l} letters', {l:LETTERS.length}), L('from Customs to a judge. Each was sent back or passed on.'))
+    + pt(L('{p} people', {p:num(Math.round(ZS[ZS.length - 1].people / 1000) * 1000)}), L('lived within the distance UN-backed guidance sets for such a store.'))
+    + pt(L('218 killed.'), L('More than 7,000 hurt; 300,000 left homeless. No one convicted.'))
+    + '</ul><div class="finbaric"><b>' + esc(L('Barič, Serbia, December 2026')) + '</b> ' + esc(L('Another warning ignored for years: the plant had reported too little storage space since 2014, and inspectors found too much explosive in 2025. Then it blew up. At least 20 dead.'))
+    + '<a href="' + BARIC_URL + '" target="_blank" rel="noopener">' + esc(L('See the Barič story')) + ' &rarr;</a></div>';
 }
 // --- The record of warnings: each official warning joins a stack in the left panel with a clock from its date,
 // stopped at the blast; Customs' letters to the judge get their own count. At the end the stack, with the
@@ -1142,14 +1158,15 @@ var recSeen = {}, recFlying = {}, recCur = -9, recArrowK = null, recArrowFrom = 
 var recArrow = document.createElement('div');
 recArrow.className = 'recArrow';
 document.body.appendChild(recArrow);
-function recFin(){ return ended && lastStep() && hotEvent == null; }
+var recShut = false;   // the end box closed with its button; back when the story leaves the end
+function recFin(){ var f = ended && lastStep() && hotEvent == null; if(!f){ recShut = false; } return f && !recShut; }
 function showRecord(){
   var fin = recFin(), t = recT();
   var jump = cur !== recCur && cur !== recCur + 1; recCur = cur;   // a jump (the timeline, a restart): lines just appear
   if(!WARNS.some(warnOn)){ rec.style.display = 'none'; recSeen = {}; return; }
   var title = fin ? '' : t >= BLAST.t ? L('Warnings from officials, unheeded until the blast') : L('Warnings from officials, unheeded, to {d}', {d:MONF.format(t)});
-  var html = (fin ? '<div class="recsum">' + summary() + '</div>' : '<small>' + esc(title) + '</small>') + recLines(t);
-  if(rec.dataset.h !== html){ rec.dataset.h = html; rec.innerHTML = html; }
+  var html = fin ? '<div class="recsum">' + summary() + '</div>' : '<small>' + esc(title) + '</small>' + recLines(t);
+  if(rec.dataset.h !== html){ rec.dataset.h = html; rec.innerHTML = html; var fx = rec.querySelector('.finx'); if(fx){ fx.onclick = function(){ recShut = true; }; } }
   rec.style.display = 'block';
   rec.classList.toggle('recPulse', !fin);
   // A line new to the stack: large in the middle of the map, then into its place, where a yellow arrow points at it.
@@ -1203,40 +1220,58 @@ var recBox = null;
 function placeRecEnd(fin){
   recBox = null;
   if(fin){
-    if(rec.parentNode !== over){ over.appendChild(rec); rec.classList.add('recmap'); }
-    var mb = mapBounds(), W = mb[1] - mb[0], H = over.clientHeight, bw = Math.min(520, W - 16);
+    if(!rec.classList.contains('recmap')){ over.appendChild(rec); rec.classList.add('recmap'); }
+    // In the map's free area if its text stays large there; else over the whole screen (Wil: large text, no scrolling).
+    var mb = mapBounds(), W = mb[1] - mb[0], H = over.clientHeight, bw = Math.min(760, W - 16);
     rec.style.width = bw + 'px';
-    var bh = rec.offsetHeight, k = Math.min(1, (H - 16) / bh);
-    var x = mb[0] + (W - bw * k) / 2, y = (H - bh * k) / 2;
+    var bh = rec.offsetHeight, k = Math.min(1, (H - 16) / bh), ox = mb[0], oy = 0;
+    var full = k < 0.8 || bw < 420;
+    rec.classList.toggle('recfull', full);
+    var home = full ? document.body : over;
+    if(rec.parentNode !== home){ home.appendChild(rec); }
+    if(full){
+      W = innerWidth; H = innerHeight;   // fixed: placed on the window
+      bw = Math.min(900, W - 16); rec.style.width = bw + 'px'; bh = rec.offsetHeight; k = Math.min(1, (H - 16) / bh);
+      var x = (W - bw * k) / 2, y = (H - bh * k) / 2;
+    } else { var x = ox + (W - bw * k) / 2, y = (H - bh * k) / 2; }
     rec.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px) scale(' + k.toFixed(3) + ')';
-    recBox = [x, y, x + bw * k, y + bh * k];
-  } else if(rec.parentNode === over){
-    rec.classList.remove('recmap'); rec.style.transform = rec.style.width = '';
+    recBox = full ? [0, 0, innerWidth, innerHeight] : [x, y, x + bw * k, y + bh * k];
+  } else if(rec.parentNode === over || rec.parentNode === document.body){
+    rec.classList.remove('recmap', 'recfull'); rec.style.transform = rec.style.width = '';
     $('side').insertBefore(rec, document.querySelector('#side .tabs'));
   }
 }
 scene.postRender.addEventListener(showRecord);
-// The blast: once the flash has passed, a video of the moment plays by itself, muted under the narration, in
-// the middle of the map; it closes with its button or when the step changes (Wil).
-var BLAST_VID = 'NFjDq-Rsyjo', blastVid = document.createElement('div'), blastVidAt = -1, blastVidShut = -1;
+// The blast: a vertical phone video of the moment, filmed in the street, plays with its sound at the top of the
+// right panel, full width, as the step begins, so the map stays clear and the blast's reach can be watched against
+// the circles the rules required (Wil). The map's detonation is timed to the video's fireball (VID_BOOM_S in, read
+// from YouTube's frame sheet), allowing VID_LOAD_S for the player to start; the narration waits until it ends.
+var BLAST_VID = 'NvFIheTzak0', VID_LOAD_S = 1.3, VID_BOOM_S = 4.1, VID_LEN_S = 9;
+var blastVid = document.createElement('div'), blastVidAt = -1, blastVidShut = -1;
 blastVid.className = 'blastvid';
-over.appendChild(blastVid);
+$('tabNow').insertBefore(blastVid, $('stats'));
+function blastVidClose(){
+  blastVidShut = cur; blastVidAt = -1; blastVid.innerHTML = ''; blastVid.style.display = 'none';
+  if(narrWait === cur){ clearTimeout(narrWaitT); narrWait = -1; if(playing){ narrSay(E[cur].id); } }   // closed early: the narration goes on now
+}
 function placeBlastVid(){
   var e = E[cur], here = e === BLAST && !ended;
-  if(here && playing && blastVidAt !== cur && blastVidShut !== cur && stepU > GLIDE_S + BLAST_FLASH_S + RING_GROW_S){
+  if(here && playing && blastVidAt !== cur && blastVidShut !== cur && stepU < 1){
     blastVidAt = cur;
-    blastVid.innerHTML = '<button type="button" class="endx" aria-label="' + esc(L('Close')) + '">&times;</button><div class="endframe"><iframe src="' + YT_EMBED + BLAST_VID + '?rel=0&autoplay=1&mute=1&playsinline=1" title="' + esc(L('Al Arabiya English: videos of the moment of the explosions')) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><p>' + esc(L('Al Arabiya English: videos of the moment of the explosions')) + '</p>';
-    blastVid.querySelector('.endx').onclick = function(){ blastVidShut = cur; blastVidAt = -1; blastVid.innerHTML = ''; blastVid.style.display = 'none'; };
+    var tab = document.querySelector('#right [data-tab="tabNow"]');
+    if(tab && tab.getAttribute('aria-selected') !== 'true'){ tab.click(); }
+    var cap = L('The blast, filmed from a street nearby (Youssef Kawtharani, YouTube)');
+    blastVid.innerHTML = '<button type="button" class="endx" aria-label="' + esc(L('Close')) + '">&times;</button><div class="endframe"><iframe src="' + YT_EMBED + BLAST_VID + '?rel=0&autoplay=1&playsinline=1" title="' + esc(cap) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><p>' + esc(cap) + '</p>';
+    blastVid.querySelector('.endx').onclick = blastVidClose;
+    blastVid.style.display = 'block';
+    $('tabNow').scrollTop = 0; $('right').scrollTop = 0;
   }
-  if(!here || blastVidAt !== cur){ if(blastVid.innerHTML){ blastVid.innerHTML = ''; } blastVid.style.display = 'none'; if(!here){ blastVidAt = blastVidShut = -1; } return; }
-  var mb = mapBounds(), W = mb[1] - mb[0], H = over.clientHeight, bw = Math.min(W - 16, NARROW.matches ? W - 16 : Math.max(320, W * 0.55), (H - 70) * 16 / 9);
-  blastVid.style.display = 'block'; blastVid.style.width = Math.round(bw) + 'px';
-  blastVid.style.left = Math.round(mb[0] + (W - bw) / 2) + 'px'; blastVid.style.top = Math.round(Math.max(8, (H - blastVid.offsetHeight) / 2)) + 'px';
+  if(!here || blastVidAt !== cur){ if(blastVid.innerHTML){ blastVid.innerHTML = ''; } blastVid.style.display = 'none'; if(!here){ blastVidAt = blastVidShut = -1; } }
 }
 scene.postRender.addEventListener(placeBlastVid);
 function placeHead(boxes, r){
   var fin = ended && lastStep() && hotEvent == null;
-  if(fin && recBox){ head.style.display = 'none'; head.dataset.i = ''; boxes.push(recBox); return; }   // the summary is in the record's box
+  if(fin && (recBox || recShut)){ head.style.display = 'none'; head.dataset.i = ''; if(recBox){ boxes.push(recBox); } return; }   // the summary is in the record's box
   var e = fin ? {place:HOME, flows:[]} : E[cur], show = fin || (e && !e.flows.length && hotEvent == null && !(ended && lastStep()) && !ZONE_STEPS[e.id]);   // the circles' steps: their caption and boxes say it
   var p = show && P[e.place], at = p && C.Cartesian3.fromDegrees(p.lon, p.lat), w = at && seen(at) && C.SceneTransforms.worldToWindowCoordinates(scene, at);
   // Phones: only the end summary; each step's headline is already under the map.
@@ -1920,10 +1955,17 @@ function narrSay(id, done){
   if(done){ narrAudio.onended = function(){ narrAudio.onended = null; done(); }; }
   narrAudio.play().catch(function(){ if(done){ done(); } });
 }
+var narrWait = -1, narrWaitT = null;   // the blast step's line waits for its video (placeBlastVid)
 function narrPlay(i){
   narrAt = i;
   var e = E[i];
   if(!e){ return; }
+  clearTimeout(narrWaitT); narrWait = -1; e.narrPending = false;
+  if(e === BLAST && playing && blastVidShut !== i && !ended){
+    narrStop(); narrWait = i;
+    narrWaitT = setTimeout(function(){ if(narrWait !== i){ return; } narrWait = -1; if(cur !== i || narrAt !== i){ return; } if(playing){ narrSay(e.id); } else { e.narrPending = true; } }, (VID_LOAD_S + VID_LEN_S + 0.4) * 1000);
+    return;
+  }
   if(e.partT){ e.said = -1; narrStop(); narrParts(); return; }
   narrSay(e.id);
 }
@@ -1938,6 +1980,7 @@ function narrBusy(){ return narrOn && narrAt === cur && !narrProbing && !!narrAu
 function narrPause(on){
   if(on){ narrAudio.pause(); return; }
   if(narrAt !== cur){ if(E[cur]){ narrPlay(cur); } return; }   // a new step: its line starts now, inside the tap
+  if(E[cur] && E[cur].narrPending){ E[cur].narrPending = false; narrSay(E[cur].id); return; }   // its wait ended while paused
   if(narrOn && narrAudio.src && !narrAudio.ended && narrAudio.currentTime > 0){ narrAudio.play().catch(function(){}); }
 }
 function narrButton(){
@@ -1986,7 +2029,7 @@ scene.preRender.addEventListener(function(){
   stepSpin(playing ? dt * speed() * testRate : dt);
   if(!playing){ return; }
   var sNext = Math.min(total, s + dt * speed() * testRate);
-  if(narrBusy() && sNext >= spans[cur].s + spans[cur].d - 0.05){ sNext = Math.max(s, spans[cur].s + spans[cur].d - 0.05); }   // the line not done: hold at the step's end
+  if((narrBusy() || narrWait === cur) && sNext >= spans[cur].s + spans[cur].d - 0.05){ sNext = Math.max(s, spans[cur].s + spans[cur].d - 0.05); }   // the line not done: hold at the step's end
   s = sNext;
   var i = stepAt(s);
   if(i !== cur){ enter(i, true); }

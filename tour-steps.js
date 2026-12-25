@@ -4,7 +4,7 @@
 (function(){
 'use strict';
 var STEPS = [
-  {at:'#map', say:'Hangar 12, in the port of Beirut. The gold circle counts the days 2,750 tonnes of ammonium nitrate sat inside it; the pale shapes are the buildings around the port.',
+  {at:'#map', say:'Hangar 12, in the port of Beirut. The gold circle counts the years 2,750 tonnes of ammonium nitrate sat inside it; the pale shapes are the buildings around the port.',
     act:function(){ APP.tab('legendPane'); APP.tab('tabNow'); APP.step('letter6'); }},
   {at:'#play', say:'Play runs the story from 2013, one step per event: the voyage, the warnings, the blast, and the investigation since.'},
   {at:'#speed', say:'Change the playback speed: 1, 2, 4 or half speed.', click:true},

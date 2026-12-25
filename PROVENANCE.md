@@ -61,6 +61,13 @@ python3 tests/test_build.py              # the build refuses bad rows
 
 Run on macOS with Python 3.13. The page loads CesiumJS 1.148.1 from jsDelivr with integrity hashes.
 
+## The stack of warnings (index.html, WARNS and LETTERS)
+
+- Eleven warnings from Lebanese officials, one per story step (Nehme Brax's of 24 October 2014 rides the hangar step). Each clock runs from its date to the blast, 4 August 2020; added together, 35.9 years.
+- Customs' letters to the judge of urgent matters follow Human Rights Watch's Annex 1 chronology (read from the PDF, 2026-12-25): 5 Dec 2014, 5 Jun 2015 (reported; not in the judge's ledger), 30 Jun 2015, 20 May 2016, 13 Oct 2016, 19 Jul 2017, 28 Dec 2017. Step titles now say "of 7". Wikipedia's six dates differ; both are given in the letter 5 step.
+- Offices under each warning: the sender's and recipients' places within 2,292 m of hangar 12, by straight-line distance from places.csv.
+- The blast step plays Al Arabiya English's video (YouTube NFjDq-Rsyjo) muted, mid-map.
+
 ## Output
 
 | File | SHA-256 at this writing |

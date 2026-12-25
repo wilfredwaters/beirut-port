@@ -1083,7 +1083,7 @@ head.className = 'head';
 over.appendChild(head);
 // The headline sits above its place, kept on screen; the labels then avoid it.
 // At the end the box holds the story's summary, in bold, over Beirut.
-var ended = true;
+var ended = true, finReady = false;   // finReady: the end box only once the story has played to its end, not on the page's opening state (Wil: phones showed it at load)
 function warningsTo(to){ return E.filter(function(e){ return e.i <= to; }).reduce(function(n, e){ var w = e.flows.filter(function(fl){ return fl.f.line === 'warning'; }).length; return n + (w || (e.kind === 'warning' ? 1 : 0)); }, 0); }
 // The end: a few big points, one box, no lists and no scrolling (Wil); then Barič, the same pattern, with a link.
 var BARIC_URL = 'https://wilfredwaters.github.io/baric-explosions/';
@@ -1159,7 +1159,7 @@ var recArrow = document.createElement('div');
 recArrow.className = 'recArrow';
 document.body.appendChild(recArrow);
 var recShut = false;   // the end box closed with its button; back when the story leaves the end
-function recFin(){ var f = ended && lastStep() && hotEvent == null; if(!f){ recShut = false; } return f && !recShut; }
+function recFin(){ var f = finReady && ended && lastStep() && hotEvent == null; if(!f){ recShut = false; } return f && !recShut; }
 function showRecord(){
   var fin = recFin(), t = recT();
   var jump = cur !== recCur && cur !== recCur + 1; recCur = cur;   // a jump (the timeline, a restart): lines just appear
@@ -1270,7 +1270,7 @@ function placeBlastVid(){
 }
 scene.postRender.addEventListener(placeBlastVid);
 function placeHead(boxes, r){
-  var fin = ended && lastStep() && hotEvent == null;
+  var fin = finReady && ended && lastStep() && hotEvent == null;
   if(fin && (recBox || recShut)){ head.style.display = 'none'; head.dataset.i = ''; if(recBox){ boxes.push(recBox); } return; }   // the summary is in the record's box
   var e = fin ? {place:HOME, flows:[]} : E[cur], show = fin || (e && !e.flows.length && hotEvent == null && !(ended && lastStep()) && !ZONE_STEPS[e.id]);   // the circles' steps: their caption and boxes say it
   var p = show && P[e.place], at = p && C.Cartesian3.fromDegrees(p.lon, p.lat), w = at && seen(at) && C.SceneTransforms.worldToWindowCoordinates(scene, at);
@@ -2065,7 +2065,7 @@ scene.preRender.addEventListener(function(){
     if(u >= GLIDE_S + BLAST_FLASH_S && e.fired < 2){ e.fired = 2; strike(L('18:08, the ammonium nitrate detonates'), true); }
   }
   // The end: every line, the globe around Beirut, the summary.
-  if(s >= total){ setPlaying(false); setDone(E.length, false); ended = true; if(follow){ glideTo(VIEWS.world); } refresh(); endClose(); }
+  if(s >= total){ setPlaying(false); setDone(E.length, false); ended = true; finReady = true; if(follow){ glideTo(VIEWS.world); } refresh(); endClose(); }
 });
 
 // --- Held buttons and keys: one steady loop per frame ------------------------------------

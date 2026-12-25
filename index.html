@@ -8,7 +8,7 @@
 <script>window.CESIUM_BASE_URL = 'https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/';</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Widgets/widgets.css" integrity="sha384-ghEeMdcWWzRv/BPeUcX835vcKDGrxvROXisl/Btpv3GeekBUXTSPVcFJpI1Tcrgp" crossorigin="anonymous">
 <script src="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Cesium.js" integrity="sha384-NjnfFmgGsZtIySUfjWCAj8vyIDsmBcVTfQir26MMRe9pYb7nAJQbnclZdJ0QaMSp" crossorigin="anonymous"></script>
-<script src="i18n-ar.js?v=b0469a1b"></script>
+<script src="i18n-ar.js?v=7209596d"></script>
 <script src="i18n.js?v=3488fee5"></script>
 <script src="dock.js?v=f0934e4b"></script>
 <script src="data.js?v=9127a8d1"></script>
@@ -561,6 +561,14 @@ hand.tiltEventTypes = [C.CameraEventType.RIGHT_DRAG].concat(hand.tiltEventTypes)
 // Place names; hidden when the camera is low, where their tiles would blow up into a blur.
 var names = viewer.imageryLayers.addImageryProvider(new C.UrlTemplateImageryProvider({url:'https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', maximumLevel:13}));
 names.alpha = 0.85;
+// NASA ARIA / Earth Observatory of Singapore damage proxy map (PIA23692), on the map at its own step (Wil, like Barič's
+// infrared). Only its damage pixels, cut from the picture's close-up inset; corners read from the picture's lat/lon
+// ticks (it is drawn on a plain lat/lon grid, 487.6 px per 0.1 degree), so placed to about one 30 m pixel.
+var DPM_RECT = C.Rectangle.fromDegrees(35.492299, 33.880835, 35.552226, 33.918431);
+var dpm = C.ImageryLayer.fromProviderAsync(C.SingleTileImageryProvider.fromUrl('media/nasa-dpm.png', {rectangle:DPM_RECT, credit:'Damage proxy map: NASA-JPL/Caltech, ARIA-SG, Earth Observatory of Singapore; contains modified Copernicus Sentinel data (2020)'}));
+dpm.show = false;
+viewer.imageryLayers.add(dpm, viewer.imageryLayers.indexOf(names));
+function dpmOn(){ return !off.damage && !ended && E[cur] && E[cur].id === 'space'; }
 
 var SITE = P[HOME], siteAt = C.Cartesian3.fromDegrees(SITE.lon, SITE.lat);
 var VIEWS = {
@@ -573,7 +581,7 @@ var ZONE_VIEW = matchMedia('(max-width:700px)').matches ? {lon:SITE.lon, lat:SIT
   : {lon:SITE.lon - 0.009, lat:SITE.lat - 0.001, km:13, pitch:-89.9};
 var STEP_VIEW = {hangar:{lon:35.5190, lat:33.9035, km:1.3, pitch:-40}, blast:VIEWS.blast, fa:{lon:SITE.lon, lat:SITE.lat - 0.004, km:7.5, pitch:-58},
   owners:{lon:-22, lat:12, km:matchMedia('(max-width:700px)').matches ? 30000 : 21000, pitch:-90},   // Panama to Mozambique, all on one face of the globe (Wil)
-  silos:{lon:35.5182, lat:33.9008, km:1.2, pitch:-30}, rules:ZONE_VIEW, inside:ZONE_VIEW, space:{lon:SITE.lon + 0.01, lat:SITE.lat - 0.02, km:18, pitch:-65}};
+  silos:{lon:35.5182, lat:33.9008, km:1.2, pitch:-30}, rules:ZONE_VIEW, inside:ZONE_VIEW, space:{lon:35.5223, lat:33.8965, km:7.5, pitch:-75}};   // the damage map whole (5.6 by 4.2 km)
 var follow = true;
 function setFollow(on){ follow = on; $('follow').setAttribute('aria-pressed', on); }
 $('follow').onclick = function(){ setFollow(!follow); if(follow){ glideTo(restView(E[cur])); } };
@@ -1424,7 +1432,9 @@ scene.postRender.addEventListener(function(){
   var h = viewer.camera.positionCartographic.height;
   var near = h < FOOT_KM * 1000 && !off.buildings;
   if(near && !feet && FEET.length){ feet = makeFeet(); }
-  if(feet){ feet.show = near; colorFeet(); }
+  var dmg = dpmOn();
+  dpm.show = dmg;
+  if(feet){ feet.show = near && !dmg; colorFeet(); }   // the damage map's step: the footprints step aside so it reads
   if(feet && h > FOOT_DROP_KM * 1000){ scene.primitives.remove(feet); feet = null; }   // remove() frees it
   names.show = h > NAMES_KM * 1000 && h < NAMES_MAX_KM * 1000;
 });
@@ -1661,6 +1671,7 @@ function legend(){
     + '</div>'
     + '<label><input type="checkbox" data-layer="incidents"' + (off.incidents ? '' : ' checked') + '> <span class="mk" style="border:3px solid ' + INC_COL + ';border-radius:50%;box-sizing:border-box"></span> ' + L('Ammonium nitrate disasters elsewhere, 1916–2015 (last step)') + '</label>'
     + '<label><input type="checkbox" data-layer="outline"' + (off.outline ? '' : ' checked') + '> <span class="mk" style="border:2px solid #8fc1ff;box-sizing:border-box"></span> ' + L('Port, silos and crater (OpenStreetMap)') + '</label>'
+    + '<label><input type="checkbox" data-layer="damage"' + (off.damage ? '' : ' checked') + '> <span class="mk" style="background:linear-gradient(90deg,#ffe600,#ff7a00,#e00000,#8b0000)"></span> ' + L('Damage seen by radar satellites, NASA ARIA (its step)') + '</label>'
     + '<label><input type="checkbox" data-layer="buildings"' + (off.buildings ? '' : ' checked') + '> ' + L('Buildings (Overture), close up') + '</label>';
   $('key').innerHTML = h;
 }

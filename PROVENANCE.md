@@ -68,6 +68,12 @@ Run on macOS with Python 3.13. The page loads CesiumJS 1.148.1 from jsDelivr wit
 - Offices under each warning: the sender's and recipients' places within 2,292 m of hangar 12, by straight-line distance from places.csv.
 - The blast step plays Al Arabiya English's video (YouTube NFjDq-Rsyjo) muted, mid-map.
 
+## The damage map (media/nasa-dpm.png)
+
+- Source: NASA PIA23692, damage proxy map by NASA-JPL/Caltech ARIA and the Earth Observatory of Singapore from Copernicus Sentinel-1 radar (public domain; downloaded 2026-12-25 from assets.science.nasa.gov). NASA publishes no coordinates for it; the ARIA data links are dead.
+- Placed by the picture's own grid: it is drawn in plain lat/lon, ticks every 0.1 degree at 487.6 px. The red box on the main map gives the close-up inset's bounds: 35.492299–35.552226 E, 33.880835–33.918431 N. The inset's 1 km bar (327 px) matches its width in longitude to within 1%.
+- Only the damage colors (yellow to dark red) are kept; the inset's Google basemap is dropped. Error about one 30 m pixel. Shown only at the space step; the footprints hide there so it reads.
+
 ## Output
 
 | File | SHA-256 at this writing |

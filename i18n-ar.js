@@ -96,6 +96,7 @@ window.AR = {
 "Beirut, 4 August 2020": "بيروت، 4 آب/أغسطس 2020",
 "Beirut: Six Years in Hangar 12": "بيروت: ست سنوات في العنبر 12",
 "Buildings (Overture), close up": "المباني (Overture)، عن قرب",
+"Damage seen by radar satellites, NASA ARIA (its step)": "الأضرار كما تراها أقمار الرادار، ARIA في ناسا (في خطوتها)",
 "By evidence": "بحسب الدليل",
 "By meaning": "بحسب المعنى",
 "By rail or road": "بالسكك الحديدية أو بالطريق",

@@ -1,5 +1,9 @@
-event,radius_m,label,label_ar
-blast,62,"Crater, about 124 m across","حفرة بعرض نحو 124 م"
-blast,1000,"Saint George Hospital, under 1 km: wrecked","مستشفى الروم، أقل من 1 كم: تحطّم"
-blast,10000,"Homes damaged 10 km away","أضرار في المنازل على بعد 10 كم"
-fa,1750,"Safe distance from homes: 1,750 m (Forensic Architecture)","المسافة الآمنة عن المنازل: 1750 م (فورنسيك آركيتكتشر)"
+event,radius_m,label,label_ar,color,dash,part
+blast,62,"Crater, about 124 m across","حفرة بعرض نحو 124 م",,,
+blast,1000,"Saint George Hospital, under 1 km: wrecked","مستشفى الروم، أقل من 1 كم: تحطّم",,,
+blast,10000,"Homes damaged 10 km away","أضرار في المنازل على بعد 10 كم",,,
+fa,1750,"Safe distance from homes: 1,750 m (Forensic Architecture)","المسافة الآمنة عن المنازل: 1750 م (فورنسيك آركيتكتشر)",,1,
+rules,480,"Nearest home: 480 m (HRW)","أقرب منزل: 480 م (هيومن رايتس ووتش)",#ffffff,1,4
+rules,890,"890 m: Australia, even for one 500 t stack","890 م: أستراليا، حتى لكومة واحدة من 500 طن",#ff3b30,,1
+rules,1700,"1,700 m: US rules, no inhabited building","1700 م: القواعد الأميركية، لا مبنى مأهول",#ff7b00,,2
+rules,2292,"2,292 m: UN guidance (AMAT)","2292 م: إرشادات الأمم المتحدة (AMAT)",#ffd400,,3

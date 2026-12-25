@@ -1,0 +1,60 @@
+osm,kind,name,name_ar,lon,lat
+n291591921,hospital,Rosary Sisters Hospital,,35.515061,33.895671
+n559988394,hospital,Specialised Hospital Haidar & Hajjar,حيدر و حجار,35.504219,33.881996
+n2461204398,school,Wellspring Learning Community,,35.517554,33.880124
+n2707293662,university,Lebanese International University,الجامعة اللبنانية العالمية,35.497368,33.884669
+n3257801461,kindergarten,,,35.514257,33.894672
+n3400476793,school,Levon & Sophia Hagopian School,مدرسة ليفون وصوفيا هاكوبيان,35.539669,33.892978
+n3400482003,kindergarten,Forty Martyrs Armenian School,المدرسة الأرمينية الأربعين شهيد,35.538237,33.892666
+n3400484631,kindergarten,Vahan Tékéyan School,مدرسة فاهان تيكيان,35.538323,33.896017
+n4231448043,school,Rosaires,,35.537903,33.884743
+n4984837327,kindergarten,,,35.52162,33.884166
+n5278040024,school,Lemonts Kindergarten,,35.509006,33.893684
+n5306267529,college,INSTITUTO CERVANTES BEIRUT,,35.505493,33.891533
+n5500126323,school,school of business lebanese university,,35.528704,33.886424
+n5937928985,school,Global University,الجامعة العالمية,35.497119,33.890184
+n5968294385,kindergarten,Santa Garderie,,35.510968,33.894733
+n6330067628,college,St. Joseph school,مدرسة القديس يوسف,35.54368,33.89219
+n6892863285,college,USJ - Campus des sciences médicales,جامعة القديس يوسف,35.512002,33.882626
+n7865407548,hospital,Karantina Governmental Hospital,,35.53,33.902537
+n7947504319,school,jeel al jadeed school,,35.503794,33.886845
+n8815528802,school,lycee la Fontaine,,35.500178,33.883265
+n11208888037,school,Goethe Institute,,35.505232,33.890615
+n13068097901,school,Hawd Al Wilaya High School,,35.500067,33.888445
+n13885869701,school,Beirut Baptist School,,35.495101,33.883961
+n13885870501,university,Lebanese International University,,35.495363,33.884619
+w31294472,school,Zahrat El Ihsan School,مدرسة زهرة الإحسان,35.5182,33.889011
+w31330437,school,Grand Lycée Franco-Libanais,الليسه الكبرى الفرنسي اللبناني,35.515281,33.882517
+w42759569,school,العزارية,مدرسة العذارية,35.526074,33.895587
+w48362891,university,,,35.514228,33.879139
+w261481055,university,American University of Science and Technology,الجامعة الأمريكية للعلوم والتكنولوجيا,35.522689,33.884857
+w275620956,school,Greater Beirut Evangelical School,المدرسة الإنجيلية,35.524213,33.884454
+w276501055,school,Collège des Sœurs des Saints Cœurs Sioufi,ثانوية القلب الاقدس,35.525736,33.886305
+w284812334,hospital,Lebanese Hospital Geitawi,مستشفى الجعيتاوي,35.530899,33.894016
+w284813931,hospital,Saint George Hospital,مستشفى الروم,35.523879,33.89397
+w286257115,university,Lebanese Academy of Fine Arts,الأكاديمية اللبنانية للفنون الجميلة,35.540679,33.879598
+w477647285,university,Sagesse University,,35.522197,33.893388
+w477700089,school,Armenian Evangelical Central High School,المدرسة الثانوية المركزية الإنجيلية الأرمنية,35.527392,33.896528
+w478650547,hospital,Lebanese Red Cross,الصليب الأحمر اللبناني;الصليب الاحمر الجميزة,35.516749,33.894896
+w478809769,university,Université Saint Joseph,كلية مار يوسف,35.508727,33.891171
+w478813905,school,Collège Notre Dame du Liban,,35.516294,33.889735
+w478840932,college,Beirut Annonciation Orthodox College,,35.522825,33.894026
+w485322013,school,École de la Sagesse,,35.494341,33.897301
+w485814121,university,الجامعة الحديثة للإدارة والعلوم,الجامعة الحديثة للإدارة والعلوم,35.495849,33.893334
+w489221501,school,Rossignol Garderie,,35.497999,33.897076
+w489221504,school,Ahliah School,,35.497714,33.896948
+w532830602,school,Greater Beirut Evangelical School,المدرسة الإنجيلية,35.524565,33.884248
+w546983192,school,Al Azarieh School,مدرسة العزارية,35.522728,33.888722
+w566666687,school,مدرسة العائلة المقدسة,مدرسة العائلة المقدسة,35.513105,33.885704
+w569763346,school,Lycée Abdel Kader,لیسیه عبد القادر‎,35.495115,33.89156
+w577466043,school,École Saint Vincent de Paul - Filles de la Charité,,35.493838,33.897261
+w584370158,school,,,35.518885,33.894583
+w655199183,university,USJ - Saint Joseph University for Science and Technology,الجامعة اليسوعية للعلوم و التكنولوجيا,35.51448,33.880278
+w835249938,hospital,Rizk Hospital,رزق,35.515154,33.885215
+w835250420,hospital,Hôtel Dieu,أوتيل ديو,35.519016,33.881945
+w1222228730,university,Saint-Joseph University,,35.512544,33.882078
+w1222228733,university,USJ Humanities Campus,,35.511631,33.881045
+r3780999,university,Haigazian University,جامعة هايكازيان,35.492149,33.895924
+r7000797,school,Sacré Cœur Church & Collège,كلية القلب الأقدس,35.511016,33.895489
+r7460523,school,El Amliyeh,العاملية,35.506012,33.882971
+r18568663,university,Saint Joseph University of Beirut,الجامعة الياسوعية,35.51245,33.881924

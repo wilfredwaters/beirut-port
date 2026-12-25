@@ -8,12 +8,12 @@
 <script>window.CESIUM_BASE_URL = 'https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/';</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Widgets/widgets.css" integrity="sha384-ghEeMdcWWzRv/BPeUcX835vcKDGrxvROXisl/Btpv3GeekBUXTSPVcFJpI1Tcrgp" crossorigin="anonymous">
 <script src="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Cesium.js" integrity="sha384-NjnfFmgGsZtIySUfjWCAj8vyIDsmBcVTfQir26MMRe9pYb7nAJQbnclZdJ0QaMSp" crossorigin="anonymous"></script>
-<script src="i18n-ar.js"></script>
-<script src="i18n.js"></script>
-<script src="dock.js"></script>
-<script src="data.js"></script>
-<script src="tour.js" defer></script>
-<script src="tour-steps.js" defer></script>
+<script src="i18n-ar.js?v=5f4541ac"></script>
+<script src="i18n.js?v=3488fee5"></script>
+<script src="dock.js?v=f0934e4b"></script>
+<script src="data.js?v=d8293152"></script>
+<script src="tour.js?v=dee46069" defer></script>
+<script src="tour-steps.js?v=09be914f" defer></script>
 <style>
 :root{--bg:#0f1114;--fg:#eceae4;--muted:#a3a7ad;--line:#33373d;--gold:#ffb703;--red:#ff3b30;--panelH:210px;--mapH:52svh}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:14px/1.45 -apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
@@ -152,6 +152,24 @@ html[dir=rtl] canvas,html[dir=rtl] #map,html[dir=rtl] #nav{direction:ltr}
 html[dir=rtl] #tools,html[dir=rtl] #note{direction:rtl}
 html[dir=rtl] .l,html[dir=rtl] .head small{letter-spacing:0}
 @media (hover:none) and (pointer:coarse){#nav{display:none}}
+/* Card text in parts (' ¶ '): subheadings, numbered items, bullets (Barič, LL-121). */
+.steplist{margin:4px 0 8px;padding-inline-start:1.4em}.stephd{font:700 13px sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#ffb000;margin:10px 0 4px}.steplist li{margin:0 0 7px}.steplist li b{display:block;color:#fff}
+html[dir=rtl] .stephd{letter-spacing:0}
+/* The safety distances: a caption per part of the rules step, then the boxes counting what stood inside. */
+.zbox{position:absolute;z-index:3;left:12px;bottom:12px;box-sizing:border-box;width:min(340px,46%);background:rgba(14,15,17,.88);border:1px solid #ffd400;border-radius:6px;padding:10px 14px;color:#e8e8e8;font:17px/1.35 sans-serif;pointer-events:none;display:none;font-variant-numeric:tabular-nums;unicode-bidi:plaintext}
+.zbox b{display:block;font:700 21px/1.2 Georgia,serif;color:#fff;margin-bottom:4px}.zbox span{display:block}
+.zbox.count{top:10px;bottom:auto;width:min(290px,32%);max-height:calc(100% - 20px);overflow:auto;padding:8px 10px;font-size:14px}
+.zbox.count b{font-size:20px}
+.czs2{display:flex;flex-direction:column;gap:6px;margin:6px 0}.cz{border:2px solid;border-radius:6px;padding:5px 8px}
+.czt{font:700 13px/1.2 sans-serif;color:#fff}.czn{font:700 28px/1.1 Georgia,serif;color:#fff;margin:2px 0}.czs{font-size:13px;color:#e8e8e8;line-height:1.3}
+.czend{font:14px/1.35 sans-serif;color:#fff;margin:4px 0 2px}
+@keyframes czin{0%{transform:scale(1.08);box-shadow:0 0 0 0 rgba(255,255,255,.9)}100%{transform:scale(1);box-shadow:0 0 0 12px rgba(255,255,255,0)}}.cz.czin{animation:czin .6s ease-out 4}
+html[dir=rtl] .zbox{direction:rtl}   /* stays left: the map and its framing are the same in both languages */
+#narr[aria-pressed="false"]{opacity:.6}
+.head a{color:#8fc1ff;pointer-events:auto;font-size:15px}
+.chart{margin:10px 0 12px;padding:8px 10px 6px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:6px}
+.chart figcaption{font:700 12px sans-serif;color:var(--fg);margin-bottom:4px}.chart svg{display:block;width:100%;height:auto;font-family:sans-serif}
+.chnote{font-size:11px;color:var(--muted);margin:4px 0 0;line-height:1.35}
 @keyframes headIn{from{opacity:0;transform:translateY(8px)}}
 @keyframes shake{0%,100%{margin-left:0}20%{margin-left:-6px}40%{margin-left:6px}60%{margin-left:-4px}80%{margin-left:3px}}
 @keyframes hlp{0%{transform:scale(.85);opacity:1}100%{transform:scale(1.3);opacity:.35}}
@@ -172,6 +190,8 @@ html[dir=rtl] .l,html[dir=rtl] .head small{letter-spacing:0}
   .head{max-width:calc(100% - 16px);box-sizing:border-box;font-size:15px}
   .lay label,.cats button{min-height:32px}
   .strike.big i{left:-110px;top:-110px;width:220px;height:220px}
+  .zbox{left:6px;right:6px;bottom:6px;width:auto;font-size:13px;line-height:1.3;padding:5px 8px}.zbox b{font-size:15px;margin-bottom:2px}
+  .zbox.count{top:auto;bottom:6px;left:6px;right:6px;width:auto;max-height:45%}.zbox.count .czs2{flex-direction:row}.czn{font-size:20px}.czs,.czt{font-size:11px}.czend{font-size:12px}
 }
 /* A phone on its side: the map first. The timeline hides behind dock.js's pill; open, it is slim: the Play row and
    a short timeline (Wil, 2026-12-24). */
@@ -187,7 +207,7 @@ html[dir=rtl] .l,html[dir=rtl] .head small{letter-spacing:0}
   <div id="tools">
     <button id="follow" type="button" aria-pressed="true">Follow</button>
     <button id="me" type="button" title="The blast's rings around you">&#8982; My location</button>
-    <button id="tourTop" type="button">Take the tour</button>
+    <button id="tourTop" type="button">App tutorial</button>
   </div>
   <div id="nav" role="group" aria-label="Move the map">
     <button type="button" data-nav="left" title="Turn left" aria-label="Turn left">&#8634;</button><button type="button" data-nav="up" title="Pan north" aria-label="Pan up">&#9650;</button><button type="button" data-nav="right" title="Turn right" aria-label="Turn right">&#8635;</button>
@@ -205,6 +225,7 @@ html[dir=rtl] .l,html[dir=rtl] .head small{letter-spacing:0}
   <div id="row">
     <button id="play" type="button">&#9654; Play</button>
     <button id="restart" type="button" aria-label="Start again" title="Start again">&#8634;</button>
+    <button id="narr" type="button" aria-pressed="true">&#128266;</button>
     <button id="back" type="button" aria-label="Previous step" title="Previous step">&#9664;</button>
     <button id="next" type="button" aria-label="Next step" title="Next step">&#9654;</button>
     <span class="lbl" id="chartKey"></span>
@@ -230,7 +251,7 @@ html[dir=rtl] .l,html[dir=rtl] .head small{letter-spacing:0}
   <div class="tabs" role="tablist"><button type="button" role="tab" data-tab="legendPane" aria-selected="true">Legend</button><button type="button" role="tab" data-tab="tabPlaces" aria-selected="false">Places <span id="placesN"></span></button></div>
   <div id="legendPane" class="tab" role="tabpanel">
     <div id="key" class="lay"></div>
-    <p><button id="aboutBtn" type="button">About and sources</button> <button id="tourBtn" type="button">Take the tour</button></p>
+    <p><button id="aboutBtn" type="button">About and sources</button> <button id="tourBtn" type="button">App tutorial</button></p>
   </div>
   <div id="tabPlaces" class="tab" role="tabpanel" hidden><ol id="placeList"></ol></div>
 </div>
@@ -239,14 +260,14 @@ html[dir=rtl] .l,html[dir=rtl] .head small{letter-spacing:0}
 <div id="intro" role="dialog" aria-modal="true" aria-labelledby="introH"><div class="box">
   <h2 id="introH">Beirut, 4 August 2020</h2>
   <p data-l><span class="big" id="introN"></span><br>days that 2,750 tonnes of ammonium nitrate sat in hangar 12 of the port of Beirut, a few hundred meters from homes, before it exploded.</p>
-  <p data-l>Customs, State Security, judges, ministers, a prime minister and a president were told. 218 people were killed. No one has been convicted.</p>
+  <p data-l>Customs, State Security, judges, ministers, a prime minister and a president were told. UN-backed guidance would have kept homes 2,292 m away; about 155,000 people lived closer. 218 people were killed. No one has been convicted.</p>
   <ul>
     <li data-l><b>Gold lines</b> are warnings: letters and reports from one office to another. <b>Pink lines</b> are the answers. <b>Blue</b> is the ship's voyage.</li>
     <li data-l>The <b>gold circle</b> on hangar 12 counts the days the cargo sat there. After the blast it turns <b>red</b> and counts the dead; <b>rings</b> show how far the blast reached.</li>
     <li data-l><b>Thick</b> lines are on the record or from investigative reporting. <b>Thin and paler</b>: planned, alleged or unconfirmed. Only the current step's lines show.</li>
   </ul>
   <p class="lbl">Every step names its sources. Where they disagree, the map says so.</p>
-  <p><button id="introPlay" class="go" type="button">&#9654; Play the story</button> <button id="introClose" type="button">Explore the map</button> <button id="introTour" type="button">Take the tour</button></p>
+  <p><button id="introPlay" class="go" type="button">&#9654; Play the story</button> <button id="introClose" type="button">Explore the map</button> <button id="introTour" type="button">App tutorial</button></p>
 </div></div>
 <div id="about" role="dialog" aria-modal="true" aria-labelledby="aboutH"><div class="box">
   <h2 id="aboutH">About this map</h2>
@@ -257,6 +278,8 @@ html[dir=rtl] .l,html[dir=rtl] .head small{letter-spacing:0}
     <li data-l><b>Places</b>: offices are placed at their buildings where OpenStreetMap or the sources give them. The Ministry of Public Works, the Interior Ministry, State Security's headquarters and the captain's law firm are placed in central Beirut, approximately: no reliable location was found.</li>
     <li data-l><b>The blast</b>: 218 dead and over 7,000 injured, as Human Rights Watch counts them. Early counts differed; Human Rights Watch's is used. The yield is the CTBTO's estimate, 0.5 to 1.1 kilotons of TNT. The crater was reported as about 124 m across; OpenStreetMap's outline, drawn here, is about 120 m. Its depth is disputed.</li>
     <li data-l><b>Rings</b>: the crater; Saint George Hospital, under 1 km away, wrecked; homes damaged 10 km away (CNN); and Forensic Architecture's 1,750 m safety distance. My location draws the same rings around you.</li>
+    <li data-l><b>Safety distances</b>: Lebanese law counts ammonium nitrate of 33.5% nitrogen or more as explosive (Legislative Decree 137/1959) but sets no distance from homes, Human Rights Watch found. The circles are from rules elsewhere, as Human Rights Watch and engineers writing for ASCE report them: 890 m (Western Australia, a 500-tonne stack), 1,700 m (US defense rules' inhabited building distance for 630 tonnes of TNT equivalent), 2,292 m (the UN-backed Ammunition Management Advisory Team, AMAT). The nearest home, 480 m, is Human Rights Watch's figure. The rules' own texts were not read; the distances are as those sources state them.</li>
+    <li data-l><b>What stood inside</b>: Overture Maps building footprints (release 2026-11-18, mapped after the blast and the rebuilding), outside OpenStreetMap's port outline, each counted in the smallest circle any part of it reaches. People: GHS-POP 2020 (European Commission JRC, 100 m cells, modeled), cells whose centers lie inside a circle. Built-up land: GHS-BUILT-S 1975 and 2015. Hospitals and schools: OpenStreetMap (December 2026), so a floor; the Red Cross center at Gemmayzeh, tagged a hospital, is left out. Phones draw only the largest footprints; the counts are the same.</li>
     <li data-l><b>Where it was felt</b> is from press reports; <b>where it was recorded</b>, from the stations' operators and peer-reviewed papers. Distances are measured on the map from hangar 12.</li>
     <li data-l><b>The dead by home country</b>: Wikipedia's table of foreign nationals killed, each row sourced. Lebanese dead are not drawn: they lived around the port. Countries are marked by their capitals.</li>
     <li data-l><b>Ammonium nitrate disasters elsewhere</b>: accidental explosions on Wikipedia's list with 10 or more dead; bombings left out. Barič, Serbia (December 2026) is shown in gray: explosives, not fertilizer, with the same pattern of warnings.</li>
@@ -270,7 +293,8 @@ html[dir=rtl] .l,html[dir=rtl] .head small{letter-spacing:0}
   </ul>
   <h3>Every step and its sources</h3>
   <table id="srcTable"></table>
-  <p>Imagery: Esri World Imagery (Esri, Maxar, Earthstar Geographics). Buildings: Overture Maps Foundation. Crater, silos and port outline: © OpenStreetMap contributors. Pictures: Wikimedia Commons, credited under each. Videos: as named under each. Built on CesiumJS.</p>
+  <p data-l>Narration: macOS voices (Ava, English; Majed, Arabic), from the script in data/narration.csv. Mute it with the speaker button beside Play.</p>
+  <p>Imagery: Esri World Imagery (Esri, Maxar, Earthstar Geographics). Buildings: Overture Maps Foundation. Population and built-up land: GHSL, European Commission JRC (CC BY 4.0). Hospitals and schools: © OpenStreetMap contributors. Crater, silos and port outline: © OpenStreetMap contributors. Pictures: Wikimedia Commons, credited under each. Videos: as named under each. Built on CesiumJS.</p>
   <p><button id="closeAbout" type="button">Close</button></p>
 </div></div>
 
@@ -313,7 +337,6 @@ var ARC_RISE = 0.16, STEPS = 64, LANE = 0.08;      // arc height and side-by-sid
 var ROUTE_H = 120, ROUTE_PTS = 220;                // sea and rail routes: flat, just above the ground; points along each
 var ARC_PX = 6, THIN_PX = 4, ARROW_PX = 24, SHIP_PX = 34, THIN_ALPHA = 0.7;
 var TOLL_MIN = 10, TOLL_K = 2.2, DAYS_K = 0.45;    // the hangar's circle: radius TOLL_MIN + K * sqrt(count) px
-var FOOT_H = 8;                                    // a footprint's height where Overture has none
 var CLIMB = 0.6;                                   // a camera move climbs to this share of its distance mid-flight
 var HL_PULSES = 5, HL_MS = 1100;
 var NAMES_KM = 40;                                 // the place-name layer hides below this camera height
@@ -338,11 +361,33 @@ var LINE = {
 var TIER = {record:[L('On the record (thick line)'), 'solid'], reported:[L('Investigative reporting (thick line)'), 'solid'], unverified:[L('Planned, alleged or unconfirmed (thin, paler line)'), 'thin']};
 var KIND = {warning:[L('Warning'), WARN], voyage:[L('Voyage'), '#4da6ff'], port:[L('In port'), '#4da6ff'], ruling:[L('Ruling'), '#ff5ccd'],
   claim:[L('Claims'), '#cfd2d6'], fire:[L('Fire'), '#ff9f00'], blast:[L('Explosion'), RED], reach:[L('Reach'), '#ff7b00'],
-  response:[L('Aftermath'), '#ff8fa3'], probe:[L('Investigation'), '#00ff6a'], obstruction:[L('Obstruction'), '#ff5ccd'], world:[L('Elsewhere'), '#ffb000']};
+  response:[L('Aftermath'), '#ff8fa3'], probe:[L('Investigation'), '#00ff6a'], obstruction:[L('Obstruction'), '#ff5ccd'], world:[L('Elsewhere'), '#ffb000'],
+  rule:[L('Safety distances'), '#ffd400']};
+// The safety distances (rings.csv, step 'rules'): one color a circle, red to yellow outward; the buildings inside
+// each take its color. Outside them all: plain; the port's own sheds: gray.
+var ZONE_COL = ['#ff3b30', '#ff8c1a', '#ffd400'], FOOT_PLAIN = '#f3ead6', FOOT_PORT = '#8a9099';
+var ZS = D.zones, NEAR_M = 480;                    // what stood inside each distance (build.py); the nearest home (HRW)
 // The rings' colors: the blast's red to amber, outward; Forensic Architecture's safety distance white and dashed.
 var RING_COL = ['#ff3b30', '#ff7b00', '#ffd400'], FA_COL = '#ffffff';
 
 function $(id){ return document.getElementById(id); }
+// A step's text: plain, or in parts split by ' ¶ ': '## ' a subheading, '# ' a numbered item, '* ' a bullet; an
+// item's words up to the first ': ' are its heading (Barič, LL-121: no wall of text).
+function richText(t){
+  if(String(t).indexOf(' ¶ ') < 0){ return '<p>' + esc(t) + '</p>'; }
+  var out = '', list = '', tag = '';
+  function close(){ if(list){ out += '<' + tag + ' class="steplist">' + list + '</' + tag + '>'; list = ''; } }
+  t.split(' ¶ ').forEach(function(part){
+    var m = /^([#*]) /.exec(part);
+    if(m){ var want = m[1] === '#' ? 'ol' : 'ul'; if(tag !== want){ close(); tag = want; }
+      var b = part.slice(2), i = b.indexOf(': '); list += '<li>' + (i > 0 ? '<b>' + esc(b.slice(0, i)) + '</b> ' + esc(b.slice(i + 2)) : esc(b)) + '</li>'; }
+    else { close(); out += /^## /.test(part) ? '<h3 class="stephd">' + esc(part.slice(3)) + '</h3>' : '<p>' + esc(part) + '</p>'; }
+  });
+  close();
+  return out;
+}
+// The same text as one plain line, for lists and tooltips.
+function plainText(t){ return String(t).split(' ¶ ').map(function(x){ return x.replace(/^(## |# |\* )/, ''); }).join(' '); }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 // Labels and tags wrap after WRAP_WORDS words: short lines read at a glance.
 var WRAP_WORDS = 3;
@@ -411,8 +456,18 @@ function ringsOf(e){ return D.rings.filter(function(r){ return r.event === e.id;
 // The dead's home countries span the planet, Australia on its far side. Once their lines are drawn, the camera
 // rises over Beirut and the globe turns once, smoothly, east, bringing every tag round; then the story goes on.
 var SPIN = {dead:{lat:10, km:17000}}, SPIN_S = 6;
+// Narration (data/narration.csv, voiced by tools/narrate.py): a step lasts at least its spoken line plus NARR_PAD_S,
+// so nothing waits on the voice (Barič, LL-116). Muted, the steps keep their reading lengths.
+var NARR_PAD_S = 0.8;
+function narrOnSaved(){ try{ return localStorage.getItem('narr') !== 'off'; }catch(err){ return true; } }
+function narrLen(id){ var n = narrOnSaved() && D.narr && D.narr[id] && D.narr[id][LANG === 'ar' ? 'ar' : 'en']; return n ? n[1] : 0; }
+// Steps told in parts, one spoken line each ('<id>.p<k>'): each part starts as its line starts and lasts at least
+// the line (Barič, LL-117). The rules: Lebanese law, then each circle in turn, then the nearest home. Inside: each
+// circle's count, then the city that was there first.
+var PARTS = {rules:5, inside:4}, PART_MIN_S = {rules:6, inside:4.5}, PART_END_S = 1.5;
+function stepText(e){ return plainText(e.text); }
 E.forEach(function(e){
-  var d = STEP_S + Math.min(READ_MAX_S, e.text.length / READ_CHARS_S);
+  var d = STEP_S + Math.min(READ_MAX_S, stepText(e).length / READ_CHARS_S);
   e.split = splits(e);
   e.stages = stagesOf(e);
   e.finish = e.stages ? null : finishOf(e);
@@ -425,12 +480,28 @@ E.forEach(function(e){
   if(D.flows.some(function(f){ return f.event === e.id && f.tag; })){ d += TAG_HOLD_S; }
   d = Math.max(d, GLIDE_S + HOLD_MIN_S);
   if(SPIN[e.id]){ e.spinAt = GLIDE_S + DRAW_S; d = Math.max(d, e.spinAt + GLIDE_S + SPIN_S); }   // lines drawn, then one turn
+  if(PARTS[e.id]){
+    e.partT = [];
+    for(var k = 0, pt = GLIDE_S; k < PARTS[e.id]; k++){ e.partT.push(pt); pt += Math.max(PART_MIN_S[e.id], narrLen(e.id + '.p' + k) + NARR_PAD_S); }
+    d = Math.max(d, pt + PART_END_S);
+  } else {
+    var nl = narrLen(e.id);
+    if(nl){ d = Math.max(d, nl + NARR_PAD_S); }
+  }
   spans.push({s:total, d:d}); total += d;
 });
 function stepAt(s){ for(var i = 0; i < spans.length; i++){ if(spans[i].s + spans[i].d > s){ return i; } } return E.length - 1; }
 var s = 0, cur = E.length - 1, playing = false;
 var off = {};                                      // layers and categories switched off
 function lastStep(){ return cur === E.length - 1; }
+// The part of a step told in parts that the story has reached: the last part when paused.
+function partOf(e){
+  if(!e || !e.partT){ return -1; }
+  if(E[cur] !== e || stepU === Infinity){ return e.partT.length - 1; }
+  var k = -1;
+  e.partT.forEach(function(t, n){ if(stepU >= t){ k = n; } });
+  return k;
+}
 // Seconds into the current step while it plays; Infinity when paused, so everything it draws is whole.
 var stepU = Infinity;
 
@@ -439,14 +510,14 @@ var stepU = Infinity;
 C.Ion.defaultAccessToken = undefined;
 // Phones and tablets: iOS Safari closes a page that uses too much memory, so draw lighter there.
 var PHONE = matchMedia('(pointer:coarse)').matches || Math.min(screen.width, screen.height) <= 820;
-var FOOT_KM = PHONE ? 5 : 12, FOOT_DROP_KM = PHONE ? 15 : 40;   // footprints show below this camera range; dropped above that
+var FOOT_KM = PHONE ? 15 : 16, FOOT_DROP_KM = PHONE ? 20 : 40;   // the circles' view is 13 km up   // footprints show below this camera range; dropped above that
 var viewer = new C.Viewer('map', {
   baseLayer:new C.ImageryLayer(new C.UrlTemplateImageryProvider({url:'https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?blankTile=false', maximumLevel:19,
     credit:new C.Credit(L('Imagery: Esri, Maxar, Earthstar Geographics'), true)})),
   animation:false, timeline:false, baseLayerPicker:false, geocoder:false, homeButton:false, sceneModePicker:false,
   navigationHelpButton:false, fullscreenButton:false, infoBox:false, selectionIndicator:false,
   msaaSamples:PHONE ? 1 : 4});   // 4x multisampling costs phones memory they lack
-if(PHONE){ viewer.scene.globe.maximumScreenSpaceError = 3; viewer.scene.globe.tileCacheSize = 40; }
+if(PHONE){ viewer.scene.globe.maximumScreenSpaceError = 4; viewer.scene.globe.tileCacheSize = 20; }   // Barič's phone settings (LL-112)
 // Cesium's own credit wording, in Arabic too.
 if(LANG === 'ar'){
   var credWords = {'.cesium-credit-expand-link':'Data attribution', '.cesium-credit-lightbox-title':'Data provided by:'};
@@ -474,8 +545,11 @@ var VIEWS = {
   blast:{lon:SITE.lon + 0.02, lat:SITE.lat - 0.03, km:34, pitch:-62},   // the 10 km ring whole, the city inside it
   world:{lon:SITE.lon, lat:SITE.lat, km:15000, pitch:-90}};  // the end: the globe, Beirut at its center
 // Steps that need their own view: the hangar's move is 300 m, the blast's reach 10 km.
+// The safety distances from straight above: the 2,292 m circle whole, the hangar right of center, clear of the box on the left.
+var ZONE_VIEW = matchMedia('(max-width:700px)').matches ? {lon:SITE.lon, lat:SITE.lat - 0.009, km:6.5, pitch:-89.9}   // phones: the box sits at the map's foot
+  : {lon:SITE.lon - 0.009, lat:SITE.lat - 0.001, km:13, pitch:-89.9};
 var STEP_VIEW = {hangar:{lon:35.5190, lat:33.9035, km:1.3, pitch:-40}, blast:VIEWS.blast, fa:{lon:SITE.lon, lat:SITE.lat - 0.004, km:7.5, pitch:-58},
-  silos:{lon:35.5182, lat:33.9008, km:1.2, pitch:-30}, space:{lon:SITE.lon + 0.01, lat:SITE.lat - 0.02, km:18, pitch:-65}};
+  silos:{lon:35.5182, lat:33.9008, km:1.2, pitch:-30}, rules:ZONE_VIEW, inside:ZONE_VIEW, space:{lon:SITE.lon + 0.01, lat:SITE.lat - 0.02, km:18, pitch:-65}};
 var follow = true;
 function setFollow(on){ follow = on; $('follow').setAttribute('aria-pressed', on); }
 $('follow').onclick = function(){ setFollow(!follow); if(follow){ glideTo(restView(E[cur])); } };
@@ -485,19 +559,46 @@ function fly(v, dur){
 
 // --- Buildings and outlines ----------------------------------------------------------
 
-// Overture footprints, extruded, built only when the camera comes close and dropped when it leaves.
-// Phones get only those within PHONE_FEET_M of the hangar: all 4,749 crashed iOS Safari, as Barič's 3,526 did (LL-054).
-var feet = null, PHONE_FEET_M = 600;
-var FEET = !PHONE ? D.buildings : D.buildings.filter(function(b){
-  return C.Cartesian3.distance(C.Cartesian3.fromDegrees(b.r[0][0], b.r[0][1]), C.Cartesian3.fromDegrees(P[HOME].lon, P[HOME].lat)) < PHONE_FEET_M;
-});
+// Overture footprints, flat (Barič, LL-112: never 3D), built only when the camera comes close and freed when it
+// leaves. In the rules and inside steps each takes the color of the smallest safety distance it reaches into.
+// Phones: only the PHONE_FEET_MAX largest inside the circles; iOS closes pages that use too much memory (LL-076).
+var feet = null, feetLit = null, feetAttr = null, PHONE_FEET_MAX = 2400, FOOT_UP_M = 2;
+var FEET = !PHONE ? D.buildings : D.buildings.filter(function(b){ return b.z >= 0 && b.z < ZONE_COL.length; })
+  .sort(function(a, b){ return b.a - a.a; }).slice(0, PHONE_FEET_MAX);
 function makeFeet(){
+  feetLit = null; feetAttr = null;
   return scene.primitives.add(new C.Primitive({
-    geometryInstances:FEET.map(function(b){
-      return new C.GeometryInstance({geometry:new C.PolygonGeometry({polygonHierarchy:new C.PolygonHierarchy(C.Cartesian3.fromDegreesArray([].concat.apply([], b.r))),
-        extrudedHeight:b.h || FOOT_H, height:0}), attributes:{color:C.ColorGeometryInstanceAttribute.fromColor(C.Color.fromCssColorString('#f0dfb8'))}});
+    geometryInstances:FEET.map(function(b, n){
+      return new C.GeometryInstance({id:'f' + n, geometry:new C.PolygonGeometry({polygonHierarchy:new C.PolygonHierarchy(C.Cartesian3.fromDegreesArray([].concat.apply([], b.r))), height:FOOT_UP_M}),
+        attributes:{color:C.ColorGeometryInstanceAttribute.fromColor(C.Color.fromCssColorString(b.z < 0 ? FOOT_PORT : FOOT_PLAIN))}});
     }),
-    appearance:new C.PerInstanceColorAppearance({translucent:false, closed:true})}));
+    appearance:new C.PerInstanceColorAppearance({translucent:false, closed:false, flat:true})}));
+}
+// Which zones are colored now, and which one blinks: the rules color zone k from part k + 1; the inside step has
+// them all colored and blinks zone k, five times, as its count is named.
+var BLINK_S = 0.5, BLINKS = 5;
+function footState(){
+  var e = E[cur];
+  if(ended || off.zones || !e || !ZONE_STEPS[e.id]){ return {lv:-1, beat:-1}; }
+  if(e.id === 'rules'){ return {lv:partOf(e) - 1, beat:-1}; }
+  var k = partOf(e), t = stepU === Infinity ? 1e9 : stepU - e.partT[Math.max(0, k)];
+  var on = k >= 0 && k < ZONE_COL.length && t < 2 * BLINK_S * BLINKS && Math.floor(t / BLINK_S) % 2 === 0;
+  return {lv:ZONE_COL.length - 1, beat:on ? k : -1};
+}
+function colorFeet(){
+  if(!feet || !feet.ready){ return; }
+  var st = footState(), key = st.lv + '|' + st.beat;
+  if(key === feetLit){ return; }
+  feetLit = key;
+  if(!feetAttr){ feetAttr = FEET.map(function(b, n){ return feet.getGeometryInstanceAttributes('f' + n); }); }
+  var lit = ZONE_COL.map(function(c){ return C.ColorGeometryInstanceAttribute.toValue(C.Color.fromCssColorString(c)); });
+  var flash = ZONE_COL.map(function(c){ return C.ColorGeometryInstanceAttribute.toValue(C.Color.lerp(C.Color.fromCssColorString(c), C.Color.WHITE, 0.6, new C.Color())); });
+  var plain = C.ColorGeometryInstanceAttribute.toValue(C.Color.fromCssColorString(FOOT_PLAIN)), port = C.ColorGeometryInstanceAttribute.toValue(C.Color.fromCssColorString(FOOT_PORT));
+  FEET.forEach(function(b, n){
+    var a = feetAttr[n];
+    if(!a){ return; }
+    a.color = b.z < 0 ? port : b.z <= st.lv && b.z < ZONE_COL.length ? (b.z === st.beat ? flash[b.z] : lit[b.z]) : plain;
+  });
 }
 // The port, the silos and (from the blast on) the crater, from OpenStreetMap, on the ground when close.
 var OUTLINE_KM = 40, OUT_COL = {port:'#8fc1ff', silos:'#ffd166', crater:RED};
@@ -667,7 +768,7 @@ INC.forEach(function(x){
 // A ring: a circle on the ground and a pale fill, growing from nothing to its radius.
 // grow() gives the share of its radius drawn, 0 to 1; show() whether it is on.
 var rings = [];
-function addRing(center, m, label, col, dash, show, grow){
+function addRing(center, m, label, col, dash, show, grow, bare){
   var frame = C.Transforms.eastNorthUpToFixedFrame(center), N = 120, unit = [];
   for(var n = 0; n <= N; n++){ unit.push([Math.cos(2 * Math.PI * n / N), Math.sin(2 * Math.PI * n / N)]); }
   var c = C.Color.fromCssColorString(col), r = {center:center, frame:frame, m:m, label:label, col:col, show:show, grow:grow, el:null};
@@ -679,7 +780,7 @@ function addRing(center, m, label, col, dash, show, grow){
     }, false), width:dash ? 3 : 4, arcType:C.ArcType.NONE,
     material:dash ? new C.PolylineDashMaterialProperty({color:c, gapColor:C.Color.BLACK.withAlpha(0.6), dashLength:18}) : new C.PolylineOutlineMaterialProperty({color:c, outlineColor:C.Color.BLACK.withAlpha(0.8), outlineWidth:1.5}),
     show:new C.CallbackProperty(function(){ return !!show() && grow() > 0; }, false)}});
-  if(!dash){
+  if(!dash && !bare){
     viewer.entities.add({position:center, ellipse:{semiMajorAxis:new C.CallbackProperty(function(){ return Math.max(1, radius()); }, false),
       semiMinorAxis:new C.CallbackProperty(function(){ return Math.max(1, radius()); }, false), height:1,
       material:c.withAlpha(m < 100 ? 0.55 : 0.12), show:new C.CallbackProperty(function(){ return !!show() && grow() > 0; }, false)}});
@@ -690,22 +791,26 @@ function addRing(center, m, label, col, dash, show, grow){
 // The story's rings: each grows in its own step, after the camera's turn (and, at the blast, the flashes),
 // smallest first; whole in the steps that look back at the blast.
 var blastRings = D.rings.filter(function(r){ return r.event === 'blast'; }).sort(function(a, b){ return a.m - b.m; });
+// The safety distances grow one by one in the rules step, each as its part begins, and stay whole in the next step.
+var ZONE_STEPS = {rules:true, inside:true};
+function zoneRing(d){ return !!byId[d.event] && byId[d.event].partT && d.part !== ''; }
 D.rings.forEach(function(d){
-  var e = byId[d.event], j = ringsOf(e).sort(function(a, b){ return a.m - b.m; }).indexOf(d);
-  var t0 = GLIDE_S + (e.kind === 'blast' ? BLAST_FLASH_S : 0) + j * RING_STAGGER_S;
-  var col = d.event === 'blast' ? RING_COL[blastRings.indexOf(d)] : FA_COL;
-  addRing(siteAt, d.m, d.label, col, d.event !== 'blast', function(){
-    if(off.rings){ return false; }
+  var e = byId[d.event], j = ringsOf(e).sort(function(a, b){ return a.m - b.m; }).indexOf(d), zr = zoneRing(d);
+  var t0 = zr ? e.partT[+d.part] : GLIDE_S + (e.kind === 'blast' ? BLAST_FLASH_S : 0) + j * RING_STAGGER_S;
+  var col = d.col || (d.event === 'blast' ? RING_COL[blastRings.indexOf(d)] : FA_COL);
+  addRing(siteAt, d.m, d.label, col, d.dash, function(){
+    if(off[zr ? 'zones' : 'rings']){ return false; }
+    if(zr){ return !!ZONE_STEPS[E[cur].id] && !ended; }
     if(ended && lastStep()){ return true; }
     return cur === e.i || d.event === 'blast' && !!RING_ALSO[E[cur].id] && cur > e.i;
-  }, function(){ return cur === e.i ? Math.max(0, Math.min(1, (stepU - t0) / RING_GROW_S)) : 1; });
+  }, function(){ return cur === e.i ? Math.max(0, Math.min(1, (stepU - t0) / RING_GROW_S)) : 1; }, zr);
 });
 // My location: the same rings, centered where you are, so the distances read against places you know.
 var meRings = null, meAt = null;
 function ringsAroundMe(pos){
   meAt = pos;
   if(meRings){ return; }
-  meRings = D.rings.slice().sort(function(a, b){ return a.m - b.m; }).map(function(d){
+  meRings = D.rings.filter(function(d){ return !zoneRing(d); }).sort(function(a, b){ return a.m - b.m; }).map(function(d){
     var col = d.event === 'blast' ? RING_COL[blastRings.indexOf(d)] : FA_COL;
     return addRing(pos, d.m, d.label, col, d.event !== 'blast', function(){ return !!meAt; }, function(){ return 1; });
   });
@@ -898,7 +1003,9 @@ function mapBounds(){
 }
 function panelBoxes(){
   var o = over.getBoundingClientRect();
-  return PANEL_IDS.map(function(id){ return $(id); }).filter(function(el){ return el && el.offsetParent && !el.hidden; }).map(function(el){
+  // The panels, and the boxes over the map (the rules' caption, the counts): labels keep clear of them all.
+  var els = PANEL_IDS.map(function(id){ return $(id); }).concat([].slice.call(document.querySelectorAll('.zbox')));
+  return els.filter(function(el){ return el && el.offsetParent && !el.hidden && el.style.display !== 'none'; }).map(function(el){
     var b = el.getBoundingClientRect();
     return [b.left - o.left, b.top - o.top, b.right - o.left, b.bottom - o.top];
   });
@@ -924,12 +1031,13 @@ over.appendChild(head);
 var ended = true;
 function warningsTo(to){ return E.filter(function(e){ return e.i <= to; }).reduce(function(n, e){ var w = e.flows.filter(function(fl){ return fl.f.line === 'warning'; }).length; return n + (w || (e.kind === 'warning' ? 1 : 0)); }, 0); }
 function summary(){
-  return '<small>' + L('Beirut, 2013–2026') + '</small>' + L('2,750 tonnes, {d} days in hangar 12, {w} warnings on record. 218 killed. No one convicted.',
-    {d:num((BLAST.t - STORED.t) / DAY_MS), w:warningsTo(E.length - 1)});
+  return '<small>' + L('Beirut, 2013–2026') + '</small>' + L('2,750 tonnes, {d} days in hangar 12, {w} warnings on record. About {p} people lived within the UN-backed safety distance. 218 killed. No one convicted.',
+    {d:num((BLAST.t - STORED.t) / DAY_MS), w:warningsTo(E.length - 1), p:num(Math.round(ZS[ZS.length - 1].people / 1000) * 1000)})
+    + '<br><a href="https://wilfredwaters.github.io/baric-explosions/" target="_blank" rel="noopener">' + esc(L('Barič, Serbia, 2026: the same pattern of warnings')) + ' &rarr;</a>';
 }
 function placeHead(boxes, r){
   var fin = ended && lastStep() && hotEvent == null;
-  var e = fin ? {place:HOME, flows:[]} : E[cur], show = fin || (e && !e.flows.length && hotEvent == null && !(ended && lastStep()));
+  var e = fin ? {place:HOME, flows:[]} : E[cur], show = fin || (e && !e.flows.length && hotEvent == null && !(ended && lastStep()) && !ZONE_STEPS[e.id]);   // the circles' steps: their caption and boxes say it
   var p = show && P[e.place], at = p && C.Cartesian3.fromDegrees(p.lon, p.lat), w = at && seen(at) && C.SceneTransforms.worldToWindowCoordinates(scene, at);
   // Phones: only the end summary; each step's headline is already under the map.
   if(!w || (NARROW.matches && !fin)){ head.style.display = 'none'; head.dataset.i = ''; return; }
@@ -1019,15 +1127,22 @@ function placeRings(boxes){
     if(!r.el){ r.el = document.createElement('div'); r.el.className = 'ringlab'; r.el.style.background = r.col; r.el.innerHTML = wrap(r.label); over.appendChild(r.el); }
     r.el.style.display = 'block';
     if(!r.el.size){ r.el.size = [r.el.offsetWidth, r.el.offsetHeight]; }
-    var bw = r.el.size[0], bh = r.el.size[1], spot = null;
-    [0, -1, -2, 1].forEach(function(row){
-      if(spot){ return; }
-      var x = Math.max(mb[0] + EDGE_PX, Math.min(mb[1] - bw - EDGE_PX, top.x - bw / 2)), y = top.y - bh - 6 + row * (bh + LAB_GAP);
-      var b = [x, y, x + bw, y + bh], lead = b[3] < top.y - 7 ? [top.x, top.y, top.x, b[3]] : null;
-      if(y > EDGE_PX && y + bh < over.clientHeight - EDGE_PX && !hitsArc(b) && clearOf(b, lead, boxes)){ spot = b; }
+    var bw = r.el.size[0], bh = r.el.size[1], spot = null, lead = null;
+    // Just outside the ring's top; else just outside its foot (the circles' step: the top can be off the map).
+    var foot = onScreen(C.Matrix4.multiplyByPoint(r.frame, new C.Cartesian3(0, -r.m, 2), new C.Cartesian3()));
+    [[top, -1], [foot, 1]].forEach(function(at){
+      var pt = at[0], dir = at[1];
+      if(!pt){ return; }
+      [0, 1, 2, -1].forEach(function(row){
+        if(spot){ return; }
+        var x = Math.max(mb[0] + EDGE_PX, Math.min(mb[1] - bw - EDGE_PX, pt.x - bw / 2));
+        var y = dir < 0 ? pt.y - bh - 6 - row * (bh + LAB_GAP) : pt.y + 6 + row * (bh + LAB_GAP);
+        var b = [x, y, x + bw, y + bh], ld = dir < 0 ? (b[3] < pt.y - 7 ? [pt.x, pt.y, pt.x, b[3]] : null) : (b[1] > pt.y + 7 ? [pt.x, pt.y, pt.x, b[1]] : null);
+        if(y > EDGE_PX && y + bh < over.clientHeight - EDGE_PX && !hitsArc(b) && clearOf(b, ld, boxes)){ spot = b; lead = ld; }
+      });
     });
     if(!spot){ r.el.style.display = 'none'; return; }
-    if(spot[3] < top.y - 7){ leaders.push([top.x, top.y, top.x, spot[3]]); }
+    if(lead){ leaders.push(lead); }
     r.el.style.transform = 'translate(' + Math.round(spot[0]) + 'px,' + Math.round(spot[1]) + 'px)';
     boxes.push(spot);
   });
@@ -1120,7 +1235,7 @@ scene.postRender.addEventListener(function(){
   var h = viewer.camera.positionCartographic.height;
   var near = h < FOOT_KM * 1000 && !off.buildings;
   if(near && !feet && FEET.length){ feet = makeFeet(); }
-  if(feet){ feet.show = near; }
+  if(feet){ feet.show = near; colorFeet(); }
   if(feet && h > FOOT_DROP_KM * 1000){ scene.primitives.remove(feet); feet = null; }   // remove() frees it
   names.show = h > NAMES_KM * 1000 && h < NAMES_MAX_KM * 1000;
 });
@@ -1138,6 +1253,53 @@ function crosshair(){
   hl.style.display = w ? 'block' : 'none';
   if(w){ hl.style.transform = 'translate(' + w.x + 'px,' + w.y + 'px)'; }
 }
+
+// --- The safety distances: a caption per part, then the counts ---------------------------
+// The rules step says each part in plain words, bottom left of the map, as the narration says it.
+var RULE_SAY = [
+  [L('Lebanese law'), L('Ammonium nitrate of 33.5% nitrogen or more counts as explosive (Legislative Decree 137/1959); this cargo was 34.7%. The law sets no distance from homes, so the circles are rules from elsewhere.')],
+  [L('890 m: Western Australia'), L('Stacks of at most 500 tonnes, each 890 m from the nearest home. Hangar 12 held 2,750 tonnes in one room. Buildings inside turn red.')],
+  [L('1,700 m: United States'), L('US defense rules keep inhabited buildings 1,700 m from a store this size. Buildings inside turn orange.')],
+  [L('2,292 m: UN-backed guidance'), L('The UN-backed Ammunition Management Advisory Team (AMAT) put the nearest inhabited building at 2,292 m. Buildings inside turn yellow.')],
+  [L('480 m: the nearest home'), L('The dashed white circle: the nearest home stood 480 m from hangar 12, Human Rights Watch found.')]];
+var ruleBox = document.createElement('div'), countBox = document.createElement('div');
+ruleBox.className = 'zbox'; countBox.className = 'zbox count';
+over.appendChild(ruleBox); over.appendChild(countBox);
+function people(n){ return L('about {n} people', {n:num(Math.round(n / 100) * 100)}); }
+// One box a circle, each counting everything inside it (the smaller circles included); the newest one pops in.
+function countHtml(k){
+  var h = '<b>' + esc(L('Inside the safety distances')) + '</b><span class="czs">' + esc(L('Buildings as mapped in 2026, people in 2020')) + '</span><div class="czs2">';
+  ZS.forEach(function(z, n){
+    if(n > Math.min(k, ZS.length - 1)){ return; }
+    h += '<div class="cz' + (n === k ? ' czin' : '') + '" style="border-color:' + ZONE_COL[n] + ';background:' + ZONE_COL[n] + '1a"><div class="czt">' + esc(L('Within {n} m', {n:num(z.m)})) + '</div>'
+      + '<div class="czn">' + num(z.buildings) + '</div><div class="czs">' + esc(L('buildings')) + ' · ' + esc(people(z.people)) + ' · ' + esc(L('{h} hospitals, {s} schools', {h:z.hospitals.length, s:z.schools.length})) + '</div></div>';
+  });
+  h += '</div>';
+  if(k >= ZS.length){
+    var mid = ZS[1];
+    h += '<p class="czend">' + esc(L('1975: {a} ha already built within 1,700 m, {p}% of 2015. The city was there first; no quay here was far enough.', {a:num(Math.round(mid.built1975_ha)), p:Math.round(mid.built1975_ha / mid.built2015_ha * 100)})) + '</p>';
+  }
+  return h;
+}
+function zoneBoxes(){
+  var e = E[cur], on = !ended && !off.zones && e && ZONE_STEPS[e.id], k = on ? partOf(e) : -1;
+  var rk = on && e.id === 'rules' && k >= 0 ? k : -1, ck = on && e.id === 'inside' && k >= 0 ? k : -1;
+  if(ruleBox.dataset.k !== String(rk)){ ruleBox.dataset.k = rk; ruleBox.innerHTML = rk < 0 ? '' : '<b>' + esc(RULE_SAY[rk][0]) + '</b><span>' + esc(RULE_SAY[rk][1]) + '</span>'; }
+  ruleBox.style.display = rk < 0 ? 'none' : 'block';
+  if(countBox.dataset.k !== String(ck)){ countBox.dataset.k = ck; countBox.innerHTML = ck < 0 ? '' : countHtml(ck); }
+  countBox.style.display = ck < 0 ? 'none' : 'block';
+}
+scene.postRender.addEventListener(zoneBoxes);
+// Hospitals (cyan) and schools (white) inside the circles, from OpenStreetMap, in the inside step: each circle's as
+// its count is named.
+var POI_COL = {hospital:'#00e5ff', school:'#ffffff'};
+ZS[ZS.length - 1].hospitals.concat(ZS[ZS.length - 1].schools).forEach(function(it){
+  var hosp = ZS[ZS.length - 1].hospitals.indexOf(it) >= 0, z = 0;
+  while(z < ZS.length - 1 && it.m > ZS[z].m){ z++; }
+  var at = C.Cartesian3.fromDegrees(it.lon, it.lat, 20), name = LANG === 'ar' ? it.ar : it.name;
+  viewer.entities.add({position:at, point:{pixelSize:hosp ? 13 : 8, color:C.Color.fromCssColorString(hosp ? POI_COL.hospital : POI_COL.school), outlineColor:C.Color.BLACK, outlineWidth:2.5, disableDepthTestDistance:Infinity,
+    show:new C.CallbackProperty(function(){ var e = E[cur]; return !ended && !off.zones && e && e.id === 'inside' && partOf(e) >= z; }, false)}}).poi = {name:name || L('School (no name mapped)'), hosp:hosp, m:it.m};
+});
 
 // --- Totals --------------------------------------------------------------------
 
@@ -1184,13 +1346,45 @@ $('card').addEventListener('click', function(ev){
 function card(){
   var e = E[cur], k = KIND[e.kind];
   $('card').innerHTML = '<div class="d">' + esc(when(e)) + '</div><h2><span class="k" style="background:' + k[1] + '">' + esc(k[0]) + '</span>' + esc(e.title) + '</h2>'
-    + '<p>' + esc(e.text) + '</p>'
+    + richText(e.text)
+    + (CHARTS[e.id] ? CHARTS[e.id]() : '')
     + e.media.map(media).join('')
     + (e.flows.length ? '<p class="lbl">' + e.flows.map(function(fl){ return '<span style="color:' + fl.hue + '">' + (fl.f.tier === 'unverified' ? '─' : '━') + '</span> ' + esc(fl.f.label); }).join('<br>') + '</p>' : '')
     + '<ol class="src">' + e.sources.map(function(x){ return '<li><a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a></li>'; }).join('') + '</ol>'
     + '<p class="lbl">' + L('Step {n} of {all}', {n:cur + 1, all:E.length}) + '</p>';
   $('caption').innerHTML = '<span class="d">' + esc(when(e)) + '</span>' + esc(e.title);
+  if(card.at !== cur){ card.at = cur; var tb = $('card').closest('.tab'); if(tb){ tb.scrollTop = 0; } }   // every step starts at its top (LL-121)
 }
+// --- Charts in the card: plain SVG, sized by viewBox ----------------------------------------
+var CH_W = 320, CH_LAB = 118, CH_TXT = '#eceae4', CH_MUTED = '#a3a7ad', CH_GRID = '#33373d';
+function chText(x, y, t, o){ o = o || {}; return '<text x="' + x + '" y="' + y + '" fill="' + (o.c || CH_TXT) + '" font-size="' + (o.s || 11) + '" text-anchor="' + (o.a || 'start') + '"' + (o.b ? ' font-weight="700"' : '') + '>' + esc(t) + '</text>'; }
+function chFig(title, svg, h, note){ return '<figure class="chart"><figcaption>' + esc(title) + '</figcaption><svg viewBox="0 0 ' + CH_W + ' ' + h + '" role="img" aria-label="' + esc(title) + '">' + svg + '</svg>' + (note ? '<p class="chnote">' + esc(note) + '</p>' : '') + '</figure>'; }
+// Bars, one a row: [label, value, color, text on the bar's end].
+function chBars(rows, max, row){
+  var out = '', w = CH_W - CH_LAB - 50;
+  rows.forEach(function(r, n){
+    var y = n * row, bw = Math.max(2, r[1] / max * w);
+    out += chText(CH_LAB - 6, y + row / 2 + 4, r[0], {a:'end'}) + '<rect x="' + CH_LAB + '" y="' + (y + 4) + '" width="' + bw + '" height="' + (row - 8) + '" rx="2" fill="' + r[2] + '"/>' + chText(CH_LAB + bw + 4, y + row / 2 + 4, r[3], {b:true});
+  });
+  return out;
+}
+var CHARTS = {
+  // How far the rules want homes, against how far the nearest one was.
+  rules:function(){
+    var rows = [[L('Nearest home'), NEAR_M, '#ffffff', L('{n} m', {n:num(NEAR_M)})]].concat(ZS.map(function(z, k){ return [L('{n} m rule', {n:num(z.m)}), z.m, ZONE_COL[k], L('{n} m', {n:num(z.m)})]; }));
+    return chFig(L('Required distance from homes, and the real one'), chBars(rows, ZS[ZS.length - 1].m, 26), rows.length * 26,
+      L('Rules: Western Australia (890 m), US defense rules (1,700 m), UN-backed AMAT (2,292 m), as Human Rights Watch and ASCE report them. Lebanon sets none.'));
+  },
+  // People and buildings inside each circle (each count includes the smaller circles).
+  inside:function(){
+    var pr = ZS.map(function(z, k){ return [L('within {n} m', {n:num(z.m)}), z.people, ZONE_COL[k], L('{n} people', {n:num(z.people)})]; });
+    var br = ZS.map(function(z, k){ return [L('within {n} m', {n:num(z.m)}), z.buildings, ZONE_COL[k], L('{n} buildings', {n:num(z.buildings)})]; });
+    var mid = ZS[1];
+    var land = [[L('1975'), mid.built1975_ha, '#8a9099', L('{n} ha', {n:num(Math.round(mid.built1975_ha))})], [L('2015'), mid.built2015_ha, ZONE_COL[1], L('{n} ha', {n:num(Math.round(mid.built2015_ha))})]];
+    return chFig(L('People inside, 2020 (modeled)'), chBars(pr, ZS[ZS.length - 1].people, 26), 78, L('GHS-POP 2020, European Commission JRC. Engineers writing for ASCE: nearly 100,000 within 1.6 km.'))
+      + chFig(L('Buildings inside, mapped in 2026'), chBars(br, ZS[ZS.length - 1].buildings, 26), 78, L('Overture Maps footprints outside the port fence.'))
+      + chFig(L('Built-up land within 1,700 m'), chBars(land, mid.built2015_ha, 26), 52, L('GHS-BUILT-S. The city stood here long before the cargo came.'));
+  }};
 
 // --- Timeline: a mark per step at its date; the cargo's years in hangar 12; the blast -----
 
@@ -1246,7 +1440,7 @@ cv.addEventListener('pointermove', function(ev){
   var t = tAt(ev);
   if(t < T0 || t > T1){ $('tip').hidden = true; return; }
   var e = E[stepOfT(t)];
-  tip('<b>' + esc(when(e)) + '</b><br>' + esc(e.title), ev.clientX, ev.clientY);
+  tip('<b>' + esc(when(e)) + '</b><br>' + esc(e.title), ev.clientX, ev.clientY);   // title only: the text may be in parts
 });
 cv.addEventListener('pointerup', function(){ dragging = false; });
 cv.addEventListener('pointerleave', function(){ $('tip').hidden = true; });
@@ -1263,6 +1457,10 @@ function legend(){
   D.flows.forEach(function(f){ nLine[f.line] = (nLine[f.line] || 0) + 1; nTier[f.tier] = (nTier[f.tier] || 0) + 1; });
   var h = '<label><input type="checkbox" data-layer="toll"' + (off.toll ? '' : ' checked') + '> <span class="mk" style="background:' + WARN + ';border-radius:50%"></span><span class="mk" style="background:' + RED + ';border-radius:50%"></span> ' + L('Hangar 12: days stored, then killed') + '</label>'
     + '<label><input type="checkbox" data-layer="rings"' + (off.rings ? '' : ' checked') + '> <span class="mk" style="border:3px solid ' + RING_COL[1] + ';border-radius:50%;box-sizing:border-box"></span> ' + L("The blast's reach, in rings") + '</label>'
+ + '<label><input type="checkbox" data-layer="zones"' + (off.zones ? '' : ' checked') + '> <span class="mk" style="border:3px solid ' + ZONE_COL[2] + ';border-radius:50%;box-sizing:border-box"></span> ' + L('Safety distances, and the buildings inside them') + '</label><div class="cats">'
+    + ZS.map(function(z, k){ return '<div style="font-size:12px"><span class="sw" style="display:inline-block;background:' + ZONE_COL[k] + '"></span> ' + esc(RULE_SAY[k + 1][0]) + '</div>'; }).join('')
+    + '<div style="font-size:12px"><span class="mk" style="background:' + POI_COL.hospital + ';border:2px solid #000;border-radius:50%;box-sizing:border-box"></span> ' + L('Hospitals inside (OpenStreetMap)') + '</div>'
+    + '<div style="font-size:12px"><span class="mk" style="background:' + POI_COL.school + ';border:2px solid #000;border-radius:50%;box-sizing:border-box;width:9px;height:9px"></span> ' + L('Schools and colleges inside (OpenStreetMap)') + '</div></div>'
     + '<label><input type="checkbox" data-layer="flows"' + (off.flows ? '' : ' checked') + '> ' + L('Lines') + '</label><div class="cats">'
     + '<div class="l">' + L('By evidence') + '</div>'
     + Object.keys(TIER).map(function(t){ return '<button type="button" data-cat="tier-' + t + '" aria-pressed="' + !off['tier-' + t] + '"><span class="sw" style="' + swatch(t, '#fff') + '"></span>' + TIER[t][0] + '<span class="n">' + (nTier[t] || 0) + '</span></button>'; }).join('')
@@ -1293,7 +1491,7 @@ function stepsAt(k){ return E.filter(function(e){ return e.i <= cur && (e.place 
 function stepHtml(e, on){
   var k = KIND[e.kind];
   return '<div class="it' + (on ? ' on' : '') + '" style="border-color:' + k[1] + '"><b>' + esc(e.title) + '</b> <span class="lbl">' + esc(when(e)) + ' · ' + esc(k[0]) + '</span>'
-    + '<p>' + esc(e.text) + '</p><p class="lbl">' + e.sources.map(function(x){ return '<a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a>'; }).join(' · ') + '</p></div>';
+    + richText(e.text) + '<p class="lbl">' + e.sources.map(function(x){ return '<a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a>'; }).join(' · ') + '</p></div>';
 }
 function incHtml(x){
   return '<div class="it" style="border-color:' + (x.what === 'warned' ? BARIC_COL : INC_COL) + '"><b>' + esc(x.date.length > 7 ? DAYF.format(x.t) : x.date.length > 4 ? MONF.format(x.t) : x.date) + '</b> <span class="lbl">' + (x.dead ? L('{n} killed', {n:x.dead}) : '') + '</span>'
@@ -1388,6 +1586,7 @@ new C.ScreenSpaceEventHandler(scene.canvas).setInputAction(function(m){
     tip('<b style="color:' + fl.hue + '">' + esc(fl.f.label) + '</b><br>' + esc(when(fl.ev)) + ' · ' + esc(TIER[fl.f.tier][0]) + '<br><span class="lbl">' + L('Click to keep the details') + '</span>', x, y);
     return;
   }
+  if(hit.id.poi){ var q = hit.id.poi; tip('<b>' + esc(q.name) + '</b><br>' + esc(q.hosp ? L('Hospital') : L('School or college')) + ' · ' + esc(L('{n} m from hangar 12', {n:num(q.m)})), x, y); return; }
   if(hit.id.place){
     var k = hit.id.place;
     tip(esc(P[k].name), x, y);
@@ -1488,14 +1687,73 @@ function stepGlide(t){
 // --- Playback ----------------------------------------------------------------------------
 
 var speed = dock.speed($('play'));
-function setPlaying(on){ playing = on; if(!on){ stepU = Infinity; } $('play').innerHTML = on ? '&#10074;&#10074; ' + L('Pause') : '&#9654; ' + L(pinned ? 'Back to story' : 'Play'); }
+// --- Narration -------------------------------------------------------------------------------
+// Each step's line is spoken as the step begins; a step told in parts speaks each part's line as the part begins.
+// The story holds at a step's end until its line is done. Recorded clips only (Ava, Majed), one reused Audio
+// element, first played inside a tap: iOS plays sound only then (Barič, LL-113).
+var NARR = D.narr || {}, narrOn = narrOnSaved(), narrAt = -1, narrAudio = new Audio();
+narrAudio.preload = 'auto';
+function narrLang(){ return LANG === 'ar' ? 'ar' : 'en'; }
+function narrRate(){ return Math.max(0.5, Math.min(2, speed())); }
+function narrStop(){ narrAudio.pause(); narrAudio.onended = null; }
+var narrUnlocked = false, narrProbing = false;
+function narrUnlock(){
+  if(narrUnlocked){ return; } narrUnlocked = true;
+  if(narrAudio.src && !narrAudio.paused){ return; }
+  narrProbing = true; narrAudio.muted = true; narrAudio.src = 'audio/' + narrLang() + '/' + E[0].id + '.mp3';   // a real clip, muted, paused at once
+  var pr = narrAudio.play();
+  function done(){ if(narrProbing){ narrAudio.pause(); narrAudio.muted = false; } narrProbing = false; }
+  if(pr && pr.then){ pr.then(done, function(){ if(narrProbing){ narrAudio.muted = false; narrUnlocked = false; } narrProbing = false; }); } else { done(); }
+}
+document.addEventListener('touchend', narrUnlock, {once:true, capture:true});
+document.addEventListener('click', narrUnlock, {once:true, capture:true});
+// Speak one line by its id; done() once it ends, at once if there is nothing to say.
+function narrSay(id, done){
+  narrStop();
+  var n = narrOn && id && NARR[id] && NARR[id][narrLang()];
+  if(!n){ if(done){ done(); } return; }
+  narrProbing = false; narrAudio.muted = false; narrAudio.src = 'audio/' + narrLang() + '/' + id + '.mp3';
+  narrAudio.playbackRate = narrRate();
+  if(done){ narrAudio.onended = function(){ narrAudio.onended = null; done(); }; }
+  narrAudio.play().catch(function(){ if(done){ done(); } });
+}
+function narrPlay(i){
+  narrAt = i;
+  var e = E[i];
+  if(!e){ return; }
+  if(e.partT){ e.said = -1; narrStop(); narrParts(); return; }
+  narrSay(e.id);
+}
+// A step in parts: the line of the part just reached.
+function narrParts(){
+  var e = E[cur];
+  if(!e || !e.partT || narrAt !== cur || stepU === Infinity){ return; }   // not yet running: no part reached
+  var k = partOf(e);
+  if(k >= 0 && k !== e.said){ e.said = k; narrSay(e.id + '.p' + k); }
+}
+function narrBusy(){ return narrOn && narrAt === cur && !narrProbing && !!narrAudio.src && !narrAudio.paused && !narrAudio.ended; }
+function narrPause(on){
+  if(on){ narrAudio.pause(); return; }
+  if(narrAt !== cur){ if(E[cur]){ narrPlay(cur); } return; }   // a new step: its line starts now, inside the tap
+  if(narrOn && narrAudio.src && !narrAudio.ended && narrAudio.currentTime > 0){ narrAudio.play().catch(function(){}); }
+}
+function narrButton(){
+  var b = $('narr');
+  b.innerHTML = narrOn ? '&#128266;' : '&#128263;';
+  b.setAttribute('aria-pressed', narrOn); b.title = L(narrOn ? 'Narration on: tap to mute' : 'Narration off: tap to hear it'); b.setAttribute('aria-label', b.title);
+}
+$('narr').onclick = function(){ narrOn = !narrOn; try{ localStorage.setItem('narr', narrOn ? 'on' : 'off'); }catch(err){} narrButton(); if(!narrOn){ narrStop(); } else if(playing){ narrPlay(cur); } };
+narrButton();
+// The close: when the story plays to its end, the closing line answers the opening with the totals.
+function endClose(){ narrAt = 'end'; narrSay('end'); }
+function setPlaying(on){ playing = on; narrPause(!on); if(!on){ stepU = Infinity; } $('play').innerHTML = on ? '&#10074;&#10074; ' + L('Pause') : '&#9654; ' + L(pinned ? 'Back to story' : 'Play'); }
 $('play').onclick = function(){
   if(!playing && s >= total - 0.01){ s = 0; cur = -1; }
   if(!playing && pinned){ unpin(); setFollow(true); }
   setPlaying(!playing);
   if(playing){ enter(stepAt(s), true); }
 };
-$('restart').onclick = function(){ unpin(); setFollow(true); s = 0; cur = -1; setPlaying(true); enter(0, true); };
+$('restart').onclick = function(){ narrStop(); narrAt = -1; unpin(); setFollow(true); s = 0; cur = -1; enter(0, true); setPlaying(true); };
 $('back').onclick = function(){ setPlaying(false); go(Math.max(0, cur - 1)); };
 $('next').onclick = function(){ setPlaying(false); go(Math.min(E.length - 1, cur + 1)); };
 function refresh(){ stats(); card(); drawChart(); placeList(); }
@@ -1504,7 +1762,7 @@ function setDone(i, drawing){ flows.forEach(function(fl){ fl.done = fl.ev.i < i 
 function enter(i, animate){
   var was = cur;
   ended = false;
-  if(E[i]){ E[i].pulled = false; E[i].fired = 0; E[i].stageAt = 0; E[i].spun = false; }
+  if(E[i]){ E[i].pulled = false; E[i].fired = 0; E[i].stageAt = 0; E[i].spun = false; E[i].said = -1; }
   cur = i;
   stepU = animate && playing ? 0 : Infinity;
   if(i !== was || animate){
@@ -1516,7 +1774,7 @@ function enter(i, animate){
 }
 // Paused, a step whose ends bunch together is shown close up on its ends.
 function restView(e){ return e.finish && e.finish.close ? backView(e.finish.keys, e.place) : viewOf(e); }
-function go(i){ s = spans[i].s; unpin(); enter(i, false); if(follow){ if(SPIN[E[i].id]){ startSpin(E[i]); } else { glideTo(restView(E[i])); } } }
+function go(i){ narrStop(); narrAt = -1; s = spans[i].s; unpin(); enter(i, false); if(follow){ if(SPIN[E[i].id]){ startSpin(E[i]); } else { glideTo(restView(E[i])); } } }
 var last = performance.now(), testRate = 1, chartAt = 0;   // testRate: APP.rate() slows playback for checking
 scene.preRender.addEventListener(function(){
   var t = performance.now(), dt = (t - last) / 1000;
@@ -1524,10 +1782,15 @@ scene.preRender.addEventListener(function(){
   stepGlide(t);
   stepSpin(playing ? dt * speed() * testRate : dt);
   if(!playing){ return; }
-  s = Math.min(total, s + dt * speed() * testRate);
+  var sNext = Math.min(total, s + dt * speed() * testRate);
+  if(narrBusy() && sNext >= spans[cur].s + spans[cur].d - 0.05){ sNext = Math.max(s, spans[cur].s + spans[cur].d - 0.05); }   // the line not done: hold at the step's end
+  s = sNext;
   var i = stepAt(s);
   if(i !== cur){ enter(i, true); }
   var u = stepU = s - spans[i].s, e = E[i];
+  if(cur !== narrAt){ narrPlay(cur); }
+  narrParts();
+  if(narrAudio.playbackRate !== narrRate()){ narrAudio.playbackRate = narrRate(); }
   // The counters tick: the timeline redraws a few times a second.
   if(t - chartAt > 200){ chartAt = t; drawChart(); }
   // This step's lines draw after the camera's turn; a voyage draws slower.
@@ -1556,7 +1819,7 @@ scene.preRender.addEventListener(function(){
     if(u >= GLIDE_S + BLAST_FLASH_S && e.fired < 2){ e.fired = 2; strike(L('18:08, the ammonium nitrate detonates'), true); }
   }
   // The end: every line, the globe around Beirut, the summary.
-  if(s >= total){ setPlaying(false); setDone(E.length, false); ended = true; if(follow){ glideTo(VIEWS.world); } refresh(); }
+  if(s >= total){ setPlaying(false); setDone(E.length, false); ended = true; if(follow){ glideTo(VIEWS.world); } refresh(); endClose(); }
 });
 
 // --- Held buttons and keys: one steady loop per frame ------------------------------------
@@ -1669,7 +1932,7 @@ setTimeout(function(){
   $('intro').style.display = 'flex';
   $('introPlay').focus();
 }, 1200);
-function begin(){ $('intro').style.display = 'none'; s = 0; cur = -1; setFollow(true); setPlaying(true); enter(0, true);  setTimeout(function(){ dock.demo(); }, 1200); }   // the onboarding, once a visit
+function begin(){ narrUnlock(); $('intro').style.display = 'none'; s = 0; cur = -1; setFollow(true); setPlaying(true); enter(0, true);  setTimeout(function(){ dock.demo(); }, 1200); }   // the onboarding, once a visit
 $('introPlay').onclick = begin;
 $('introClose').onclick = function(){ $('intro').style.display = 'none'; };
 // For the tour (tour-steps.js) and checks: set the scene each step explains.
@@ -1677,6 +1940,7 @@ window.APP = {viewer:viewer, tab:showTab, pinPlace:pinPlace, outline:function(){
   step:function(id){ setPlaying(false); unpin(); go(byId[id].i); },
   play:function(id){ unpin(); setFollow(true); s = spans[byId[id].i].s; cur = -1; setPlaying(true); enter(byId[id].i, true); },
   rate:function(r){ testRate = r; },
+  narr:function(){ return {src:narrAudio.src.split('/').slice(-2).join('/'), paused:narrAudio.paused, t:narrAudio.currentTime, at:narrAt}; },
   state:function(){ return {cur:E[cur].id, s:s, playing:playing, ended:ended}; },
   flow:function(id){ var e = byId[id]; setPlaying(false); go(e.i); if(e.flows[0]){ pinFlow(e.flows[0]); } },
   reset:function(){ setPlaying(false); unpin(); showTab('legendPane'); showTab('tabNow'); go(E.length - 1); ended = true; fly(VIEWS.world, 1); }};

@@ -267,5 +267,17 @@ window.AR = {
 "left": "اليسرى",
 "right": "اليمنى",
 "Finish": "إنهاء",
-"Play": "تشغيل"
+"Play": "تشغيل",
+"Search the whole app: steps, narration, places": "ابحث في التطبيق كله: الخطوات والسرد والأماكن",
+"Search the steps and narration": "ابحث في الخطوات والسرد",
+"Find a place": "ابحث عن مكان",
+"Nothing found. Try fewer letters.": "لا نتائج. جرّب أحرفًا أقل.",
+"Step {n}": "الخطوة {n}",
+"Narration": "السرد",
+"In the narration, step {n}: {t}": "في السرد، الخطوة {n}: {t}",
+"In the narration, at the end": "في السرد، في النهاية",
+"Place": "مكان",
+"Line": "خط",
+"Warning": "تحذير",
+"Ammonium nitrate disaster": "كارثة نترات الأمونيوم"
 };
